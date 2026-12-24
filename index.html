@@ -283,7 +283,9 @@ html[data-surface="walnut"] .sunlight-overlay {
 .level-card-preview--ritual { background: linear-gradient(145deg, #eae3d5 0%, #d5c7b2 100%); }
 .level-card-preview--holiday { background: linear-gradient(145deg, #324d3f 0%, #22372c 100%); }
 .level-card-preview--alpine { background: linear-gradient(145deg, #efe4d5 0%, #d9c3ac 100%); }
-.level-card-tag--holiday { background: #8f393d; color: #fdf5e8; }
+.level-card-preview--paddock { background: linear-gradient(145deg, #f4ecda 0%, #e3d2b0 100%); }
+.level-card-preview--grandstand { background: linear-gradient(145deg, #f8ece8 0%, #ecd6cf 100%); }
+.level-card-preview--flyaway { background: linear-gradient(145deg, #eef0f3 0%, #d8dde4 100%); }
 
 .level-card-tag {
   position: absolute;
@@ -298,6 +300,8 @@ html[data-surface="walnut"] .sunlight-overlay {
   background: rgba(255, 252, 247, 0.9);
   color: #5b4d42;
 }
+.level-card-tag--holiday { background: #8f393d; color: #fdf5e8; }
+.level-card-tag--paddock { background: #c8102e; color: #fff6e0; border: 1px solid rgba(235, 198, 114, 0.58); }
 
 .level-card-seal {
   position: absolute;
@@ -342,21 +346,27 @@ html[data-surface="walnut"] .sunlight-overlay {
 }
 .level-card-cta { font-weight: 600; color: var(--accent-deep); }
 
-.title-footer-right { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.creator-credit {
-  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--ink-muted); text-decoration: none; opacity: 0.82;
-  transition: opacity 0.2s, color 0.2s;
-}
-.creator-credit:hover { opacity: 1; color: var(--ink); }
-
 .title-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  padding-right: 48px;
 }
+.title-footer-right { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand-cross-links { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-muted); }
+.brand-cross-links a { color: var(--ink-soft); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: color 0.18s, border-color 0.18s; }
+.brand-cross-links a:hover { color: var(--terracotta); border-bottom-color: currentColor; }
+.cross-promo-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 15px; border-radius: 999px; text-decoration: none;
+  background: linear-gradient(135deg, #1b1e27 0%, #0d0f14 100%);
+  color: #f2d590; border: 1.5px solid rgba(226, 190, 108, 0.62);
+  font-size: 12px; font-weight: 700;
+  transition: transform 0.18s var(--ease-spring), filter 0.18s;
+}
+.cross-promo-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
 .surface-picker {
   display: inline-flex;
@@ -638,6 +648,21 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   box-shadow: 0 24px 52px rgba(48, 20, 22, 0.28), inset 0 2px 2px rgba(246, 220, 176, 0.38), inset 0 -3px 8px rgba(42, 14, 16, 0.45);
   border: 1.5px solid rgba(214, 180, 118, 0.55);
 }
+.tray-shell[data-tray-theme="paddock"] {
+  background: linear-gradient(145deg, #1c1f26 0%, #0e1015 100%);
+  box-shadow: 0 24px 52px rgba(10, 12, 16, 0.46), inset 0 2px 2px rgba(238, 204, 122, 0.48), inset 0 -3px 8px rgba(6, 7, 10, 0.6);
+  border: 1.5px solid rgba(224, 186, 102, 0.72);
+}
+.tray-shell[data-tray-theme="grandstand"] {
+  background: linear-gradient(145deg, #c8102e 0%, #8a0a1e 100%);
+  box-shadow: 0 24px 52px rgba(72, 8, 18, 0.34), inset 0 2px 2px rgba(252, 224, 170, 0.42), inset 0 -3px 8px rgba(48, 4, 10, 0.52);
+  border: 1.5px solid rgba(235, 196, 110, 0.68);
+}
+.tray-shell[data-tray-theme="flyaway"] {
+  background: linear-gradient(145deg, #272b34 0%, #14161c 100%);
+  box-shadow: 0 24px 52px rgba(12, 14, 20, 0.40), inset 0 2px 2px rgba(235, 198, 114, 0.38), inset 0 -3px 8px rgba(8, 9, 12, 0.55);
+  border: 1.5px solid rgba(200, 16, 46, 0.68);
+}
 
 .tray-rim { padding: 7px; border-radius: 15px; box-shadow: inset 0 4px 12px rgba(48, 34, 22, 0.16); }
 .tray-shell[data-tray-theme="vanity"] .tray-rim { background: #efe2da; }
@@ -649,6 +674,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .tray-shell[data-tray-theme="ritual"] .tray-rim { background: #ebe3d5; }
 .tray-shell[data-tray-theme="holiday"] .tray-rim { background: #f5efe2; }
 .tray-shell[data-tray-theme="alpine"] .tray-rim { background: #f4ece0; }
+.tray-shell[data-tray-theme="paddock"] .tray-rim { background: #f4efe4; }
+.tray-shell[data-tray-theme="grandstand"] .tray-rim { background: #f6f0e6; }
+.tray-shell[data-tray-theme="flyaway"] .tray-rim { background: repeating-linear-gradient(90deg, #f5f6f8 0px, #f5f6f8 14px, #ebedf1 14px, #ebedf1 28px); }
 
 /* Physical Raised Organizer Divider Bars (layered above placed items, under lifted items!) */
 .tray-divider-overlay {
@@ -682,6 +710,21 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   background: linear-gradient(180deg, #9c4d50 0%, #6f2e31 100%);
   box-shadow: 0 2px 6px rgba(48, 18, 20, 0.32), inset 0 1px 0 rgba(242, 198, 184, 0.45);
   border: 1px solid rgba(90, 34, 36, 0.7);
+}
+.divider-bar--paddock {
+  background: linear-gradient(180deg, #ebd08a 0%, #b88b3a 100%);
+  box-shadow: 0 2px 6px rgba(12, 14, 18, 0.4), inset 0 1px 0 rgba(255, 248, 222, 0.85);
+  border: 1px solid rgba(138, 100, 36, 0.78);
+}
+.divider-bar--grandstand {
+  background: linear-gradient(180deg, #df2038 0%, #990c20 100%);
+  box-shadow: 0 2px 6px rgba(58, 10, 16, 0.36), inset 0 1px 0 rgba(255, 214, 210, 0.52);
+  border: 1px solid rgba(110, 10, 22, 0.78);
+}
+.divider-bar--flyaway {
+  background: linear-gradient(180deg, #e5c476 0%, #ab8136 100%);
+  box-shadow: 0 2px 6px rgba(14, 16, 22, 0.38), inset 0 1px 0 rgba(255, 246, 214, 0.78);
+  border: 1px solid rgba(126, 92, 34, 0.75);
 }
 
 .tray-well { position: relative; border-radius: 10px; overflow: visible; }
@@ -778,7 +821,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .piece-toast-name { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .piece-toast-sep { color: var(--ink-muted); }
 .toast-rotate-btn {
-  display: inline-flex; align-items: center; gap: 5px;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0;
   padding: 4px 10px; border-radius: 999px;
   border: 1px solid var(--surface-border); background: var(--surface-card-solid);
   color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 500; cursor: pointer;
@@ -846,13 +889,13 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 }
 .polaroid-caption-row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .polaroid-handwriting { margin: 0; font-family: var(--font-hand); font-size: 21px; line-height: 1.1; color: #362c24; }
-.polaroid-date { margin: 2px 0 0; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8b7e72; }
+.polaroid-date { margin: 2px 0 0; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #63584d; }
 
 .wax-seal {
-  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
   background: radial-gradient(circle at 35% 30%, #ab8442 0%, #8b662b 65%, #6d4e1e 100%);
-  color: #fffaf0; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em;
-  display: grid; place-items: center;
+  color: #fffaf0; font-size: 7.2px; font-weight: 700; letter-spacing: 0.06em;
+  display: grid; place-items: center; text-align: center; line-height: 1.1;
   border: 1.5px dashed rgba(255, 246, 224, 0.5); transform: rotate(8deg);
 }
 .pause-surface-row {
@@ -878,7 +921,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .album-polaroid { padding: 9px 9px 12px; border-radius: 5px; background: #fffdf9; color: #2c241e; box-shadow: 0 6px 18px rgba(42, 30, 18, 0.12); border: 1px solid rgba(90, 74, 58, 0.1); }
 .album-photo { width: 100%; aspect-ratio: 1 / 1; background: #f2ebe0; border-radius: 2px; display: flex; align-items: center; justify-content: center; padding: 8px; margin-bottom: 8px; }
 .album-title { margin: 0; font-family: var(--font-hand); font-size: 18px; line-height: 1.1; }
-.album-meta { margin: 3px 0 0; font-size: 10.5px; color: #8b7e72; display: flex; justify-content: space-between; }
+.album-meta { margin: 3px 0 0; font-size: 10.5px; color: #63584d; display: flex; justify-content: space-between; }
 
 /* ---------------- STEALTH / BOSS MODE ---------------- */
 .stealth-screen {
@@ -890,9 +933,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .stealth-screen[hidden] { display: none !important; }
 .stealth-sheet { width: 100%; max-width: 720px; background: #fff; border: 1px solid #e6e6e3; border-radius: 10px; padding: 28px 30px; }
 .stealth-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #ecece9; margin-bottom: 20px; }
-.stealth-meta { margin: 0 0 5px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; color: #8c8c88; }
+.stealth-meta { margin: 0 0 5px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; color: #5e5e5a; }
 .stealth-heading { margin: 0; font-size: 20px; font-weight: 600; color: #1f1f1d; }
-.stealth-return-btn { padding: 6px 11px; border-radius: 6px; border: 1px solid #e2e2df; background: #fafaf9; color: #777772; font-family: inherit; font-size: 11.5px; cursor: pointer; }
+.stealth-return-btn { padding: 6px 11px; border-radius: 6px; border: 1px solid #d4d4cf; background: #fafaf9; color: #4e4e4a; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
 .stealth-return-btn:hover { color: #222; border-color: #c8c8c4; }
 .stealth-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .stealth-block h3 { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6b66; }
@@ -910,16 +953,17 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
 @media (max-width: 720px) {
   .topbar-center, .dock-hints { display: none; }
-  .bottom-dock { justify-content: center; padding: 6px 52px 16px 16px; }
+  .bottom-dock { justify-content: center; padding: 6px 16px 16px; }
   .stealth-columns { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 470px) {
   .title-layout { padding: 20px 14px 18px; }
+  .title-footer { padding-right: 0; }
   .level-cards { grid-template-columns: 1fr; }
   .surface-picker { flex-wrap: wrap; max-width: 100%; justify-content: center; padding: 6px 8px; }
   .surface-swatch { padding: 4px 8px; font-size: 11.5px; }
-  .surface-dots, #btn-stealth { display: none; }
+  .topbar-right .surface-dots, #btn-stealth { display: none; }
 }
   </style>
 </head>
@@ -959,7 +1003,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
           </button>
         </div>
         <div class="title-footer-right">
-          <a class="creator-credit" href="https://thechrisxc.com/" target="_blank" rel="noopener">by THECHRISXC</a>
+          <span class="brand-cross-links">
+            <a href="https://thechrisxc.com/" target="_blank" rel="noopener">by THECHRISXC</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener">Play BOX BOX GP ↗</a>
+          </span>
           <button type="button" id="btn-open-album-home" class="ghost-btn">
             <span aria-hidden="true">◫</span>
             <span>Snapshot Album</span>
@@ -997,14 +1045,14 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
           <button type="button" class="dot-btn" data-surface-pick="walnut" title="Walnut Desk"></button>
           <button type="button" class="dot-btn" data-surface-pick="pine" title="Winter Pine Desk"></button>
         </div>
-        <button type="button" id="btn-sound" class="icon-btn" title="Toggle ASMR Sounds (M)" aria-pressed="true">
+        <button type="button" id="btn-sound" class="icon-btn" title="Toggle ASMR Sounds (M)" aria-label="Toggle ASMR Sounds" aria-pressed="true">
           <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" stroke-linejoin="round"/>
             <path class="sound-wave" d="M13.5 7a4.2 4.2 0 0 1 0 6M15.8 4.8a7.2 7.2 0 0 1 0 10.4" stroke-linecap="round"/>
             <path class="sound-mute" d="M13.5 7.5l4 5m0-5l-4 5" stroke-linecap="round"/>
           </svg>
         </button>
-        <button type="button" id="btn-ambient" class="icon-btn" title="Soft Cafe Rain Ambience" aria-pressed="false">
+        <button type="button" id="btn-ambient" class="icon-btn" title="Soft Cafe Rain Ambience" aria-label="Soft Cafe Rain Ambience" aria-pressed="false">
           <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M5.5 11.5a3.5 3.5 0 0 1 .4-6.97A4.8 4.8 0 0 1 15.2 6a3 3 0 0 1-.2 5.5H5.5Z" stroke-linejoin="round"/>
             <path d="M7 14.5l-.8 2M10.5 14.5l-.8 2M14 14.5l-.8 2" stroke-linecap="round"/>
@@ -1013,7 +1061,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         <button type="button" id="btn-stealth" class="icon-pill-btn" title="Quick Hide / Boss Mode (B)">
           <span>Hide</span><kbd>B</kbd>
         </button>
-        <button type="button" id="btn-pause" class="icon-btn" title="Pause Menu (Esc)">
+        <button type="button" id="btn-pause" class="icon-btn" title="Pause Menu (Esc)" aria-label="Pause Menu">
           <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M7 4.5v11M13 4.5v11" stroke-linecap="round"/>
           </svg>
@@ -1113,6 +1161,10 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
             <button type="button" id="btn-admire" class="secondary-btn">Admire Tray</button>
             <button type="button" id="btn-replay-box" class="secondary-btn">Organize Again</button>
           </div>
+          <a id="btn-cross-boxbox" class="cross-promo-btn" href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener" hidden>
+            <span aria-hidden="true">🏁</span>
+            <span>Ready for Lights Out? Play BOX BOX GP →</span>
+          </a>
         </div>
       </div>
     </div>
@@ -2341,6 +2393,424 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       <rect x="64" y="34" width="72" height="32" rx="6" fill="#FAF6EE" stroke="#CFAF72" stroke-width="1.5"/>
       <text x="100" y="54" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#5A4636">Mallows</text>
     </svg>`,
+
+    /* --- Pure Formula Grand Prix Paddock Items (Rosso Corsa × Obsidian Black & Gold) --- */
+    f1_helmet: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="80" fill="#C8102E" stroke="#7E091B" stroke-width="3"/>
+      <path d="M82 21 H118 V179 H82 Z" fill="#17191F"/>
+      <path d="M94 20 H106 V180 H94 Z" fill="#F2C438"/>
+      <path d="M36 52 C64 34 136 34 164 52 C176 68 176 98 162 112 C134 96 66 96 38 112 C24 98 24 68 36 52 Z" fill="#14171D" stroke="#E5C26E" stroke-width="3.2"/>
+      <path d="M46 60 C78 46 122 46 154 60" fill="none" stroke="#F0D082" stroke-width="4.5" stroke-linecap="round" opacity="0.88"/>
+      <path d="M56 76 C84 66 116 66 144 76" fill="none" stroke="#DC2228" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+      <circle cx="38" cy="82" r="5.5" fill="#E5C26E"/><circle cx="162" cy="82" r="5.5" fill="#E5C26E"/>
+      <path d="M68 148 H132" stroke="#E5C26E" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="100" y="164" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" letter-spacing="2" fill="#FFFDF8">P1 · GP</text>
+    </svg>`,
+
+    f1_steering: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 44 C24 28 38 22 58 24 L142 24 C162 22 176 28 176 44 L182 146 C182 168 168 178 148 174 L134 152 L66 152 L52 174 C32 178 18 168 18 146 Z" fill="#23272C" stroke="#111417" stroke-width="3"/>
+      <path d="M26 58 L38 58 L38 142 L26 142 Z M162 58 L174 58 L174 142 L162 142 Z" fill="#B8322C" opacity="0.9"/>
+      <circle cx="64" cy="37" r="4" fill="#3EC96A"/><circle cx="76" cy="37" r="4" fill="#3EC96A"/>
+      <circle cx="88" cy="37" r="4" fill="#E6463E"/><circle cx="100" cy="37" r="4" fill="#E6463E"/>
+      <circle cx="112" cy="37" r="4" fill="#A964E8"/><circle cx="124" cy="37" r="4" fill="#A964E8"/><circle cx="136" cy="37" r="4" fill="#A964E8"/>
+      <rect x="64" y="48" width="72" height="34" rx="5" fill="#101417" stroke="#CFA962" stroke-width="1.8"/>
+      <text x="100" y="65" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="12" fill="#52E08A">1:14.8</text>
+      <text x="100" y="77" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.5" fill="#DFC084">GEAR 7 · DRS</text>
+      <circle cx="52" cy="64" r="7.5" fill="#E8B838" stroke="#111" stroke-width="1.6"/>
+      <circle cx="148" cy="64" r="7.5" fill="#3A8FE6" stroke="#111" stroke-width="1.6"/>
+      <circle cx="52" cy="96" r="7.5" fill="#3EC96A" stroke="#111" stroke-width="1.6"/>
+      <circle cx="148" cy="96" r="7.5" fill="#E6463E" stroke="#111" stroke-width="1.6"/>
+      <circle cx="76" cy="112" r="11" fill="#343B42" stroke="#CFA962" stroke-width="2"/><line x1="76" y1="112" x2="82" y2="104" stroke="#E8C678" stroke-width="2.4"/>
+      <circle cx="100" cy="120" r="11" fill="#343B42" stroke="#E6463E" stroke-width="2"/><line x1="100" y1="120" x2="100" y2="110" stroke="#F6F1E6" stroke-width="2.4"/>
+      <circle cx="124" cy="112" r="11" fill="#343B42" stroke="#3EC96A" stroke-width="2"/><line x1="124" y1="112" x2="118" y2="105" stroke="#52E08A" stroke-width="2.4"/>
+      <text x="100" y="144" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="8.5" letter-spacing="1.6" fill="#CFA962">BOX · RADIO</text>
+    </svg>`,
+
+    f1_car_model: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- Front Wing -->
+      <path d="M12 24 C32 14 68 14 88 24 L84 44 L16 44 Z" fill="#C8102E" stroke="#7E091B" stroke-width="2.2"/>
+      <line x1="18" y1="32" x2="82" y2="32" stroke="#F2C438" stroke-width="2"/>
+      <!-- Front Suspension & Soft Slick Tires -->
+      <line x1="26" y1="68" x2="74" y2="68" stroke="#2B3036" stroke-width="4.5"/>
+      <rect x="8" y="48" width="20" height="44" rx="6" fill="#181A1F" stroke="#111" stroke-width="2"/>
+      <rect x="11" y="54" width="3" height="32" rx="1.5" fill="#E63930"/>
+      <rect x="72" y="48" width="20" height="44" rx="6" fill="#181A1F" stroke="#111" stroke-width="2"/>
+      <rect x="86" y="54" width="3" height="32" rx="1.5" fill="#E63930"/>
+      <!-- Nose & Monocoque & Sculpted Sidepods -->
+      <path d="M43 24 L57 24 L61 98 L74 114 L74 188 L62 224 L56 264 L44 264 L38 224 L26 188 L26 114 L39 98 Z" fill="#D4142E" stroke="#850A1C" stroke-width="2.4"/>
+      <path d="M47 36 L53 36 L53 252 L47 252 Z" fill="#F2C438" opacity="0.92"/>
+      <!-- Cockpit & Halo -->
+      <ellipse cx="50" cy="144" rx="11" ry="22" fill="#14161B" stroke="#E5C26E" stroke-width="1.6"/>
+      <circle cx="50" cy="146" r="8" fill="#FFFDF8" stroke="#C8102E" stroke-width="2"/>
+      <path d="M39 144 C39 124 61 124 61 144 M50 124 V134" fill="none" stroke="#111318" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Rear Suspension & Wide Soft Slicks -->
+      <line x1="26" y1="226" x2="74" y2="226" stroke="#2B3036" stroke-width="5"/>
+      <rect x="6" y="200" width="24" height="52" rx="7" fill="#181A1F" stroke="#111" stroke-width="2"/>
+      <rect x="10" y="208" width="3.5" height="36" rx="1.5" fill="#E63930"/>
+      <rect x="70" y="200" width="24" height="52" rx="7" fill="#181A1F" stroke="#111" stroke-width="2"/>
+      <rect x="86.5" y="208" width="3.5" height="36" rx="1.5" fill="#E63930"/>
+      <!-- Rear Wing -->
+      <rect x="16" y="264" width="68" height="22" rx="4" fill="#17191F" stroke="#E5C26E" stroke-width="2.2"/>
+      <text x="50" y="279" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9" fill="#F2D590">GP 01</text>
+    </svg>`,
+
+    f1_radio: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Headband Arch -->
+      <path d="M40 104 C40 34 160 34 160 104" fill="none" stroke="#1B1E24" stroke-width="18" stroke-linecap="round"/>
+      <path d="M48 92 C52 44 148 44 152 92" fill="none" stroke="#E5C26E" stroke-width="3" stroke-dasharray="6 5"/>
+      <!-- Carbon Ear Cups -->
+      <rect x="20" y="88" width="38" height="66" rx="16" fill="#C8102E" stroke="#E5C26E" stroke-width="2.8"/>
+      <rect x="142" y="88" width="38" height="66" rx="16" fill="#C8102E" stroke="#E5C26E" stroke-width="2.8"/>
+      <rect x="30" y="102" width="18" height="38" rx="8" fill="#181A1F"/>
+      <rect x="152" y="102" width="18" height="38" rx="8" fill="#181A1F"/>
+      <!-- Boom Mic -->
+      <path d="M38 148 C48 176 86 178 106 168" fill="none" stroke="#1B1E24" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="112" cy="166" rx="12" ry="8" fill="#14161B" stroke="#E5C26E" stroke-width="2"/>
+      <!-- Pit Wall Radio Badge -->
+      <rect x="64" y="98" width="72" height="44" rx="10" fill="#17191F" stroke="#E5C26E" stroke-width="2.2"/>
+      <circle cx="80" cy="114" r="5" fill="#E02428"/>
+      <text x="106" y="118" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="10" fill="#FFFDF8">RADIO</text>
+      <text x="100" y="133" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9" fill="#E5C26E">BOX BOX</text>
+    </svg>`,
+
+    f1_lights: () => `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="16" width="180" height="68" rx="12" fill="#1A1E22" stroke="#CFA962" stroke-width="2.6"/>
+      ${[34, 67, 100, 133, 166].map((x) => `
+        <rect x="${x - 13}" y="24" width="26" height="42" rx="6" fill="#101214" stroke="#363C42" stroke-width="1.4"/>
+        <circle cx="${x}" cy="36" r="7.5" fill="#E63930" stroke="#FF9B94" stroke-width="1.4"/>
+        <circle cx="${x}" cy="54" r="7.5" fill="#E63930" stroke="#FF9B94" stroke-width="1.4"/>
+      `).join("")}
+      <text x="100" y="79" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="8.5" letter-spacing="2.4" fill="#E8C988">LIGHTS OUT</text>
+    </svg>`,
+
+    f1_tires: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      ${[
+        { y: 54, ring: "#E63930", lbl: "SOFT" },
+        { y: 150, ring: "#E8B838", lbl: "MED" },
+        { y: 246, ring: "#2FA866", lbl: "INTER" },
+      ].map(({ y, ring, lbl }) => `
+        <circle cx="50" cy="${y}" r="42" fill="#1E2226" stroke="#111417" stroke-width="2.6"/>
+        <circle cx="50" cy="${y}" r="34" fill="none" stroke="${ring}" stroke-width="4.5" stroke-dasharray="36 8"/>
+        <circle cx="50" cy="${y}" r="23" fill="#2B3036" stroke="#757D85" stroke-width="1.8"/>
+        <circle cx="50" cy="${y}" r="14.5" fill="#1A1E22" stroke="#CFA962" stroke-width="2"/>
+        <text x="50" y="${y + 3}" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="6.8" fill="#FAF4E6">${lbl}</text>
+      `).join("")}
+    </svg>`,
+
+    f1_champagne: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="38" y="14" width="24" height="62" rx="8" fill="#E5C26E" stroke="#9A7228" stroke-width="2.2"/>
+      <path d="M36 74 C22 96 18 118 18 148 V270 C18 282 26 288 38 288 H62 C74 288 82 282 82 270 V148 C82 118 78 96 64 74 Z" fill="#16181E" stroke="#0B0C10" stroke-width="2.8"/>
+      <rect x="20" y="138" width="60" height="86" rx="6" fill="#FAF5EA" stroke="#E5C26E" stroke-width="2"/>
+      <rect x="20" y="144" width="60" height="12" fill="#C8102E"/>
+      <text x="50" y="177" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#17191F">P1</text>
+      <text x="50" y="196" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9.5" fill="#785518">PODIUM</text>
+      <text x="50" y="212" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="1.6" fill="#5A4E42">BRUT</text>
+      <path d="M22 252 H78" stroke="#E5C26E" stroke-width="4" stroke-dasharray="6 6"/>
+    </svg>`,
+
+    f1_gloves: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(8,4)">
+        <rect x="14" y="54" width="66" height="106" rx="22" fill="#C8102E" stroke="#80091C" stroke-width="2.6"/>
+        <rect x="18" y="24" width="13" height="44" rx="6" fill="#D91A38" stroke="#80091C" stroke-width="2"/>
+        <rect x="33" y="16" width="13" height="50" rx="6" fill="#D91A38" stroke="#80091C" stroke-width="2"/>
+        <rect x="48" y="18" width="13" height="48" rx="6" fill="#D91A38" stroke="#80091C" stroke-width="2"/>
+        <rect x="63" y="28" width="13" height="40" rx="6" fill="#D91A38" stroke="#80091C" stroke-width="2"/>
+        <rect x="18" y="138" width="58" height="24" rx="7" fill="#17191F" stroke="#E5C26E" stroke-width="1.8"/>
+        <path d="M28 84 H66 M28 96 H66" stroke="#F4EDE0" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+      </g>
+      <g transform="translate(102,12)">
+        <rect x="14" y="54" width="66" height="106" rx="22" fill="#F4EDE0" stroke="#B8AA92" stroke-width="2.6"/>
+        <rect x="18" y="28" width="13" height="40" rx="6" fill="#FAF4E8" stroke="#B8AA92" stroke-width="2"/>
+        <rect x="33" y="18" width="13" height="48" rx="6" fill="#FAF4E8" stroke="#B8AA92" stroke-width="2"/>
+        <rect x="48" y="16" width="13" height="50" rx="6" fill="#FAF4E8" stroke="#B8AA92" stroke-width="2"/>
+        <rect x="63" y="24" width="13" height="44" rx="6" fill="#FAF4E8" stroke="#B8AA92" stroke-width="2"/>
+        <path d="M26 78 H68 M26 92 H68" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/>
+        <rect x="18" y="138" width="58" height="22" rx="7" fill="#17191F" stroke="#E5C26E" stroke-width="1.8"/>
+      </g>
+    </svg>`,
+
+    f1_pass: () => `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="14" width="176" height="72" rx="11" fill="#FCF8EF" stroke="#C4B69E" stroke-width="2.6"/>
+      <rect x="14" y="16" width="54" height="68" rx="9" fill="#17191F"/>
+      <text x="41" y="45" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#E8C988">VIP</text>
+      <text x="41" y="62" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.5" letter-spacing="1.2" fill="#F6F0E3">PIT LANE</text>
+      <text x="126" y="39" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#1E1C18">GRID WALK</text>
+      <path d="M84 56 C96 42 122 44 134 56 C144 66 164 60 170 50" fill="none" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/>
+      <text x="126" y="74" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.2" letter-spacing="1.4" fill="#7D7162">GRAND PRIX CLUB · SUN</text>
+    </svg>`,
+
+    f1_board_l: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 14 H86 C92 14 96 18 96 24 V104 H178 C184 104 188 108 188 114 V178 C188 184 184 188 178 188 H22 C16 188 12 184 12 178 V24 C12 18 14 14 18 14 Z" fill="#17191F" stroke="#E5C26E" stroke-width="2.8"/>
+      <!-- Pit Wall Flip Board (top-left + bottom-left) -->
+      <rect x="22" y="24" width="64" height="32" rx="5" fill="#101216" stroke="#3D444C" stroke-width="1.5"/>
+      <text x="54" y="46" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="18" fill="#F2D24B">P1</text>
+      <rect x="22" y="64" width="64" height="30" rx="5" fill="#101216" stroke="#3D444C" stroke-width="1.5"/>
+      <text x="54" y="84" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="13" fill="#52E08A">-1.8s</text>
+      <rect x="22" y="106" width="64" height="32" rx="5" fill="#C8102E"/>
+      <text x="54" y="128" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="15" fill="#FFFDF8">BOX</text>
+      <rect x="22" y="146" width="64" height="30" rx="5" fill="#101216" stroke="#3D444C" stroke-width="1.5"/>
+      <text x="54" y="166" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="12" fill="#F6F1E6">LAP 58</text>
+      <!-- Brass Split Stopwatch (bottom-right) -->
+      <circle cx="142" cy="146" r="30" fill="#E5C26E" stroke="#8C682C" stroke-width="2.6"/>
+      <circle cx="142" cy="146" r="23" fill="#121419"/>
+      <line x1="142" y1="146" x2="142" y2="128" stroke="#F6F0E3" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="142" y1="146" x2="156" y2="142" stroke="#E02428" stroke-width="2" stroke-linecap="round"/>
+      <text x="142" y="160" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="7" fill="#E5C26E">1.89s</text>
+    </svg>`,
+
+    f1_trophy_l: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 12 H182 C188 12 190 16 190 22 V180 C190 186 186 188 180 188 H114 C108 188 104 184 104 178 V96 H18 C12 96 10 92 10 86 V20 C10 14 14 12 18 12 Z" fill="#F3ECE0" stroke="#C5B69C" stroke-width="2.6"/>
+      <!-- Checkered Flag (top-left + top-right) -->
+      <g transform="translate(22,22)">
+        <rect width="74" height="58" rx="6" fill="#FFFDF8" stroke="#222" stroke-width="2"/>
+        ${Array.from({ length: 3 }, (_, r) => Array.from({ length: 4 }, (__, c) => ((r + c) % 2 === 0 ? `<rect x="${2 + c * 17.5}" y="${2 + r * 18}" width="17.5" height="18" fill="#181A1F"/>` : "")).join("")).join("")}
+      </g>
+      <!-- Brushed Brass Grand Prix Trophy (right column) -->
+      <path d="M122 30 H174 L164 84 C162 98 134 98 132 84 Z" fill="#E6C372" stroke="#9A722E" stroke-width="2.6"/>
+      <path d="M122 38 C108 38 108 66 126 68 M174 38 C188 38 188 66 170 68" fill="none" stroke="#B68B40" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="142" y="92" width="12" height="42" fill="#D9B460" stroke="#9A722E" stroke-width="2"/>
+      <rect x="124" y="134" width="48" height="14" rx="4" fill="#C8102E" stroke="#E5C26E" stroke-width="2"/>
+      <rect x="118" y="148" width="60" height="24" rx="5" fill="#17191F" stroke="#E5C26E" stroke-width="2"/>
+      <text x="148" y="164" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#E8C988">1ST GP</text>
+    </svg>`,
+
+    /* --- Grandstand Day Bag (Live Spectator Essentials — Rosso Corsa × Black-Gold!) --- */
+    spec_cap: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M36 96 C36 44 164 44 164 96 C164 148 140 166 100 166 C60 166 36 148 36 96 Z" fill="#C8102E" stroke="#7E091B" stroke-width="3"/>
+      <path d="M40 132 C68 184 132 184 160 132 C136 150 64 150 40 132 Z" fill="#17191F" stroke="#0B0C10" stroke-width="2.6"/>
+      <path d="M52 146 C82 172 118 172 148 146" fill="none" stroke="#E8C988" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M100 48 V136 M62 58 Q100 84 138 58" fill="none" stroke="#9B0B22" stroke-width="2"/>
+      <circle cx="100" cy="64" r="6" fill="#F2C438"/>
+      <rect x="70" y="90" width="60" height="28" rx="6" fill="#17191F" stroke="#F2C438" stroke-width="2"/>
+      <text x="100" y="109" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="15" fill="#F2D590">GP 01</text>
+    </svg>`,
+
+    spec_poncho: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="18" width="164" height="164" rx="20" fill="#DDE8EE" stroke="#9EB5C2" stroke-width="3"/>
+      <rect x="30" y="30" width="140" height="140" rx="14" fill="#EEF5F9" stroke="#BDD0DB" stroke-width="2"/>
+      <path d="M30 82 H170 M100 30 V170" stroke="#CFE0E9" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="44" y="64" width="112" height="72" rx="10" fill="#17191F" stroke="#E5C26E" stroke-width="2"/>
+      <path d="M84 84 C84 76 116 76 116 84 L122 92 H78 Z" fill="#6BB6E3"/>
+      <circle cx="90" cy="99" r="2.5" fill="#8CD0F5"/><circle cx="100" cy="102" r="2.5" fill="#8CD0F5"/><circle cx="110" cy="99" r="2.5" fill="#8CD0F5"/>
+      <text x="100" y="118" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="11" fill="#F6F1E6">RAIN PONCHO</text>
+      <text x="100" y="130" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="1.4" fill="#E8C988">TRACKSIDE READY</text>
+    </svg>`,
+
+    spec_bottle: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="34" y="14" width="32" height="22" rx="8" fill="#17191F" stroke="#111" stroke-width="2"/>
+      <path d="M36 18 C36 6 64 6 64 18" fill="none" stroke="#E5C26E" stroke-width="4" stroke-linecap="round"/>
+      <rect x="20" y="36" width="60" height="250" rx="22" fill="#F5F0E6" stroke="#C0B39B" stroke-width="2.8"/>
+      <rect x="22" y="100" width="56" height="18" fill="#C8102E"/>
+      ${Array.from({ length: 7 }, (_, i) => (i % 2 === 0 ? `<rect x="${22 + i * 8}" y="118" width="8" height="8" fill="#17191F"/>` : `<rect x="${22 + i * 8}" y="126" width="8" height="8" fill="#17191F"/>`)).join("")}
+      <text x="50" y="176" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#17191F">HYDRATE</text>
+      <text x="50" y="194" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1.2" fill="#C8102E">LAP 58 · ICE</text>
+      <rect x="22" y="254" width="56" height="24" rx="10" fill="#E5C26E" opacity="0.55"/>
+    </svg>`,
+
+    spec_binoculars: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="24" y="24" width="64" height="152" rx="26" fill="#1B1E25" stroke="#0C0E12" stroke-width="3"/>
+      <rect x="112" y="24" width="64" height="152" rx="26" fill="#1B1E25" stroke="#0C0E12" stroke-width="3"/>
+      <rect x="26" y="70" width="60" height="14" fill="#C8102E" opacity="0.9"/>
+      <rect x="114" y="70" width="60" height="14" fill="#C8102E" opacity="0.9"/>
+      <rect x="78" y="76" width="44" height="48" rx="10" fill="#262A32" stroke="#E5C26E" stroke-width="2.4"/>
+      <circle cx="100" cy="100" r="14" fill="#E5C26E" stroke="#8C682C" stroke-width="2"/>
+      <rect x="30" y="22" width="52" height="26" rx="10" fill="#23282D" stroke="#E5C26E" stroke-width="2.2"/>
+      <rect x="118" y="22" width="52" height="26" rx="10" fill="#23282D" stroke="#E5C26E" stroke-width="2.2"/>
+      <rect x="34" y="150" width="44" height="26" rx="10" fill="#23282D" stroke="#E5C26E" stroke-width="2.2"/>
+      <rect x="122" y="150" width="44" height="26" rx="10" fill="#23282D" stroke="#E5C26E" stroke-width="2.2"/>
+      <ellipse cx="56" cy="35" rx="16" ry="6" fill="#4E7896" opacity="0.8"/>
+      <ellipse cx="144" cy="35" rx="16" ry="6" fill="#4E7896" opacity="0.8"/>
+      <text x="56" y="114" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#E8C988">8×25</text>
+      <text x="144" y="114" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#E8C988">PIT VIEW</text>
+    </svg>`,
+
+    spec_earplugs: () => `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="14" width="176" height="72" rx="22" fill="#17191F" stroke="#E5C26E" stroke-width="2.6"/>
+      <circle cx="54" cy="50" r="24" fill="#242830" stroke="#E5C26E" stroke-width="2.4"/>
+      <circle cx="54" cy="50" r="12" fill="none" stroke="#E8C988" stroke-width="5"/>
+      <circle cx="146" cy="50" r="24" fill="#C8102E" stroke="#E5C26E" stroke-width="2.4"/>
+      <circle cx="146" cy="50" r="12" fill="none" stroke="#FAF4E6" stroke-width="5"/>
+      <text x="100" y="46" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="11" fill="#F6F1E6">32 dB</text>
+      <text x="100" y="61" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="1.2" fill="#E8C988">EARPLUGS</text>
+    </svg>`,
+
+    spec_powerbank: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="16" y="18" width="68" height="214" rx="16" fill="#1C1F26" stroke="#E5C26E" stroke-width="2.8"/>
+      <circle cx="50" cy="96" r="24" fill="none" stroke="#E5C26E" stroke-width="4"/>
+      <line x1="50" y1="126" x2="50" y2="140" stroke="#E5C26E" stroke-width="4" stroke-linecap="round"/>
+      <text x="50" y="172" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="11" fill="#F5F0E6">20K mAh</text>
+      <circle cx="34" cy="200" r="3.5" fill="#46C978"/><circle cx="45" cy="200" r="3.5" fill="#46C978"/><circle cx="56" cy="200" r="3.5" fill="#46C978"/><circle cx="67" cy="200" r="3.5" fill="#46C978"/>
+      <path d="M36 232 C36 278 64 278 64 232" fill="none" stroke="#C8102E" stroke-width="8" stroke-linecap="round"/>
+      <rect x="40" y="266" width="20" height="18" rx="4" fill="#14161B"/>
+    </svg>`,
+
+    spec_fan: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="36" y="148" width="28" height="136" rx="14" fill="#1C1F26" stroke="#E5C26E" stroke-width="2.4"/>
+      <circle cx="50" cy="196" r="8" fill="#C8102E" stroke="#F2C438" stroke-width="2"/>
+      <circle cx="50" cy="86" r="44" fill="#FAF5EA" stroke="#BFB29A" stroke-width="3"/>
+      <circle cx="50" cy="86" r="36" fill="#F5EAEA" stroke="#C8102E" stroke-width="2"/>
+      <path d="M50 86 Q64 56 76 74 Q64 88 50 86 Z M50 86 Q76 102 60 116 Q48 102 50 86 Z M50 86 Q24 102 26 78 Q40 76 50 86 Z M50 86 Q34 52 58 56 Q56 72 50 86 Z" fill="#1B1E25" opacity="0.86"/>
+      <circle cx="50" cy="86" r="10" fill="#E5C26E"/>
+      <text x="50" y="250" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#E5C26E">COOL</text>
+    </svg>`,
+
+    spec_cushion: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M74 28 C74 12 126 12 126 28" fill="none" stroke="#17191F" stroke-width="7" stroke-linecap="round"/>
+      <rect x="18" y="30" width="164" height="154" rx="22" fill="#C8102E" stroke="#7E091B" stroke-width="3"/>
+      <path d="M22 82 H178 M22 132 H178 M74 34 V180 M126 34 V180" stroke="#9A0B22" stroke-width="2.4"/>
+      <rect x="52" y="88" width="96" height="38" rx="8" fill="#17191F" stroke="#E5C26E" stroke-width="2"/>
+      <text x="100" y="106" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#F5F0E6">SEAT PAD</text>
+      <text x="100" y="119" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.2" fill="#E5C26E">GRANDSTAND A</text>
+    </svg>`,
+
+    spec_ticket: () => `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="14" width="176" height="72" rx="10" fill="#FCF8EE" stroke="#C5B69D" stroke-width="2.6"/>
+      <rect x="14" y="16" width="46" height="68" rx="8" fill="#C8102E"/>
+      <text x="37" y="46" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="13" fill="#FFFDF8">3-DAY</text>
+      <text x="37" y="63" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#F6DFC0">PASS</text>
+      <text x="125" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12.5" fill="#1E1C18">TURN 1 STAND</text>
+      <text x="125" y="57" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.6" fill="#17191F">SEC B · ROW 12 · SEAT 08</text>
+      <line x1="72" y1="68" x2="174" y2="68" stroke="#E5C26E" stroke-width="2" stroke-dasharray="4 4"/>
+    </svg>`,
+
+    spec_camera_l: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 14 H86 C92 14 96 18 96 24 V104 H178 C184 104 188 108 188 114 V178 C188 184 184 188 178 188 H22 C16 188 12 184 12 178 V24 C12 18 14 14 18 14 Z" fill="#EFE7DA" stroke="#C4B69E" stroke-width="2.6"/>
+      <!-- Pocket SPF 50+ Stick (top-left) -->
+      <rect x="28" y="24" width="52" height="72" rx="12" fill="#F2C85B" stroke="#C49428" stroke-width="2.2"/>
+      <rect x="30" y="26" width="48" height="22" rx="8" fill="#FFFDF8"/>
+      <text x="54" y="66" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="11" fill="#4E3408">SPF50</text>
+      <text x="54" y="81" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#6E4A10">SUN STICK</text>
+      <!-- Compact Trackside Camera (bottom row) -->
+      <rect x="24" y="114" width="150" height="64" rx="14" fill="#17191F" stroke="#0C0E12" stroke-width="2.4"/>
+      <rect x="26" y="130" width="146" height="32" fill="#C8102E"/>
+      <circle cx="102" cy="146" r="24" fill="#D5D0C7" stroke="#E5C26E" stroke-width="2.6"/>
+      <circle cx="102" cy="146" r="15" fill="#15191D"/>
+      <circle cx="96" cy="140" r="4.5" fill="#6791AC"/>
+      <circle cx="44" cy="124" r="5" fill="#E5C26E"/>
+    </svg>`,
+
+    spec_flag_l: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 12 H182 C188 12 190 16 190 22 V180 C190 186 186 188 180 188 H114 C108 188 104 184 104 178 V96 H18 C12 96 10 92 10 86 V20 C10 14 14 12 18 12 Z" fill="#F4EEE3" stroke="#C5B69C" stroke-width="2.6"/>
+      <!-- Mini Hand-Wave Checkered Flag (top row) -->
+      <rect x="22" y="22" width="106" height="62" rx="6" fill="#FFFDF8" stroke="#222" stroke-width="2"/>
+      ${Array.from({ length: 3 }, (_, r) => Array.from({ length: 5 }, (__, c) => ((r + c) % 2 === 0 ? `<rect x="${24 + c * 20.5}" y="${24 + r * 19.5}" width="20.5" height="19.5" fill="#17191F"/>` : "")).join("")).join("")}
+      <rect x="134" y="20" width="10" height="156" rx="5" fill="#C8102E"/>
+      <!-- Pocket Tissue Pack (bottom-right) -->
+      <rect x="150" y="106" width="32" height="70" rx="8" fill="#17191F" stroke="#E5C26E" stroke-width="2"/>
+      <text x="166" y="145" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#F2D590" transform="rotate(-90 166 145)">TISSUES</text>
+    </svg>`,
+
+    /* --- Grand Prix Flyaway (Overseas Race Weekend Luggage — Rosso Corsa × Black-Gold!) --- */
+    fly_jacket: () => `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="14" width="272" height="172" rx="20" fill="#C8102E" stroke="#7E091B" stroke-width="3"/>
+      <path d="M116 16 L150 48 L184 16" fill="#17191F" stroke="#E5C26E" stroke-width="2.6"/>
+      <line x1="150" y1="48" x2="150" y2="184" stroke="#E5C26E" stroke-width="3"/>
+      <rect x="16" y="84" width="268" height="22" fill="#17191F"/>
+      <rect x="16" y="106" width="268" height="8" fill="#F2C438"/>
+      <rect x="44" y="42" width="52" height="28" rx="6" fill="#17191F" stroke="#E5C26E" stroke-width="1.8"/>
+      <text x="70" y="60" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#F2D590">GP TEAM</text>
+      <circle cx="226" cy="56" r="14" fill="#F2C438"/>
+      <text x="226" y="60" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="10" fill="#17191F">01</text>
+    </svg>`,
+
+    fly_headset: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 106 C40 30 160 30 160 106" fill="none" stroke="#1C1F26" stroke-width="18" stroke-linecap="round"/>
+      <path d="M48 94 C52 44 148 44 152 94" fill="none" stroke="#E5C26E" stroke-width="3"/>
+      <rect x="20" y="92" width="42" height="74" rx="18" fill="#232730" stroke="#E5C26E" stroke-width="2.8"/>
+      <rect x="138" y="92" width="42" height="74" rx="18" fill="#232730" stroke="#E5C26E" stroke-width="2.8"/>
+      <rect x="30" y="104" width="22" height="50" rx="10" fill="#C8102E"/>
+      <rect x="148" y="104" width="22" height="50" rx="10" fill="#C8102E"/>
+      <rect x="61" y="125" width="78" height="19" rx="9.5" fill="#17191F" stroke="#E5C26E" stroke-width="1.5"/>
+      <text x="100" y="138" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9.2" fill="#F2D590">ANC · FLIGHT</text>
+    </svg>`,
+
+    fly_umbrella: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="26" y="26" width="48" height="214" rx="22" fill="#17191F" stroke="#0B0C10" stroke-width="2.8"/>
+      <path d="M28 118 H72" stroke="#C8102E" stroke-width="6"/>
+      <path d="M28 134 H72" stroke="#E5C26E" stroke-width="4"/>
+      <rect x="36" y="240" width="28" height="44" rx="10" fill="#C8102E" stroke="#7E091B" stroke-width="2.4"/>
+      <circle cx="50" cy="20" r="8" fill="#E5C26E"/>
+      <text x="50" y="182" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#F2D590" transform="rotate(-90 50 182)">WET RACE</text>
+    </svg>`,
+
+    fly_boarding: () => `<svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="14" width="276" height="72" rx="11" fill="#FCF8EF" stroke="#C5B8A0" stroke-width="2.6"/>
+      <rect x="14" y="16" width="76" height="68" rx="9" fill="#17191F"/>
+      <text x="52" y="45" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#E8C988">FLYAWAY</text>
+      <text x="52" y="63" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#F6F0E3">GP WKND</text>
+      <text x="164" y="42" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="16" fill="#C8102E">TPE ✈ NCE</text>
+      <text x="164" y="64" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#5A5045">SEAT 14A · GATE B4 · SUN</text>
+      <line x1="238" y1="22" x2="238" y2="78" stroke="#C5B8A0" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M250 28 V72 M256 28 V72 M262 28 V72 M270 28 V72 M276 28 V72" stroke="#17191F" stroke-width="2.4"/>
+    </svg>`,
+
+    fly_shades: () => `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 40 H184" stroke="#E5C26E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 32 H86 C86 68 72 82 54 82 C36 82 22 68 22 32 Z" fill="#17191F" stroke="#E5C26E" stroke-width="3.2"/>
+      <path d="M114 32 H178 C178 68 164 82 146 82 C128 82 114 68 114 32 Z" fill="#17191F" stroke="#E5C26E" stroke-width="3.2"/>
+      <path d="M34 44 L50 68 M126 44 L142 68" stroke="#F0D082" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    </svg>`,
+
+    fly_shuttle: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 10 L50 112 L68 10" fill="none" stroke="#C8102E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 10 L50 112 L68 10" fill="none" stroke="#E5C26E" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect x="14" y="122" width="72" height="164" rx="12" fill="#FCF8EF" stroke="#C5B8A0" stroke-width="2.6"/>
+      <rect x="16" y="124" width="68" height="38" rx="10" fill="#17191F"/>
+      <text x="50" y="148" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="10" fill="#F2D590">CIRCUIT</text>
+      <text x="50" y="186" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#1E1C18">SHUTTLE</text>
+      <text x="50" y="204" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#6E6254">EXPRESS</text>
+      <path d="M28 242 C36 220 66 220 72 246 C74 262 34 268 28 242 Z" fill="none" stroke="#C8102E" stroke-width="3"/>
+    </svg>`,
+
+    fly_lens: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="82" fill="#17191F" stroke="#0B0C10" stroke-width="3"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#C8102E" stroke-width="4.5"/>
+      <circle cx="100" cy="100" r="56" fill="#111318" stroke="#E5C26E" stroke-width="2.2"/>
+      <circle cx="100" cy="100" r="38" fill="#1B2A38"/>
+      <circle cx="84" cy="84" r="14" fill="#5B95B8" opacity="0.55"/>
+      <circle cx="118" cy="116" r="6" fill="#FFFFFF" opacity="0.6"/>
+      <text x="100" y="162" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="9" fill="#E8C988">70-200mm f/2.8</text>
+    </svg>`,
+
+    fly_wipes: () => `<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="14" width="176" height="72" rx="16" fill="#1C1F26" stroke="#E5C26E" stroke-width="2.6"/>
+      <rect x="52" y="30" width="96" height="40" rx="12" fill="#FAF5EA" stroke="#E5C26E" stroke-width="2"/>
+      <text x="100" y="48" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="10" fill="#17191F">COOL WIPES</text>
+      <text x="100" y="61" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#C8102E">20K STEPS CARE</text>
+    </svg>`,
+
+    fly_sharpie_l: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 12 H180 C186 12 188 16 188 22 V86 C188 92 184 96 178 96 H96 V178 C96 184 92 188 86 188 H22 C16 188 12 184 12 178 V22 C12 16 14 12 18 12 Z" fill="#F4EFE4" stroke="#C5B69C" stroke-width="2.6"/>
+      <!-- Silver Autograph Marker (top bar) -->
+      <rect x="22" y="34" width="128" height="32" rx="12" fill="#D4D8DD" stroke="#858D96" stroke-width="2.4"/>
+      <rect x="140" y="34" width="38" height="32" rx="8" fill="#17191F"/>
+      <text x="82" y="54" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="12" fill="#17191F">Autograph</text>
+      <!-- Fan Zone Driver Card (bottom-left) -->
+      <rect x="22" y="106" width="64" height="72" rx="8" fill="#C8102E" stroke="#E5C26E" stroke-width="2"/>
+      <text x="54" y="138" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#FFFDF8">FAN</text>
+      <text x="54" y="156" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#FFFDF8">SIGN ME</text>
+    </svg>`,
+
+    fly_pin_l: () => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <path d="M112 12 H182 C188 12 190 16 190 22 V180 C190 186 186 190 178 190 H22 C14 190 10 186 10 178 V114 C10 108 14 104 22 104 H104 V22 C104 16 108 12 112 12 Z" fill="#17191F" stroke="#E5C26E" stroke-width="2.6"/>
+      <!-- Enamel Circuit Souvenir Pin (top-right) -->
+      <circle cx="148" cy="58" r="28" fill="#FAF5EA" stroke="#E5C26E" stroke-width="3"/>
+      <path d="M132 64 C132 46 154 44 162 56 C168 66 154 74 132 64 Z" fill="none" stroke="#C8102E" stroke-width="3.5"/>
+      <!-- Soft Tire Souvenir Keychain (bottom-left + bottom-right) -->
+      <circle cx="56" cy="148" r="26" fill="#111318" stroke="#E63930" stroke-width="4.5"/>
+      <circle cx="56" cy="148" r="10" fill="#E5C26E"/>
+      <rect x="114" y="128" width="62" height="40" rx="8" fill="#C8102E" stroke="#E5C26E" stroke-width="2"/>
+      <text x="145" y="152" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="10" fill="#FFFDF8">MERCH</text>
+    </svg>`,
+
+    fly_mist: () => `<svg viewBox="0 0 100 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="36" y="18" width="28" height="40" rx="6" fill="#17191F" stroke="#E5C26E" stroke-width="2"/>
+      <rect x="20" y="58" width="60" height="226" rx="22" fill="#F5F0E6" stroke="#C0B39B" stroke-width="2.8"/>
+      <rect x="24" y="114" width="52" height="96" rx="8" fill="#17191F" stroke="#E5C26E" stroke-width="1.8"/>
+      <text x="50" y="152" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#F2D590">COOL</text>
+      <text x="50" y="170" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#FFFDF8">Mist</text>
+      <text x="50" y="192" text-anchor="middle" font-family="ui-monospace,monospace" font-size="7.2" fill="#E86066">TRACK DAY</text>
+    </svg>`,
   };
   const hasArt = (id) => typeof id === "string" && Object.prototype.hasOwnProperty.call(ART_BUILDERS, id);
   const getItemSvg = (id) => (hasArt(id) ? ART_BUILDERS[id]() : ART_BUILDERS.earbuds());
@@ -2454,6 +2924,87 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
           check: (ps, lvl) => { const m = ps.find((i) => i.id === "cocoa_mug"), t = ps.find((i) => i.id === "cocoa_tin"); return pieceInRegion(m, 5, 6, 0, 4) && pieceInRegion(t, 5, 6, 0, 4) && arePiecesAdjacent(m, t, lvl); } },
         { id: "winter-window", label: "Snowy Keepsakes", hint: "Rest Tartan Scarf right beside Snow Globe",
           check: (ps, lvl) => arePiecesAdjacent(ps.find((i) => i.id === "tartan_scarf"), ps.find((i) => i.id === "snow_globe"), lvl) },
+      ],
+    },
+    {
+      id: "paddock-weekend", title: "Paddock Weekend", subtitle: "Grand Prix garage, pit wall & podium chest",
+      description: "1:43 Formula race car, carbon steering wheel, racing helmet, slick tire trio, 5 red lights & P1 trophy.",
+      theme: "paddock", isPaddock: true, tag: "✦ New · Grand Prix", cols: 7, rows: 5,
+      hWalls: [], vWalls: [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4]],
+      previewItems: ["f1_car_model", "f1_steering", "f1_helmet"],
+      victoryNote: "Five lights out, tires warmed, podium champagne chilled. Lights out & away we go.",
+      items: [
+        { id: "f1_helmet", name: "Full-Face GP Helmet", artId: "f1_helmet", material: "ceramic", shape: RECT(2, 2), solution: { col: 0, row: 0, rot: 0 } },
+        { id: "f1_steering", name: "Carbon Formula Steering Wheel", artId: "f1_steering", material: "metal", shape: RECT(2, 2), solution: { col: 2, row: 0, rot: 0 } },
+        { id: "f1_car_model", name: "1:43 Formula Race Car", artId: "f1_car_model", material: "metal", shape: RECT(1, 3), solution: { col: 0, row: 2, rot: 0 } },
+        { id: "f1_radio", name: "Pit Wall Team Radio Headset", artId: "f1_radio", material: "metal", shape: RECT(2, 2), solution: { col: 1, row: 2, rot: 0 } },
+        { id: "f1_lights", name: "Five Red Lights Gantry", artId: "f1_lights", material: "metal", shape: RECT(2, 1), solution: { col: 1, row: 4, rot: 0 } },
+        { id: "f1_tires", name: "Soft · Med · Inter Tire Set", artId: "f1_tires", material: "fabric", shape: RECT(1, 3), solution: { col: 3, row: 2, rot: 0 } },
+        { id: "f1_champagne", name: "P1 Podium Champagne", artId: "f1_champagne", material: "glass", shape: RECT(1, 3), solution: { col: 4, row: 0, rot: 0 } },
+        { id: "f1_gloves", name: "Flame-Resistant Racing Gloves", artId: "f1_gloves", material: "fabric", shape: RECT(2, 2), solution: { col: 5, row: 0, rot: 0 } },
+        { id: "f1_pass", name: "VIP Pit Lane Grid Pass", artId: "f1_pass", material: "paper", shape: RECT(2, 1), solution: { col: 5, row: 2, rot: 0 } },
+        { id: "f1_board_l", name: "Pit Board & 1.89s Stopwatch", artId: "f1_board_l", material: "metal", shape: [[1, 0], [1, 1]], solution: { col: 4, row: 3, rot: 0 } },
+        { id: "f1_trophy_l", name: "Checkered Flag & P1 Cup", artId: "f1_trophy_l", material: "metal", shape: [[1, 1], [0, 1]], solution: { col: 5, row: 3, rot: 0 } },
+      ],
+      bonuses: [
+        { id: "cockpit-ready", label: "Cockpit Ready", hint: "Place GP Helmet right beside the Formula Steering Wheel",
+          check: (ps, lvl) => arePiecesAdjacent(ps.find((i) => i.id === "f1_helmet"), ps.find((i) => i.id === "f1_steering"), lvl) },
+        { id: "podium-ready", label: "Grid to Podium", hint: "Keep Formula Car & Podium Champagne upright",
+          check: (ps) => ["f1_car_model", "f1_champagne"].every((id) => { const p = ps.find((i) => i.id === id); return p && p.placed && ((p.rot % 4) + 4) % 4 === 0; }) },
+      ],
+    },
+    {
+      id: "grandstand-day-bag", title: "Grandstand Day Bag", subtitle: "Everything you actually pack for race day live",
+      description: "Team cap, rain poncho, 32dB earplugs, binoculars, 20K power bank, cooling fan, bleacher seat pad & 3-day pass.",
+      theme: "grandstand", isPaddock: true, tag: "✦ GP Live · Trackside", cols: 7, rows: 5,
+      hWalls: [], vWalls: [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4]],
+      previewItems: ["spec_cap", "spec_binoculars", "spec_earplugs"],
+      victoryNote: "Earplugs in, poncho packed, seat pad down — bring on Lights Out!",
+      items: [
+        { id: "spec_cap", name: "Stitched GP Team Cap", artId: "spec_cap", material: "fabric", shape: RECT(2, 2), solution: { col: 0, row: 0, rot: 0 } },
+        { id: "spec_poncho", name: "Trackside Rain Poncho", artId: "spec_poncho", material: "paper", shape: RECT(2, 2), solution: { col: 2, row: 0, rot: 0 } },
+        { id: "spec_bottle", name: "Insulated Race Tumbler", artId: "spec_bottle", material: "metal", shape: RECT(1, 3), solution: { col: 0, row: 2, rot: 0 } },
+        { id: "spec_binoculars", name: "8×25 Pit-View Binoculars", artId: "spec_binoculars", material: "metal", shape: RECT(2, 2), solution: { col: 1, row: 2, rot: 0 } },
+        { id: "spec_earplugs", name: "32dB Noise Earplugs", artId: "spec_earplugs", material: "metal", shape: RECT(2, 1), solution: { col: 1, row: 4, rot: 0 } },
+        { id: "spec_powerbank", name: "20K Magnetic Power Bank", artId: "spec_powerbank", material: "metal", shape: RECT(1, 3), solution: { col: 3, row: 2, rot: 0 } },
+        { id: "spec_fan", name: "Mini Handheld Cooling Fan", artId: "spec_fan", material: "metal", shape: RECT(1, 3), solution: { col: 4, row: 0, rot: 0 } },
+        { id: "spec_cushion", name: "Foldable Bleacher Seat Pad", artId: "spec_cushion", material: "fabric", shape: RECT(2, 2), solution: { col: 5, row: 0, rot: 0 } },
+        { id: "spec_ticket", name: "3-Day Grandstand Pass", artId: "spec_ticket", material: "paper", shape: RECT(2, 1), solution: { col: 5, row: 2, rot: 0 } },
+        { id: "spec_camera_l", name: "Track Camera & SPF 50+", artId: "spec_camera_l", material: "metal", shape: [[1, 0], [1, 1]], solution: { col: 4, row: 3, rot: 0 } },
+        { id: "spec_flag_l", name: "Checkered Flag & Tissues", artId: "spec_flag_l", material: "paper", shape: [[1, 1], [0, 1]], solution: { col: 5, row: 3, rot: 0 } },
+      ],
+      bonuses: [
+        { id: "weather-proof", label: "Sun & Rain Ready", hint: "Place GP Cap right beside the Rain Poncho",
+          check: (ps, lvl) => arePiecesAdjacent(ps.find((i) => i.id === "spec_cap"), ps.find((i) => i.id === "spec_poncho"), lvl) },
+        { id: "all-day-power", label: "Full-Day Stamina", hint: "Keep Insulated Tumbler & Power Bank upright",
+          check: (ps) => ["spec_bottle", "spec_powerbank"].every((id) => { const p = ps.find((i) => i.id === id); return p && p.placed && ((p.rot % 4) + 4) % 4 === 0; }) },
+      ],
+    },
+    {
+      id: "grand-prix-flyaway", title: "Grand Prix Flyaway", subtitle: "Weekend carry-on for flying to an overseas race",
+      description: "Team jacket, ANC headphones, 70-200mm zoom lens, boarding pass, shuttle card, silver autograph pen & track merch.",
+      theme: "flyaway", isPaddock: true, tag: "✦ GP Live · Flyaway", cols: 6, rows: 6,
+      hWalls: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]], vWalls: [[2, 3], [2, 4], [2, 5]],
+      previewItems: ["fly_jacket", "fly_lens", "fly_boarding"],
+      victoryNote: "Boarding pass checked, 70-200mm packed, silver autograph marker ready for the Fan Zone.",
+      items: [
+        { id: "fly_jacket", name: "Folded GP Team Jacket", artId: "fly_jacket", material: "fabric", shape: RECT(3, 2), solution: { col: 0, row: 0, rot: 0 } },
+        { id: "fly_headset", name: "ANC Flight Headphones", artId: "fly_headset", material: "metal", shape: RECT(2, 2), solution: { col: 3, row: 0, rot: 0 } },
+        { id: "fly_umbrella", name: "Wet-Race Folding Umbrella", artId: "fly_umbrella", material: "fabric", shape: RECT(1, 3), solution: { col: 5, row: 0, rot: 0 } },
+        { id: "fly_boarding", name: "GP Weekend Boarding Pass", artId: "fly_boarding", material: "paper", shape: RECT(3, 1), solution: { col: 0, row: 2, rot: 0 } },
+        { id: "fly_shades", name: "Polarized Track Shades", artId: "fly_shades", material: "metal", shape: RECT(2, 1), solution: { col: 3, row: 2, rot: 0 } },
+        { id: "fly_shuttle", name: "Circuit Shuttle Lanyard", artId: "fly_shuttle", material: "paper", shape: RECT(1, 3), solution: { col: 0, row: 3, rot: 0 } },
+        { id: "fly_lens", name: "70-200mm Track Zoom Lens", artId: "fly_lens", material: "glass", shape: RECT(2, 2), solution: { col: 1, row: 3, rot: 0 } },
+        { id: "fly_wipes", name: "Cooling Wipes (20K Steps)", artId: "fly_wipes", material: "paper", shape: RECT(2, 1), solution: { col: 1, row: 5, rot: 0 } },
+        { id: "fly_sharpie_l", name: "Silver Autograph Pen & Card", artId: "fly_sharpie_l", material: "paper", shape: [[1, 1], [1, 0]], solution: { col: 3, row: 3, rot: 0 } },
+        { id: "fly_pin_l", name: "Circuit Pin & Tire Keychain", artId: "fly_pin_l", material: "metal", shape: [[0, 1], [1, 1]], solution: { col: 3, row: 4, rot: 0 } },
+        { id: "fly_mist", name: "Track-Day Cooling Mist", artId: "fly_mist", material: "glass", shape: RECT(1, 3), solution: { col: 5, row: 3, rot: 0 } },
+      ],
+      bonuses: [
+        { id: "fan-zone-ready", label: "Gate to Grandstand", hint: "Place GP Jacket beside ANC Headphones",
+          check: (ps, lvl) => arePiecesAdjacent(ps.find((i) => i.id === "fly_jacket"), ps.find((i) => i.id === "fly_headset"), lvl) },
+        { id: "track-walker", label: "Rain or Shine Walker", hint: "Keep Wet-Race Umbrella & Shuttle Lanyard upright",
+          check: (ps) => ["fly_umbrella", "fly_shuttle"].every((id) => { const p = ps.find((i) => i.id === id); return p && p.placed && ((p.rot % 4) + 4) % 4 === 0; }) },
       ],
     },
     {
@@ -2717,7 +3268,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       return rots.map((rot) => {
         const geo = getRotatedGeometry(g.shape, rot);
         const sorted = [...geo.cells].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-        return { key: g.key, shape: g.shape, rot, cells: geo.cells, anchorC: sorted[0][0], anchorR: sorted[0][1], area: geo.cells.length, maxCount: Math.min(g.items.length, g.key === "L3" ? 2 : g.area >= 4 ? 2 : 3) };
+        const area = geo.cells.length;
+        return { key: g.key, shape: g.shape, rot, cells: geo.cells, anchorC: sorted[0][0], anchorR: sorted[0][1], area, maxCount: Math.min(g.items.length, g.key === "L3" ? 2 : area >= 4 ? 2 : 3) };
       });
     });
 
@@ -2849,16 +3401,20 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   const STORAGE_DONE = "sunday_tidy_done_v1";
   const STORAGE_SURFACE = "sunday_tidy_surface_v1";
   const VALID_SURFACES = new Set(["linen", "marble", "walnut", "pine"]);
+  const VALID_THEMES = new Set(["vanity", "desk", "paris", "daily", "fridge", "amalfi", "ritual", "holiday", "alpine", "paddock", "grandstand", "flyaway"]);
+  const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
   function isInt(v, lo, hi) { return Number.isInteger(v) && v >= lo && v <= hi; }
   function isWalls(w) { return w === undefined || (Array.isArray(w) && w.every((p) => Array.isArray(p) && isInt(p[0], 0, 11) && isInt(p[1], 0, 11))); }
-  function isShape(s) { return Array.isArray(s) && isInt(s.length, 1, 4) && s.every((r) => Array.isArray(r) && isInt(r.length, 1, 4) && r.length === s[0].length); }
+  function isShape(s) { return Array.isArray(s) && isInt(s.length, 1, 4) && s.every((r) => Array.isArray(r) && isInt(r.length, 1, 4) && r.length === s[0].length && r.every((cell) => cell === 0 || cell === 1)); }
   function isSnap(s) {
-    return !!s && typeof s === "object" &&
-      typeof s.levelId === "string" && typeof s.title === "string" && typeof s.dateLabel === "string" &&
+    return !!s && typeof s === "object" && !Array.isArray(s) &&
+      typeof s.levelId === "string" && !FORBIDDEN_KEYS.has(s.levelId) &&
+      typeof s.title === "string" && typeof s.dateLabel === "string" &&
+      VALID_THEMES.has(s.theme) &&
       isInt(s.cols, 1, 12) && isInt(s.rows, 1, 12) && isInt(s.bonusCount, 0, 9) &&
-      isWalls(s.hWalls) && isWalls(s.vWalls) && Array.isArray(s.items) &&
-      s.items.every((i) => i && hasArt(i.artId) && isShape(i.shape) && isInt(i.col, 0, 11) && isInt(i.row, 0, 11) && isInt(i.rot, 0, 3));
+      isWalls(s.hWalls) && isWalls(s.vWalls) && Array.isArray(s.items) && s.items.length <= 24 &&
+      s.items.every((i) => i && hasArt(i.artId) && isShape(i.shape) && isInt(i.col, 0, s.cols - 1) && isInt(i.row, 0, s.rows - 1) && isInt(i.rot, 0, 3));
   }
   function loadAlbum() {
     try {
@@ -2867,13 +3423,13 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     } catch { return []; }
   }
   function loadCompletedMap(album) {
-    const map = {};
-    for (const a of album) map[a.levelId] = Math.max(map[a.levelId] || 0, a.bonusCount || 0);
+    const map = Object.create(null);
+    for (const a of album) if (!FORBIDDEN_KEYS.has(a.levelId)) map[a.levelId] = Math.max(map[a.levelId] || 0, a.bonusCount || 0);
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_DONE) || "{}");
       if (raw && typeof raw === "object" && !Array.isArray(raw)) {
         for (const [k, v] of Object.entries(raw)) {
-          if (typeof k === "string" && isInt(v, 0, 9)) map[k] = Math.max(map[k] || 0, v);
+          if (typeof k === "string" && !FORBIDDEN_KEYS.has(k) && isInt(v, 0, 9)) map[k] = Math.max(map[k] || 0, v);
         }
       }
     } catch {}
@@ -2885,7 +3441,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     currentLevel: null, levelEpoch: 0, dailyShuffleCount: 0, pieces: [], grid: [],
     cellSize: 64, compactStage: false, zCounter: 20, drag: null,
     selectedPieceId: null, completed: false, achievedBonusIds: new Set(),
-    hintTimer: null, victoryTimer: null, layoutFrame: null, resizeTimer: null,
+    hintTimer: null, victoryTimer: null, pendingVictory: null, layoutFrame: null, resizeTimer: null,
     suppressContextRotateUntil: 0,
     stealthActive: false, paused: false, album: initialAlbum, completedMap: loadCompletedMap(initialAlbum),
   };
@@ -2907,14 +3463,30 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     victoryModal: $("victory-modal"), polaroidSnapshot: $("polaroid-snapshot"),
     polaroidCaptionTitle: $("polaroid-caption-title"), polaroidCaptionDate: $("polaroid-caption-date"),
     polaroidSeal: $("polaroid-seal"), victoryTitle: $("victory-title"), victoryNote: $("victory-note"),
-    victoryBonuses: $("victory-bonuses"), btnNextBox: $("btn-next-box"), btnAdmire: $("btn-admire"),
+    victoryBonuses: $("victory-bonuses"), btnNextBox: $("btn-next-box"), btnAdmire: $("btn-admire"), btnCrossBoxBox: $("btn-cross-boxbox"),
     btnReplayBox: $("btn-replay-box"), albumModal: $("album-modal"), albumGrid: $("album-grid"),
     btnOpenAlbumHome: $("btn-open-album-home"), btnCloseAlbum: $("btn-close-album"),
     stealthScreen: $("stealth-screen"), btnExitStealth: $("btn-exit-stealth"),
   };
 
-  function saveAlbum() {
-    state.album = state.album.slice(0, 24);
+  function saveAlbum(newSnap = null) {
+    // Merge with latest localStorage before writing: prioritize newSnap -> diskAlbum -> stale memory
+    const diskAlbum = loadAlbum();
+    const diskDone = loadCompletedMap(diskAlbum);
+    const mergedMap = Object.create(null);
+    for (const [k, v] of Object.entries(diskDone)) mergedMap[k] = v;
+    for (const [k, v] of Object.entries(state.completedMap)) mergedMap[k] = Math.max(mergedMap[k] || 0, v);
+    state.completedMap = mergedMap;
+    const seen = new Set();
+    const mergedAlbum = [];
+    const ordered = [...(newSnap ? [newSnap] : []), ...diskAlbum, ...state.album];
+    for (const item of ordered) {
+      if (!item || seen.has(item.levelId)) continue;
+      seen.add(item.levelId);
+      mergedAlbum.push(item);
+      if (mergedAlbum.length >= 24) break;
+    }
+    state.album = mergedAlbum;
     try { localStorage.setItem(STORAGE_ALBUM, JSON.stringify(state.album)); } catch {}
     try { localStorage.setItem(STORAGE_DONE, JSON.stringify(state.completedMap)); } catch {}
     els.albumCountBadge.textContent = String(state.album.length);
@@ -2937,7 +3509,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       card.type = "button"; card.className = "level-card";
       card.innerHTML = `
         <div class="level-card-preview level-card-preview--${box.theme}">
-          <span class="level-card-tag ${box.isHoliday ? "level-card-tag--holiday" : ""}">${box.tag}</span>
+          <span class="level-card-tag ${box.isHoliday ? "level-card-tag--holiday" : box.isPaddock ? "level-card-tag--paddock" : ""}">${box.tag}</span>
           ${hasDone ? `<span class="level-card-seal">${bestBonus > 0 ? "✦" : "✓"}</span>` : ""}
           <div class="card-vignette" style="display:flex;align-items:center;justify-content:center;gap:8px;width:82%;height:74%;transform:translateY(6px);">
             ${box.previewItems.map((aid, idx) => `<div style="width:${idx === 0 ? "36%" : "29%"};transform:rotate(${idx === 0 ? -6 : idx === 1 ? 4 : -3}deg);filter:drop-shadow(0 4px 7px rgba(48,34,22,0.18));">${getItemSvg(aid)}</div>`).join("")}
@@ -2962,10 +3534,12 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   function computeLayoutMetrics(cols, rows) {
     const sr = els.deskStage.getBoundingClientRect();
     const availW = Math.max(sr.width, 320), availH = Math.max(sr.height, 300);
-    const compact = availW <= 920;
+    const compact = availW <= 980 || availH <= 620;
     const maxW = compact ? availW * 0.86 : availW * 0.44;
-    const maxH = compact ? availH * 0.40 : availH * 0.72;
-    const cs = Math.max(30, Math.min(74, Math.floor((maxW - 44) / cols), Math.floor((maxH - 44) / rows)));
+    // Give narrow 6-row phones extra staging headroom below the tray so unplaced pieces never overlap!
+    const maxH = compact ? availH * (availW <= 430 && rows >= 6 ? 0.35 : 0.40) : availH * 0.72;
+    const minCell = availH < 420 ? 22 : (availW <= 400 && rows >= 6 ? 26 : 30);
+    const cs = Math.max(minCell, Math.min(74, Math.floor((maxW - 44) / cols), Math.floor((maxH - 44) / rows)));
     return { cellSize: cs, compact };
   }
 
@@ -2984,6 +3558,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   function invalidateLevel() {
     state.levelEpoch++;
     if (state.victoryTimer) { clearTimeout(state.victoryTimer); state.victoryTimer = null; }
+    state.pendingVictory = null;
     if (state.layoutFrame) { cancelAnimationFrame(state.layoutFrame); state.layoutFrame = null; }
     if (state.resizeTimer) { clearTimeout(state.resizeTimer); state.resizeTimer = null; }
     cancelDrag({ restore: false });
@@ -3001,6 +3576,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
     els.titleScreen.hidden = true; els.gameScreen.hidden = false;
     els.pauseModal.hidden = true; els.victoryModal.hidden = true; els.albumModal.hidden = true; els.pieceToast.hidden = true;
+    syncModalInert();
     els.hudTitle.textContent = levelDef.title;
     els.hudSubtitle.textContent = levelDef.subtitle;
     els.btnNewDaily.hidden = !levelDef.isDaily;
@@ -3009,7 +3585,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
     const { cellSize, compact } = computeLayoutMetrics(levelDef.cols, levelDef.rows);
     state.cellSize = cellSize; state.compactStage = compact;
-    els.deskStage.classList.toggle("is-compact-stage", compact);
+    els.deskStage.classList.toggle("is-compact-stage", Boolean(compact));
     document.documentElement.style.setProperty("--cell-size", `${cellSize}px`);
 
     state.grid = Array.from({ length: levelDef.rows }, () => Array(levelDef.cols).fill(null));
@@ -3084,6 +3660,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       e.preventDefault();
       e.stopPropagation();
       if (performance.now() < state.suppressContextRotateUntil) return;
+      if (state.drag && state.drag.pointerType === "touch") return; // Ignore Android long-press menu during touch drag
       tidyAudio.ensureContext();
       if (state.drag) rotatePiece(state.drag.piece);
       else rotatePiece(piece);
@@ -3193,6 +3770,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     // Allow re-completing & updating Snapshot Album if player rearranges during Admire mode
     if (state.completed) {
       state.completed = false;
+      state.pendingVictory = null;
       els.trayShell.classList.remove("is-complete");
       if (state.victoryTimer) { clearTimeout(state.victoryTimer); state.victoryTimer = null; }
     }
@@ -3256,9 +3834,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
   function clampDesk(piece, x, y) {
     const sr = els.deskStage.getBoundingClientRect(), geo = getRotatedGeometry(piece.shape, piece.rot);
+    // Reserve bottom clearance so dropped pieces never get trapped underneath the floating Rotate toast
+    const maxY = Math.max(8, sr.height - geo.height * state.cellSize - 56);
     return {
       x: Math.max(8, Math.min(x, sr.width - geo.width * state.cellSize - 8)),
-      y: Math.max(8, Math.min(y, sr.height - geo.height * state.cellSize - 8)),
+      y: Math.max(8, Math.min(y, maxY)),
     };
   }
 
@@ -3289,7 +3869,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         syncPieceDOM(piece);
       }
       updateHUD();
+      if (origin.placed) checkCompletion();
     }
+    maybeFlushPendingVictory();
   }
 
   function onPiecePointerDown(e, piece) {
@@ -3304,7 +3886,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       }
       return;
     }
-    if (e.button !== 0 || state.drag || !e.isPrimary) return;
+    if (e.button !== 0 || e.ctrlKey || state.drag || !e.isPrimary) return;
 
     e.preventDefault();
     try { window.focus(); } catch {}
@@ -3317,13 +3899,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     const origin = { placed: piece.placed, col: piece.col, row: piece.row, rot: piece.rot, visualAngle: piece.visualAngle, x: piece.x, y: piece.y };
 
     state.drag = {
-      pointerId: e.pointerId, epoch: state.levelEpoch, piece, lifted: false,
+      pointerId: e.pointerId, pointerType: e.pointerType || "mouse", epoch: state.levelEpoch, piece, lifted: false,
       startX: px, startY: py, offsetX: px - piece.x, offsetY: py - piece.y, lastX: px, lastY: py, origin,
     };
 
-    if (typeof els.deskStage.setPointerCapture === "function") {
-      try { els.deskStage.setPointerCapture(e.pointerId); } catch {}
-    }
+    // Defer setPointerCapture until 4px drag lift so native dblclick rotation on hit-cells works cleanly!
     window.addEventListener("pointermove", onGlobalMove);
     window.addEventListener("pointerup", onGlobalUp);
     window.addEventListener("pointercancel", onGlobalCancel);
@@ -3331,8 +3911,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
   function liftDraggedPiece() {
     if (!state.drag || state.drag.lifted) return;
-    const { piece } = state.drag;
+    const { piece, pointerId } = state.drag;
     state.drag.lifted = true;
+    if (typeof els.deskStage.setPointerCapture === "function") {
+      try { els.deskStage.setPointerCapture(pointerId); } catch {}
+    }
     if (piece.placed) { clearFromGrid(piece); updateHUD(); }
     piece.el.style.zIndex = String(nextUnplacedZ());
     piece.el.classList.add("is-dragging");
@@ -3386,7 +3969,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     state.drag = null;
 
     // Simple tap/click without dragging: just select item cleanly (allows double-click to fire!)
-    if (!lifted) return;
+    if (!lifted) { maybeFlushPendingVictory(); return; }
 
     const snap = resolveSnap(piece, piece.x, piece.y);
     if (snap.overTray && snap.valid) {
@@ -3508,7 +4091,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.hudProgressText.textContent = `${placed} / ${total} tucked in`;
     els.hudProgressFill.style.width = `${(placed / Math.max(total, 1)) * 100}%`;
     for (const b of state.currentLevel.bonuses) {
-      const ok = b.check(state.pieces, state.currentLevel);
+      const ok = Boolean(b.check(state.pieces, state.currentLevel));
       const li = els.bonusList.querySelector(`[data-bonus-id="${b.id}"]`);
       if (li) li.classList.toggle("is-achieved", ok);
       if (ok && !state.achievedBonusIds.has(b.id)) { state.achievedBonusIds.add(b.id); if (placed < total) tidyAudio.playBonusPing(); }
@@ -3516,13 +4099,20 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     }
   }
 
+  function isPieceAtSolutionCells(p) {
+    if (!p.placed) return false;
+    const cur = getRotatedGeometry(p.shape, p.rot).cells.map(([dc, dr]) => `${p.col + dc},${p.row + dr}`).sort().join("|");
+    const sol = getRotatedGeometry(p.shape, p.solution.rot).cells.map(([dc, dr]) => `${p.solution.col + dc},${p.solution.row + dr}`).sort().join("|");
+    return cur === sol;
+  }
+
   function showHint() {
     if (state.paused || state.stealthActive) return;
     clearHint(); tidyAudio.ensureContext(); tidyAudio.playRotate();
     // Prefer an unplaced item whose solution slot is currently free & legal
     let tPiece = state.pieces.find((p) => !p.placed && canPlaceAt(p, p.solution.col, p.solution.row, p.solution.rot));
-    // Otherwise highlight a placed item that blocks a solution slot (so player knows what to shift)
-    if (!tPiece) tPiece = state.pieces.find((p) => p.placed && (p.col !== p.solution.col || p.row !== p.solution.row || ((p.rot % 4) + 4) % 4 !== p.solution.rot));
+    // Otherwise highlight a placed item occupying wrong cells (ignores symmetric 2x2 rotations!)
+    if (!tPiece) tPiece = state.pieces.find((p) => p.placed && !isPieceAtSolutionCells(p));
     if (!tPiece) tPiece = state.pieces.find((p) => !p.placed);
     if (!tPiece) return;
 
@@ -3544,11 +4134,61 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     state.pieces.forEach((p) => p.el && p.el.classList.remove("is-hinted"));
   }
 
+  function syncModalInert() {
+    const stealthOpen = !els.stealthScreen.hidden;
+    const anyModal = stealthOpen || !els.pauseModal.hidden || !els.victoryModal.hidden || !els.albumModal.hidden;
+    els.titleScreen.inert = anyModal;
+    els.gameScreen.inert = anyModal;
+    els.pauseModal.inert = stealthOpen;
+    els.victoryModal.inert = stealthOpen;
+    els.albumModal.inert = stealthOpen;
+  }
+
+  function showVictoryModal(snap, level) {
+    els.victoryModal.hidden = false;
+    const vl = els.victoryModal.querySelector?.(".victory-layout");
+    if (vl) vl.scrollTop = 0;
+    syncModalInert();
+    const boxW = Math.max(140, Math.min(200, (els.polaroidSnapshot.clientWidth || 220) - 28));
+    renderMiniature(els.polaroidSnapshot, snap, boxW);
+    els.polaroidCaptionTitle.textContent = snap.title;
+    els.polaroidCaptionDate.textContent = snap.dateLabel;
+    const allB = snap.bonusCount === snap.bonuses.length && snap.bonuses.length > 0;
+    els.victoryTitle.textContent = allB ? "Aesthetic Perfection." : "Beautifully Tidy.";
+    els.polaroidSeal.innerHTML = allB ? "<span>✦ PERFECT</span>" : "<span>TIDY</span>";
+    els.victoryNote.textContent = level.victoryNote;
+    els.victoryBonuses.innerHTML = "";
+    for (const b of snap.bonuses) {
+      const pill = document.createElement("div");
+      pill.className = `victory-bonus-pill ${b.earned ? "is-earned" : ""}`;
+      const badge = document.createElement("span"); badge.textContent = b.earned ? "✦" : "○";
+      const body = document.createElement("span");
+      const strong = document.createElement("strong"); strong.textContent = b.label;
+      body.append(strong, document.createTextNode(` — ${b.hint}`));
+      pill.append(badge, body);
+      els.victoryBonuses.appendChild(pill);
+    }
+    els.btnNextBox.textContent = level.isDaily ? "New Daily Tray →" : "Next Tray →";
+    if (els.btnCrossBoxBox) els.btnCrossBoxBox.hidden = !level.isPaddock;
+  }
+
+  function maybeFlushPendingVictory() {
+    const pv = state.pendingVictory;
+    if (!pv) return;
+    if (pv.epoch !== state.levelEpoch || state.currentLevel !== pv.level || els.gameScreen.hidden || !state.completed) {
+      state.pendingVictory = null;
+      return;
+    }
+    if (state.drag || state.stealthActive || state.paused) return;
+    state.pendingVictory = null;
+    showVictoryModal(pv.snap, pv.level);
+  }
+
   function checkCompletion() {
     if (!state.pieces.length || state.completed || !state.pieces.every((p) => p.placed)) return;
     state.completed = true; clearHint();
     els.trayShell.classList.add("is-complete");
-    tidyAudio.playComplete();
+    if (!state.paused && !state.stealthActive && !document.hidden) tidyAudio.playComplete();
 
     const now = new Date();
     const dateLabel = `${now.toLocaleDateString("en-US", { weekday: "short" })} · ${now.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
@@ -3564,41 +4204,25 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
     state.completedMap[snap.levelId] = Math.max(state.completedMap[snap.levelId] || 0, snap.bonusCount);
     state.album = [snap, ...state.album.filter((a) => a.levelId !== snap.levelId)].slice(0, 24);
-    saveAlbum();
+    saveAlbum(snap);
 
     const epoch = state.levelEpoch;
     state.victoryTimer = setTimeout(() => {
       state.victoryTimer = null;
-      if (epoch !== state.levelEpoch || state.currentLevel !== level || els.gameScreen.hidden || !state.completed || state.drag || state.stealthActive || state.paused) return;
-      els.victoryModal.hidden = false;
-      const boxW = Math.max(140, Math.min(200, (els.polaroidSnapshot.clientWidth || 220) - 28));
-      renderMiniature(els.polaroidSnapshot, snap, boxW);
-      els.polaroidCaptionTitle.textContent = snap.title;
-      els.polaroidCaptionDate.textContent = snap.dateLabel;
-      const allB = snap.bonusCount === snap.bonuses.length && snap.bonuses.length > 0;
-      els.victoryTitle.textContent = allB ? "Aesthetic Perfection." : "Beautifully Tidy.";
-      els.polaroidSeal.innerHTML = allB ? "<span>✦ PERFECT</span>" : "<span>TIDY</span>";
-      els.victoryNote.textContent = level.victoryNote;
-      els.victoryBonuses.innerHTML = "";
-      for (const b of snap.bonuses) {
-        const pill = document.createElement("div");
-        pill.className = `victory-bonus-pill ${b.earned ? "is-earned" : ""}`;
-        const badge = document.createElement("span"); badge.textContent = b.earned ? "✦" : "○";
-        const body = document.createElement("span");
-        const strong = document.createElement("strong"); strong.textContent = b.label;
-        body.append(strong, document.createTextNode(` — ${b.hint}`));
-        pill.append(badge, body);
-        els.victoryBonuses.appendChild(pill);
+      if (epoch !== state.levelEpoch || state.currentLevel !== level || els.gameScreen.hidden || !state.completed) return;
+      if (state.drag || state.stealthActive || state.paused) {
+        state.pendingVictory = { snap, level, epoch };
+        return;
       }
-      els.btnNextBox.textContent = level.isDaily ? "New Daily Tray →" : "Next Tray →";
+      showVictoryModal(snap, level);
     }, 520);
   }
 
   function renderMiniature(container, snap, maxPx = 196) {
     const cell = Math.max(10, Math.floor(Math.min(maxPx / snap.cols, maxPx / snap.rows)));
     const w = snap.cols * cell, h = snap.rows * cell;
-    const liners = { vanity: "#efe2da", desk: "#d7ded2", paris: "#f1eadf", daily: "#ece7de", fridge: "#f5faf9", amalfi: "#f5efe4", ritual: "#ebe3d5", holiday: "#f5efe2", alpine: "#f4ece0" };
-    const frames = { vanity: "#e7dccd", desk: "#5c4434", paris: "#c9b59b", daily: "#d8cebc", fridge: "#cfe0dc", amalfi: "#d1b386", ritual: "#6f513c", holiday: "#294336", alpine: "#783538" };
+    const liners = { vanity: "#efe2da", desk: "#d7ded2", paris: "#f1eadf", daily: "#ece7de", fridge: "#f5faf9", amalfi: "#f5efe4", ritual: "#ebe3d5", holiday: "#f5efe2", alpine: "#f4ece0", paddock: "#f4efe4", grandstand: "#f6f0e6", flyaway: "#f2f4f7" };
+    const frames = { vanity: "#e7dccd", desk: "#5c4434", paris: "#c9b59b", daily: "#d8cebc", fridge: "#cfe0dc", amalfi: "#d1b386", ritual: "#6f513c", holiday: "#294336", alpine: "#783538", paddock: "#17191f", grandstand: "#c8102e", flyaway: "#1e2128" };
     const wrap = document.createElement("div");
     wrap.style.cssText = `position:relative;width:${w + 12}px;height:${h + 12}px;padding:6px;border-radius:10px;background:${frames[snap.theme] || "#e5d8c8"};box-shadow:0 5px 14px rgba(45,32,20,0.16);`;
     const inner = document.createElement("div");
@@ -3612,7 +4236,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       rot.innerHTML = getItemSvg(it.artId);
       box.appendChild(rot); inner.appendChild(box);
     }
-    const dCol = { fridge: "#b8d2ce", amalfi: "#c29d6d", ritual: "#76563f", holiday: "#cfa962", alpine: "#843b3e" }[snap.theme] || "#bca78c";
+    const dCol = { fridge: "#b8d2ce", amalfi: "#c29d6d", ritual: "#76563f", holiday: "#cfa962", alpine: "#843b3e", paddock: "#e5c26e", grandstand: "#e5c26e", flyaway: "#e5c26e" }[snap.theme] || "#bca78c";
     for (const [c, r] of snap.hWalls || []) {
       const b = document.createElement("div");
       b.style.cssText = `position:absolute;left:${c * cell}px;top:${(r + 1) * cell - 2}px;width:${cell}px;height:4px;background:${dCol};z-index:5;`;
@@ -3647,13 +4271,16 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       }
     }
     els.albumModal.hidden = false;
+    syncModalInert();
   }
 
   function goHome() {
     invalidateLevel();
+    if (tidyAudio.ambientOn) { tidyAudio.stopAmbient(0.15); els.btnAmbient.setAttribute("aria-pressed", "false"); }
     state.paused = false;
     els.pauseModal.hidden = true; els.victoryModal.hidden = true;
     els.gameScreen.hidden = true; els.titleScreen.hidden = false;
+    syncModalInert();
     renderLevelCards();
   }
 
@@ -3662,23 +4289,28 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     if (paused) cancelDrag({ restore: true });
     state.paused = paused;
     els.pauseModal.hidden = !paused;
+    syncModalInert();
+    if (!paused) maybeFlushPendingVictory();
   }
 
   function toggleStealth(force) {
     const next = typeof force === "boolean" ? force : !state.stealthActive;
+    state.stealthActive = next;
     if (next) {
-      cancelDrag({ restore: true });
       tidyAudio.muteImmediately();
       els.btnAmbient.setAttribute("aria-pressed", "false");
+      cancelDrag({ restore: true });
     } else {
       tidyAudio.restoreMaster();
     }
-    state.stealthActive = next;
     els.stealthScreen.hidden = !next;
+    syncModalInert();
+    if (!next) maybeFlushPendingVictory();
   }
 
   function nextBox() {
     els.victoryModal.hidden = true;
+    syncModalInert();
     if (state.currentLevel.isDaily) { state.dailyShuffleCount++; startLevel(generateDailyLevel(`${getTodaySeedLabel()}-${state.dailyShuffleCount}`)); return; }
     const i = CURATED_LEVELS.findIndex((l) => l.id === state.currentLevel.id);
     if (i >= 0 && i < CURATED_LEVELS.length - 1) startLevel(CURATED_LEVELS[i + 1]);
@@ -3691,7 +4323,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.btnPause.addEventListener("click", () => setPaused(true));
     els.btnResume.addEventListener("click", () => setPaused(false));
     els.btnPauseStealth.addEventListener("click", () => { setPaused(false); toggleStealth(true); });
-    els.btnPauseReset.addEventListener("click", () => { setPaused(false); startLevel(state.currentLevel); });
+    els.btnPauseReset.addEventListener("click", () => { state.pendingVictory = null; setPaused(false); startLevel(state.currentLevel); });
     els.btnPauseHome.addEventListener("click", goHome);
     els.btnSound.addEventListener("click", () => {
       const n = !tidyAudio.enabled;
@@ -3713,14 +4345,27 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.btnNewDaily.addEventListener("click", () => { state.dailyShuffleCount++; tidyAudio.playPickup(); startLevel(generateDailyLevel(`${getTodaySeedLabel()}-${state.dailyShuffleCount}`)); });
     els.btnQuickRotate.addEventListener("click", () => { const p = state.pieces.find((i) => i.id === state.selectedPieceId); if (p) rotatePiece(p); });
     els.btnNextBox.addEventListener("click", nextBox);
-    els.btnAdmire.addEventListener("click", () => { els.victoryModal.hidden = true; });
-    els.btnReplayBox.addEventListener("click", () => { els.victoryModal.hidden = true; startLevel(state.currentLevel); });
+    els.btnAdmire.addEventListener("click", () => { els.victoryModal.hidden = true; syncModalInert(); });
+    els.btnReplayBox.addEventListener("click", () => { els.victoryModal.hidden = true; syncModalInert(); startLevel(state.currentLevel); });
     els.btnOpenAlbumHome.addEventListener("click", openAlbum);
-    els.btnCloseAlbum.addEventListener("click", () => { els.albumModal.hidden = true; });
-    els.albumModal.addEventListener("click", (e) => { if (e.target === els.albumModal) els.albumModal.hidden = true; });
+    els.btnCloseAlbum.addEventListener("click", () => { els.albumModal.hidden = true; syncModalInert(); });
+    els.albumModal.addEventListener("click", (e) => { if (e.target === els.albumModal) { els.albumModal.hidden = true; syncModalInert(); } });
     els.pauseModal.addEventListener("click", (e) => { if (e.target === els.pauseModal) setPaused(false); });
-    els.deskStage.addEventListener("contextmenu", (e) => e.preventDefault());
-    els.deskStage.addEventListener("lostpointercapture", () => { if (state.drag) cancelDrag({ restore: true }); });
+    els.deskStage.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      if (state.drag && state.drag.pointerType !== "touch" && performance.now() >= state.suppressContextRotateUntil) {
+        state.suppressContextRotateUntil = performance.now() + 260;
+        tidyAudio.ensureContext();
+        rotatePiece(state.drag.piece);
+      }
+    });
+    // CRITICAL P0 GUARD: On touchscreens, moving implicit capture from .piece-hit-cell to deskStage
+    // bubbles lostpointercapture from the hit-cell! Only cancel when deskStage ITSELF loses capture!
+    els.deskStage.addEventListener("lostpointercapture", (e) => {
+      if (e.target === els.deskStage && state.drag && e.pointerId === state.drag.pointerId) {
+        cancelDrag({ restore: true });
+      }
+    });
     window.addEventListener("blur", () => { if (state.drag) cancelDrag({ restore: true }); });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -3735,7 +4380,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       const k = e.key.toLowerCase();
 
       if (k === "b") {
-        if (!els.gameScreen.hidden || state.stealthActive) { e.preventDefault(); toggleStealth(); }
+        e.preventDefault(); toggleStealth();
         return;
       }
       if (state.stealthActive) {
@@ -3743,20 +4388,22 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         return;
       }
       if (k === "escape") {
-        if (!els.albumModal.hidden) { e.preventDefault(); els.albumModal.hidden = true; }
-        else if (!els.victoryModal.hidden) { e.preventDefault(); els.victoryModal.hidden = true; }
+        if (!els.albumModal.hidden) { e.preventDefault(); els.albumModal.hidden = true; syncModalInert(); }
+        else if (!els.victoryModal.hidden) { e.preventDefault(); els.victoryModal.hidden = true; syncModalInert(); }
         else if (!els.gameScreen.hidden) { e.preventDefault(); setPaused(!state.paused); }
+        return;
+      }
+      if (k === "m" && !state.paused && els.victoryModal.hidden && els.albumModal.hidden) {
+        e.preventDefault();
+        const n = !tidyAudio.enabled; tidyAudio.setEnabled(n);
+        els.btnSound.setAttribute("aria-pressed", String(n));
+        if (!n) els.btnAmbient.setAttribute("aria-pressed", "false");
         return;
       }
       if (els.gameScreen.hidden || state.paused || !els.victoryModal.hidden || !els.albumModal.hidden) return;
       if (k === "r") {
         const t = state.drag ? state.drag.piece : state.pieces.find((p) => p.id === state.selectedPieceId);
         if (t) { e.preventDefault(); rotatePiece(t); }
-      } else if (k === "m") {
-        e.preventDefault();
-        const n = !tidyAudio.enabled; tidyAudio.setEnabled(n);
-        els.btnSound.setAttribute("aria-pressed", String(n));
-        if (!n) els.btnAmbient.setAttribute("aria-pressed", "false");
       }
     });
 
@@ -3771,7 +4418,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         if (epoch !== state.levelEpoch || els.gameScreen.hidden || !state.currentLevel) return;
         const { cellSize, compact } = computeLayoutMetrics(state.currentLevel.cols, state.currentLevel.rows);
         state.cellSize = cellSize; state.compactStage = compact;
-        els.deskStage.classList.toggle("is-compact-stage", compact);
+        els.deskStage.classList.toggle("is-compact-stage", Boolean(compact));
         document.documentElement.style.setProperty("--cell-size", `${cellSize}px`);
         els.trayWell.style.width = `${state.currentLevel.cols * cellSize}px`;
         els.trayWell.style.height = `${state.currentLevel.rows * cellSize}px`;
