@@ -6,16 +6,14 @@
   <title>Sunday Tidy — Aesthetic Pocket Organizer</title>
   <meta name="description" content="A calm aesthetic organizing game for quiet coffee breaks — with a built-in Boss Hide button." />
   <link rel="canonical" href="https://tidy.thechrisxc.com/" />
+  <meta property="og:title" content="Sunday Tidy — Aesthetic Pocket Organizer" />
+  <meta property="og:description" content="A calm, untimed desk-break organizing ritual with tactile ASMR clicks and Boss Hide mode." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sunday Tidy — Calm Aesthetic Organizing Game" />
-  <meta property="og:description" content="Tuck perfumes, stationery, and holiday keepsakes neatly into place. No timers, no game overs, built-in Boss Hide (B)." />
   <meta property="og:url" content="https://tidy.thechrisxc.com/" />
   <meta property="og:image" content="https://tidy.thechrisxc.com/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sunday Tidy — Calm Aesthetic Organizing Game" />
-  <meta name="twitter:description" content="Free cozy browser organizing ritual with tactile ASMR clicks and instant Boss Hide (B)." />
   <meta name="twitter:image" content="https://tidy.thechrisxc.com/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%232e473b' stroke='%23d4af6a' stroke-width='4'/%3E%3Crect x='14' y='14' width='16' height='36' rx='5' fill='%23f5efe2'/%3E%3Crect x='34' y='14' width='16' height='16' rx='5' fill='%23dfbe7b'/%3E%3Crect x='34' y='34' width='16' height='16' rx='5' fill='%23c47d62'/%3E%3C/svg%3E" />
   <style>
@@ -128,7 +126,8 @@ html, body {
 }
 
 button:focus-visible,
-[contenteditable]:focus-visible {
+[contenteditable]:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
@@ -355,9 +354,9 @@ html[data-surface="walnut"] .sunlight-overlay {
   padding-right: 48px;
 }
 .title-footer-right { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.brand-cross-links { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-muted); }
-.brand-cross-links a { color: var(--ink-soft); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: color 0.18s, border-color 0.18s; }
-.brand-cross-links a:hover { color: var(--terracotta); border-bottom-color: currentColor; }
+.brand-cross-links { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 11.5px; color: var(--ink-muted); }
+.brand-cross-links a { white-space: nowrap; color: var(--ink-soft); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: color 0.18s, border-color 0.18s; }
+.brand-cross-links a:hover { color: var(--ink); border-bottom-color: currentColor; }
 .cross-promo-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   padding: 9px 15px; border-radius: 999px; text-decoration: none;
@@ -1006,7 +1005,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
           <span class="brand-cross-links">
             <a href="https://thechrisxc.com/" target="_blank" rel="noopener">by THECHRISXC</a>
             <span aria-hidden="true">·</span>
-            <a href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener">Play BOX BOX GP ↗</a>
+            <a href="https://boxbox.thechrisxc.com/" target="_blank" rel="noopener">Play BOX BOX GP ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://tkg.thechrisxc.com/" target="_blank" rel="noopener">Play TKG ↗</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://thechrisxc.com/guides.html" target="_blank" rel="noopener">Travel Guides ↗</a>
           </span>
           <button type="button" id="btn-open-album-home" class="ghost-btn">
             <span aria-hidden="true">◫</span>
@@ -1161,7 +1164,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
             <button type="button" id="btn-admire" class="secondary-btn">Admire Tray</button>
             <button type="button" id="btn-replay-box" class="secondary-btn">Organize Again</button>
           </div>
-          <a id="btn-cross-boxbox" class="cross-promo-btn" href="https://thechrisxc.itch.io/box-box" target="_blank" rel="noopener" hidden>
+          <a id="btn-cross-boxbox" class="cross-promo-btn" href="https://boxbox.thechrisxc.com/" target="_blank" rel="noopener" hidden>
             <span aria-hidden="true">🏁</span>
             <span>Ready for Lights Out? Play BOX BOX GP →</span>
           </a>
@@ -4091,9 +4094,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.hudProgressText.textContent = `${placed} / ${total} tucked in`;
     els.hudProgressFill.style.width = `${(placed / Math.max(total, 1)) * 100}%`;
     for (const b of state.currentLevel.bonuses) {
-      const ok = Boolean(b.check(state.pieces, state.currentLevel));
+      const ok = b.check(state.pieces, state.currentLevel);
       const li = els.bonusList.querySelector(`[data-bonus-id="${b.id}"]`);
-      if (li) li.classList.toggle("is-achieved", ok);
+      if (li) li.classList.toggle("is-achieved", Boolean(ok));
       if (ok && !state.achievedBonusIds.has(b.id)) { state.achievedBonusIds.add(b.id); if (placed < total) tidyAudio.playBonusPing(); }
       else if (!ok) state.achievedBonusIds.delete(b.id);
     }
