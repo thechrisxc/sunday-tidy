@@ -30,7 +30,7 @@
 
   --ink: #2c241e;
   --ink-soft: #594d43;
-  --ink-muted: #6d6054;
+  --ink-muted: #5c5045;
 
   --surface-card: rgba(252, 249, 243, 0.92);
   --surface-card-solid: #fcf9f3;
@@ -40,7 +40,7 @@
 
   --accent: #687b60;
   --accent-deep: #4c5e45;
-  --terracotta: #af6347;
+  --terracotta: #8e472d;
   --brass: #8c6a30;
   --brass-shine: #b8955a;
 
@@ -73,7 +73,7 @@ html[data-surface="walnut"] {
   --desk-weave-b: rgba(226, 189, 146, 0.06);
   --ink: #f5eee4;
   --ink-soft: #d6cabd;
-  --ink-muted: #b8aa9b;
+  --ink-muted: #c4b7a9;
   --surface-card: rgba(54, 42, 35, 0.92);
   --surface-card-solid: #3c2e26;
   --surface-border: rgba(245, 232, 214, 0.18);
@@ -93,7 +93,7 @@ html[data-surface="pine"] {
   --desk-weave-b: rgba(236, 204, 138, 0.08);
   --ink: #f7f1e6;
   --ink-soft: #d9d3c7;
-  --ink-muted: #b4beb4;
+  --ink-muted: #ced8cd;
   --surface-card: rgba(34, 52, 43, 0.92);
   --surface-card-solid: #283d32;
   --surface-border: rgba(226, 198, 138, 0.24);
@@ -127,10 +127,31 @@ html, body {
 
 button:focus-visible,
 [contenteditable]:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--brass);
+a:focus-visible,
+.piece:focus-visible {
+  outline: 2.5px solid #2c2219;
   outline-offset: 2px;
+  box-shadow: 0 0 0 4.5px #fffaf0;
 }
+html[data-surface="walnut"] button:focus-visible,
+html[data-surface="walnut"] a:focus-visible,
+html[data-surface="walnut"] .piece:focus-visible,
+html[data-surface="pine"] button:focus-visible,
+html[data-surface="pine"] a:focus-visible,
+html[data-surface="pine"] .piece:focus-visible {
+  outline: 2.5px solid #f7e6b7;
+  box-shadow: 0 0 0 4.5px #191410;
+}
+#stealth-screen :focus-visible {
+  outline: 2.5px solid #2c2219 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4.5px #fffaf0 !important;
+}
+.piece:focus-visible .piece-visual-wrap,
+.piece.is-kb-held .piece-visual-wrap {
+  filter: drop-shadow(0 0 12px rgba(200, 158, 82, 0.9)) drop-shadow(0 8px 14px rgba(46, 33, 22, 0.25));
+}
+.piece.is-kb-held .piece-visual-wrap { transform: scale(1.05) translateY(-4px); }
 
 body {
   background-image:
@@ -139,7 +160,7 @@ body {
     repeating-linear-gradient(0deg, transparent 0px, transparent 3px, var(--desk-weave-a) 3px, var(--desk-weave-a) 4px),
     repeating-linear-gradient(90deg, transparent 0px, transparent 3px, var(--desk-weave-a) 3px, var(--desk-weave-a) 4px),
     linear-gradient(155deg, var(--desk-bg) 0%, var(--desk-bg-2) 100%);
-  transition: background-color 0.4s var(--ease-calm), color 0.3s var(--ease-calm);
+  transition: background-color 0.25s var(--ease-calm);
 }
 
 html[data-surface="marble"] body {
@@ -161,9 +182,9 @@ html[data-surface="walnut"] body {
 
 html[data-surface="pine"] body {
   background-image:
-    radial-gradient(circle at 16% 18%, rgba(242, 208, 132, 0.12) 0%, transparent 28%),
-    radial-gradient(circle at 84% 22%, rgba(242, 208, 132, 0.09) 0%, transparent 24%),
-    radial-gradient(circle at 76% 84%, rgba(196, 98, 92, 0.1) 0%, transparent 34%),
+    radial-gradient(circle at 16% 18%, rgba(242, 208, 132, 0.07) 0%, transparent 28%),
+    radial-gradient(circle at 84% 22%, rgba(242, 208, 132, 0.07) 0%, transparent 24%),
+    radial-gradient(circle at 76% 84%, rgba(196, 98, 92, 0.08) 0%, transparent 34%),
     repeating-linear-gradient(0deg, transparent 0px, transparent 3px, var(--desk-weave-a) 3px, var(--desk-weave-a) 4px),
     linear-gradient(160deg, var(--desk-bg) 0%, var(--desk-bg-2) 100%);
 }
@@ -176,8 +197,9 @@ html[data-surface="pine"] body {
   background: linear-gradient(118deg, rgba(255, 247, 232, 0.22) 0%, rgba(255, 247, 232, 0.06) 28%, transparent 54%, rgba(72, 54, 38, 0.05) 100%);
 }
 
-html[data-surface="walnut"] .sunlight-overlay {
-  background: linear-gradient(118deg, rgba(255, 224, 178, 0.08) 0%, rgba(255, 224, 178, 0.02) 30%, transparent 58%, rgba(0, 0, 0, 0.18) 100%);
+html[data-surface="walnut"] .sunlight-overlay,
+html[data-surface="pine"] .sunlight-overlay {
+  background: linear-gradient(118deg, rgba(255, 224, 178, 0.06) 0%, rgba(255, 224, 178, 0.02) 30%, transparent 58%, rgba(0, 0, 0, 0.18) 100%);
 }
 
 .screen {
@@ -190,16 +212,16 @@ html[data-surface="walnut"] .sunlight-overlay {
 .screen[hidden] { display: none !important; }
 
 /* ---------------- TITLE SCREEN ---------------- */
+#title-screen { overflow-y: auto; }
 .title-layout {
   max-width: 1080px;
-  height: 100%;
+  min-height: 100%;
   margin: 0 auto;
   padding: 28px 24px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
-  overflow-y: auto;
 }
 
 .brand-header { text-align: center; }
@@ -290,6 +312,10 @@ html[data-surface="walnut"] .sunlight-overlay {
   position: absolute;
   top: 8px;
   left: 8px;
+  max-width: calc(100% - 46px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.09em;
@@ -418,7 +444,7 @@ html[data-surface="walnut"] .sunlight-overlay {
 .ghost-btn, .secondary-btn, .primary-btn, .dock-btn, .icon-pill-btn, .icon-btn {
   font-family: inherit;
   cursor: pointer;
-  transition: transform 0.18s var(--ease-spring), background 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+  transition: transform 0.18s var(--ease-spring), border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 .ghost-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -533,11 +559,17 @@ html[data-surface="pine"] .primary-btn { background: #ede3d3; color: #2c241e; }
   flex: 1;
   width: 100%;
   min-height: 0;
+  padding: 6px 0 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   touch-action: none;
+  scrollbar-gutter: stable;
+}
+.desk-stage.is-scrollable {
+  overflow-y: auto;
+  touch-action: pan-y;
 }
 
 /* Side-pane / Compact mode: tray sits cleanly in upper half, spacious staging shelf below */
@@ -728,8 +760,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
 .tray-well { position: relative; border-radius: 10px; overflow: visible; }
 .tray-grid { display: grid; width: 100%; height: 100%; }
-.grid-cell { border: 1px dashed rgba(105, 86, 68, 0.14); border-radius: 5px; transition: border-color 0.2s; }
-.desk-stage.is-dragging .grid-cell { border-color: rgba(105, 86, 68, 0.28); }
+.grid-cell { border: 1px dashed rgba(64, 50, 38, 0.58); border-radius: 5px; transition: border-color 0.2s; }
+.desk-stage.is-dragging .grid-cell { border-color: rgba(54, 42, 30, 0.74); }
 
 .tray-shell.is-complete { animation: trayGlow 1.1s var(--ease-calm); }
 @keyframes trayGlow {
@@ -747,12 +779,12 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
 .hint-cell {
   position: absolute; border-radius: 8px;
-  background: rgba(196, 158, 92, 0.24); border: 2px dashed rgba(184, 140, 66, 0.88);
+  background: rgba(164, 120, 48, 0.24); border: 2px dashed #82581c;
   animation: hintPulse 1.1s ease-in-out infinite;
 }
 @keyframes hintPulse {
-  0%, 100% { opacity: 0.45; transform: scale(0.97); }
-  50% { opacity: 1; transform: scale(1.01); }
+  0%, 100% { opacity: 0.85; transform: scale(0.985); }
+  50% { opacity: 1; transform: scale(1.015); }
 }
 
 .sparkle { position: absolute; width: 9px; height: 9px; pointer-events: none; animation: sparklePop 0.65s var(--ease-calm) forwards; }
@@ -771,8 +803,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   will-change: transform;
   transition: left 0.24s var(--ease-spring), top 0.24s var(--ease-spring);
 }
-.piece.is-dragging { transition: none; z-index: 220 !important; }
-.piece-hit-cell { position: absolute; pointer-events: auto; cursor: grab; border-radius: 9px; touch-action: none; }
+.piece.is-dragging, .piece.is-kb-held { transition: none; z-index: 220 !important; }
+.piece-hit-cell { position: absolute; pointer-events: auto; cursor: grab; border-radius: 0; touch-action: none; }
 .piece.is-dragging .piece-hit-cell { cursor: grabbing; }
 
 .piece-visual-wrap {
@@ -809,14 +841,17 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 }
 .card-vignette svg { display: block; width: 100%; height: auto; max-height: 98px; overflow: visible; }
 
+.toast-slot {
+  flex-shrink: 0; min-height: 36px; position: relative; z-index: 30;
+  display: flex; align-items: center; justify-content: center; padding: 2px 12px;
+}
 .piece-toast {
-  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-  z-index: 250; display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 8px;
   padding: 5px 7px 5px 14px; border-radius: 999px;
   background: var(--surface-card); border: 1px solid var(--surface-border);
   box-shadow: 0 8px 22px rgba(46, 33, 22, 0.14); font-size: 12px;
 }
-.piece-toast[hidden] { display: none !important; }
+.piece-toast[hidden] { display: inline-flex !important; visibility: hidden; pointer-events: none; }
 .piece-toast-name { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .piece-toast-sep { color: var(--ink-muted); }
 .toast-rotate-btn {
@@ -830,7 +865,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .bottom-dock {
   position: relative; z-index: 30;
   display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 8px; padding: 6px 54px 16px 16px;
+  flex-wrap: wrap; gap: 8px; padding: 6px 16px 16px;
 }
 .dock-hints { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-muted); }
 .dock-hints strong { color: var(--ink-soft); font-weight: 600; }
@@ -842,7 +877,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   color: var(--ink); font-size: 12px; font-weight: 500;
 }
 .dock-btn:hover { border-color: rgba(184, 149, 90, 0.55); transform: translateY(-1px); }
-.dock-btn--accent { background: rgba(118, 136, 110, 0.16); border-color: rgba(118, 136, 110, 0.4); color: var(--accent-deep); }
+.dock-btn--accent { background: rgba(255, 253, 249, 0.92); border-color: var(--accent); color: var(--accent-deep); }
+html[data-surface="walnut"] .dock-btn--accent,
+html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
 
 /* ---------------- MODALS & POLAROID VICTORY ---------------- */
 .modal-backdrop {
@@ -855,12 +892,12 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .modal-backdrop[hidden] { display: none !important; }
 
 .modal-card {
-  width: 100%; border-radius: var(--radius-lg); padding: 24px 26px;
+  width: 100%; max-height: 90dvh; overflow-y: auto; border-radius: var(--radius-lg); padding: 24px 26px;
   background: var(--surface-card-solid); border: 1px solid var(--surface-border);
   box-shadow: 0 28px 60px rgba(24, 16, 10, 0.28);
 }
 .modal-card--compact { max-width: 360px; text-align: center; }
-.modal-card--wide { max-width: 720px; max-height: 84vh; display: flex; flex-direction: column; }
+.modal-card--wide { max-width: 720px; max-height: 84dvh; display: flex; flex-direction: column; }
 
 .modal-eyebrow { margin: 0 0 5px; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
 .modal-title { margin: 0 0 8px; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.08; }
@@ -868,8 +905,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .modal-stack { display: flex; flex-direction: column; gap: 9px; }
 
 .victory-layout {
-  display: flex; align-items: center; gap: 28px;
-  max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto;
+  display: flex; align-items: safe center; gap: 28px;
+  max-width: 720px; width: 100%; max-height: 90dvh; overflow-y: auto;
   padding: 26px; border-radius: 24px;
   background: var(--surface-card-solid); border: 1px solid var(--surface-border);
   box-shadow: 0 28px 64px rgba(20, 14, 10, 0.32);
@@ -892,10 +929,10 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
 .wax-seal {
   width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
-  background: radial-gradient(circle at 35% 30%, #ab8442 0%, #8b662b 65%, #6d4e1e 100%);
-  color: #fffaf0; font-size: 7.2px; font-weight: 700; letter-spacing: 0.06em;
+  background: radial-gradient(circle at 35% 30%, #865d24 0%, #6d4918 65%, #52360f 100%);
+  color: #ffffff; font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em;
   display: grid; place-items: center; text-align: center; line-height: 1.1;
-  border: 1.5px dashed rgba(255, 246, 224, 0.5); transform: rotate(8deg);
+  border: 1.5px dashed rgba(255, 246, 224, 0.65); transform: rotate(8deg);
 }
 .pause-surface-row {
   display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -944,6 +981,15 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 .chk--done { background: #3d6b56; border-color: #3d6b56; color: #fff; }
 .stealth-editable { margin: 0; font-size: 13px; line-height: 1.7; color: #353532; padding: 11px 13px; border-radius: 8px; background: #fafaf8; border: 1px solid #ededeb; outline: none; user-select: text; -webkit-user-select: text; }
 
+@media (max-height: 420px) and (max-width: 539px) {
+  .desk-stage { overflow-y: auto; touch-action: pan-y; }
+  .tray-subtitle { display: none; }
+  .toast-slot { min-height: 28px; padding: 1px 8px; }
+  .piece-toast { padding: 3px 8px 3px 11px; font-size: 11px; }
+  .topbar { padding: 4px 10px 2px; }
+  .bottom-dock { padding: 4px 10px 6px; }
+}
+
 @media (max-width: 760px) {
   .level-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .victory-layout { flex-direction: column; gap: 18px; padding: 22px; }
@@ -955,14 +1001,49 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   .bottom-dock { justify-content: center; padding: 6px 16px 16px; }
   .stealth-columns { grid-template-columns: 1fr; }
 }
+@media (max-height: 480px) and (min-width: 500px) {
+  .topbar { padding: 5px 14px 3px; }
+  .tray-subtitle { display: none; }
+  .toast-slot { min-height: 28px; padding: 1px 8px; }
+  .piece-toast { padding: 3px 8px 3px 11px; font-size: 11px; }
+  .toast-rotate-btn { padding: 2px 8px; font-size: 10.5px; }
+  .bottom-dock { padding: 4px 16px 6px; }
+  .bonus-whisper { top: 4px; left: 10px; max-width: clamp(148px, 28vw, 190px); padding: 6px 9px; font-size: 10px; }
+  .bonus-item { font-size: 10px; }
+  .victory-layout { flex-direction: row; align-items: safe center; gap: 16px; padding: 12px 16px; max-height: 92dvh; }
+  .polaroid-frame { width: 138px; padding: 7px 7px 9px; }
+  .polaroid-photo { padding: 6px; }
+  .polaroid-caption-row { margin-top: 6px; }
+  .polaroid-handwriting { font-size: 14.5px; }
+  .wax-seal { width: 32px; height: 32px; font-size: 6.8px; }
+  .victory-details .modal-title { font-size: 19px; margin-bottom: 3px; }
+  .victory-details .modal-copy { font-size: 11px; margin-bottom: 6px; }
+  .victory-bonuses { gap: 4px; margin-bottom: 8px; }
+  .victory-bonus-pill { padding: 4px 8px; font-size: 10.5px; }
+  .victory-actions { gap: 5px; }
+  .victory-actions .primary-btn, .victory-actions .secondary-btn { padding: 6px 12px; font-size: 12px; }
+}
+@media (max-height: 480px) and (max-width: 720px) {
+  .bottom-dock { padding: 4px 12px 6px; }
+}
 
-@media (max-width: 470px) {
+@media (max-width: 560px) {
   .title-layout { padding: 20px 14px 18px; }
   .title-footer { padding-right: 0; }
+  .brand-cross-links { gap: 6px 12px; }
+  .brand-sep { display: none; }
   .level-cards { grid-template-columns: 1fr; }
   .surface-picker { flex-wrap: wrap; max-width: 100%; justify-content: center; padding: 6px 8px; }
   .surface-swatch { padding: 4px 8px; font-size: 11.5px; }
   .topbar-right .surface-dots, #btn-stealth { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tray-shell.is-complete,
+  .hint-cell,
+  .sparkle,
+  .piece.is-hinted .piece-visual-wrap,
+  .piece.just-placed .piece-visual-wrap { animation: none !important; }
+  .piece, .piece-visual-wrap, .piece-rotator, .level-card, .dot-btn, .icon-pill-btn, .ghost-btn, .primary-btn, .secondary-btn, .dock-btn { transition: none !important; }
 }
   </style>
 </head>
@@ -1004,11 +1085,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         <div class="title-footer-right">
           <span class="brand-cross-links">
             <a href="https://thechrisxc.com/" target="_blank" rel="noopener">by THECHRISXC</a>
-            <span aria-hidden="true">·</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
             <a href="https://boxbox.thechrisxc.com/" target="_blank" rel="noopener">Play BOX BOX GP ↗</a>
-            <span aria-hidden="true">·</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
             <a href="https://tkg.thechrisxc.com/" target="_blank" rel="noopener">Play TKG ↗</a>
-            <span aria-hidden="true">·</span>
+            <span class="brand-sep" aria-hidden="true">·</span>
             <a href="https://thechrisxc.com/guides.html" target="_blank" rel="noopener">Travel Guides ↗</a>
           </span>
           <button type="button" id="btn-open-album-home" class="ghost-btn">
@@ -1093,7 +1174,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       <div id="tray-preview-layer" class="tray-preview-overlay" aria-hidden="true"></div>
       <div id="tray-hint-layer" class="tray-hint-overlay" aria-hidden="true"></div>
       <div id="tray-sparkle-layer" class="tray-sparkle-overlay" aria-hidden="true"></div>
+    </div>
 
+    <div id="toast-slot" class="toast-slot">
       <div id="piece-toast" class="piece-toast" aria-live="polite" hidden>
         <span id="piece-toast-name" class="piece-toast-name">Eau de Parfum</span>
         <span class="piece-toast-sep" aria-hidden="true">·</span>
@@ -1103,7 +1186,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
     <footer class="bottom-dock">
       <div class="dock-hints">
-        <span><strong>Drag</strong> to place</span>
+        <span><strong>Drag</strong> or <kbd>Enter</kbd>, <kbd>Arrows</kbd> to place (<kbd>Del</kbd> returns)</span>
         <span aria-hidden="true">·</span>
         <span><strong>Right-click</strong> or <kbd>R</kbd> to rotate</span>
       </div>
@@ -1117,10 +1200,10 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   </section>
 
   <!-- PAUSE MODAL -->
-  <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+  <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title" hidden>
     <div class="modal-card modal-card--compact">
       <p class="modal-eyebrow">Take your time</p>
-      <h3 class="modal-title">Tray Paused</h3>
+      <h3 id="pause-modal-title" class="modal-title">Tray Paused</h3>
       <p class="modal-copy">Everything stays right where you left it. Come back whenever your meeting wraps up.</p>
       <div class="pause-surface-row" role="group" aria-label="Desk surface">
         <span>Desk</span>
@@ -1141,7 +1224,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   </div>
 
   <!-- VICTORY POLAROID MODAL -->
-  <div id="victory-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+  <div id="victory-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
     <div class="victory-layout">
       <div class="polaroid-frame">
         <div class="polaroid-photo" id="polaroid-snapshot"></div>
@@ -1155,7 +1238,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       </div>
       <div class="victory-details">
         <p class="modal-eyebrow">Everything in its place</p>
-        <h3 id="victory-title" class="modal-title">Immaculate.</h3>
+        <h3 id="victory-title" class="modal-title" tabindex="-1">Immaculate.</h3>
         <p id="victory-note" class="modal-copy"></p>
         <div id="victory-bonuses" class="victory-bonuses"></div>
         <div class="victory-actions">
@@ -1174,12 +1257,12 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   </div>
 
   <!-- SNAPSHOT ALBUM MODAL -->
-  <div id="album-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+  <div id="album-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="album-modal-title" hidden>
     <div class="modal-card modal-card--wide">
       <div class="modal-header-row">
         <div>
           <p class="modal-eyebrow">Saved Snapshots</p>
-          <h3 class="modal-title">Snapshot Album</h3>
+          <h3 id="album-modal-title" class="modal-title">Snapshot Album</h3>
         </div>
         <button type="button" id="btn-close-album" class="icon-btn" aria-label="Close Album">✕</button>
       </div>
@@ -1188,14 +1271,14 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   </div>
 
   <!-- STEALTH / BOSS MODE SCREEN -->
-  <div id="stealth-screen" class="stealth-screen" role="dialog" aria-label="Quick Notes" hidden>
+  <div id="stealth-screen" class="stealth-screen" role="dialog" aria-modal="true" aria-label="Quick Notes" hidden>
     <div class="stealth-sheet">
       <header class="stealth-header">
         <div>
           <p class="stealth-meta">WORKSPACE / WEEKLY NOTES</p>
           <h2 class="stealth-heading">Q4 Alignment &amp; Action Items</h2>
         </div>
-        <button type="button" id="btn-exit-stealth" class="stealth-return-btn">Return to Tidy (B)</button>
+        <button type="button" id="btn-exit-stealth" class="stealth-return-btn">Return (B)</button>
       </header>
       <div class="stealth-columns">
         <div class="stealth-block">
@@ -2287,8 +2370,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       <rect x="20" y="96" width="60" height="148" rx="4" fill="#FCF8F0" stroke="#DFC8A2" stroke-width="1.6"/>
       <text x="50" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="600" fill="#5A2729">HIVER</text>
       <line x1="30" y1="138" x2="70" y2="138" stroke="#CFAF72" stroke-width="1.2"/>
-      <text x="50" y="160" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="1.2" fill="#7D6A5E">CEDAR &amp; FIG</text>
-      <text x="50" y="176" text-anchor="middle" font-family="sans-serif" font-size="7.5" letter-spacing="1.2" fill="#7D6A5E">HAND BALM</text>
+      <text x="50" y="160" text-anchor="middle" font-family="sans-serif" font-size="6.4" letter-spacing="0.8" fill="#7D6A5E">CEDAR &amp; FIG</text>
+      <text x="50" y="176" text-anchor="middle" font-family="sans-serif" font-size="6.8" letter-spacing="0.9" fill="#7D6A5E">HAND BALM</text>
       <text x="50" y="216" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#CFAF72">✦</text>
     </svg>`,
 
@@ -2878,7 +2961,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   const CURATED_LEVELS = [
     {
       id: "holiday-gift-wrap", title: "Holiday Gift Wrap", subtitle: "Pine-velvet Christmas Eve wrapping chest",
-      description: "Cranberry velvet gift box, sapin candle, ribbon spool, gingerbread tin & wax seal.",
+      description: "Cranberry satin gift box, sapin candle, ribbon spool, gingerbread tin & wax seal.",
       theme: "holiday", isHoliday: true, tag: "✦ Holiday · Limited 01", cols: 6, rows: 6,
       hWalls: [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]], vWalls: [[2, 3], [2, 4], [2, 5]],
       previewItems: ["gift_box", "pine_candle", "gingerbread_tin"],
@@ -2923,7 +3006,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         { id: "marshmallow_bag", name: "Vanilla Marshmallow Sachet", artId: "marshmallow_bag", material: "paper", shape: RECT(2, 1), solution: { col: 5, row: 4, rot: 0 } },
       ],
       bonuses: [
-        { id: "cocoa-bar", label: "Chalet Cocoa Bar", hint: "Keep Hot Cocoa & Cacao Tin in the right bay",
+        { id: "cocoa-bar", label: "Chalet Cocoa Bar", hint: "Stack Hot Cocoa & Cacao Tin together in the right bay",
           check: (ps, lvl) => { const m = ps.find((i) => i.id === "cocoa_mug"), t = ps.find((i) => i.id === "cocoa_tin"); return pieceInRegion(m, 5, 6, 0, 4) && pieceInRegion(t, 5, 6, 0, 4) && arePiecesAdjacent(m, t, lvl); } },
         { id: "winter-window", label: "Snowy Keepsakes", hint: "Rest Tartan Scarf right beside Snow Globe",
           check: (ps, lvl) => arePiecesAdjacent(ps.find((i) => i.id === "tartan_scarf"), ps.find((i) => i.id === "snow_globe"), lvl) },
@@ -2931,7 +3014,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     },
     {
       id: "paddock-weekend", title: "Paddock Weekend", subtitle: "Grand Prix garage, pit wall & podium chest",
-      description: "1:43 Formula race car, carbon steering wheel, racing helmet, slick tire trio, 5 red lights & P1 trophy.",
+      description: "1:43 Formula race car, carbon steering wheel, racing helmet, soft, medium & inter tires, 5 red lights & P1 trophy.",
       theme: "paddock", isPaddock: true, tag: "✦ New · Grand Prix", cols: 7, rows: 5,
       hWalls: [], vWalls: [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4]],
       previewItems: ["f1_car_model", "f1_steering", "f1_helmet"],
@@ -3408,31 +3491,116 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
   function isInt(v, lo, hi) { return Number.isInteger(v) && v >= lo && v <= hi; }
-  function isWalls(w) { return w === undefined || (Array.isArray(w) && w.every((p) => Array.isArray(p) && isInt(p[0], 0, 11) && isInt(p[1], 0, 11))); }
+  function isWalls(w) { return w === undefined || (Array.isArray(w) && w.every((p) => Array.isArray(p) && p.length === 2 && isInt(p[0], 0, 11) && isInt(p[1], 0, 11))); }
   function isShape(s) { return Array.isArray(s) && isInt(s.length, 1, 4) && s.every((r) => Array.isArray(r) && isInt(r.length, 1, 4) && r.length === s[0].length && r.every((cell) => cell === 0 || cell === 1)); }
-  function isSnap(s) {
-    return !!s && typeof s === "object" && !Array.isArray(s) &&
-      typeof s.levelId === "string" && !FORBIDDEN_KEYS.has(s.levelId) &&
-      typeof s.title === "string" && typeof s.dateLabel === "string" &&
-      VALID_THEMES.has(s.theme) &&
-      isInt(s.cols, 1, 12) && isInt(s.rows, 1, 12) && isInt(s.bonusCount, 0, 9) &&
-      isWalls(s.hWalls) && isWalls(s.vWalls) && Array.isArray(s.items) && s.items.length <= 24 &&
-      s.items.every((i) => i && hasArt(i.artId) && isShape(i.shape) && isInt(i.col, 0, s.cols - 1) && isInt(i.row, 0, s.rows - 1) && isInt(i.rot, 0, 3));
+  const DAILY_ID_RE = /^daily-(\d{4}-\d{2}-\d{2}(?:-\d+)?)$/;
+  function getSnapRef(s) {
+    if (!s || typeof s.levelId !== "string" || FORBIDDEN_KEYS.has(s.levelId)) return null;
+    const curated = typeof CURATED_LEVELS !== "undefined" ? CURATED_LEVELS.find((l) => l.id === s.levelId) : null;
+    if (curated) return curated;
+    const dailyM = DAILY_ID_RE.exec(s.levelId);
+    return dailyM ? generateDailyLevel(dailyM[1]) : null;
   }
+  function isSnap(s) {
+    if (!s || typeof s !== "object" || Array.isArray(s) ||
+      typeof s.levelId !== "string" || FORBIDDEN_KEYS.has(s.levelId) ||
+      typeof s.title !== "string" || typeof s.dateLabel !== "string" ||
+      !VALID_THEMES.has(s.theme) ||
+      !isInt(s.cols, 1, 12) || !isInt(s.rows, 1, 12) ||
+      !isWalls(s.hWalls) || !isWalls(s.vWalls) ||
+      !Array.isArray(s.items) || !s.items.length || s.items.length > 24) return false;
+    const refLevel = getSnapRef(s);
+    if (!refLevel) return false;
+    const maxBonus = refLevel.bonuses.length;
+    if (!isInt(s.bonusCount, 0, maxBonus)) return false;
+    const hSet = new Set((s.hWalls || []).map(([c, r]) => `${c},${r}`));
+    const vSet = new Set((s.vWalls || []).map(([c, r]) => `${c},${r}`));
+    if (s.theme !== refLevel.theme || s.cols !== refLevel.cols || s.rows !== refLevel.rows || s.items.length !== refLevel.items.length) return false;
+    const curH = new Set((refLevel.hWalls || []).map(([c, r]) => `${c},${r}`));
+    const curV = new Set((refLevel.vWalls || []).map(([c, r]) => `${c},${r}`));
+    if ((s.hWalls || []).length !== curH.size || curH.size !== hSet.size || [...curH].some((k) => !hSet.has(k))) return false;
+    if ((s.vWalls || []).length !== curV.size || curV.size !== vSet.size || [...curV].some((k) => !vSet.has(k))) return false;
+    const curByArt = new Map(refLevel.items.map((x) => [x.artId, x]));
+    const seenArts = new Set();
+    const simPieces = [];
+    const seen = Array.from({ length: s.rows }, () => Array(s.cols).fill(false));
+    let cellTotal = 0;
+    for (const i of s.items) {
+      if (!i || !hasArt(i.artId) || !isShape(i.shape) || !isInt(i.col, 0, s.cols - 1) || !isInt(i.row, 0, s.rows - 1) || !isInt(i.rot, 0, 3)) return false;
+      const ref = curByArt.get(i.artId);
+      if (!ref || seenArts.has(i.artId) || JSON.stringify(i.shape) !== JSON.stringify(ref.shape)) return false;
+      seenArts.add(i.artId);
+      simPieces.push({ id: ref.id, artId: i.artId, shape: i.shape, col: i.col, row: i.row, rot: i.rot, placed: true });
+      const geo = getRotatedGeometry(i.shape, i.rot);
+      if (!geo.cells.length) return false;
+      const occupied = new Set();
+      for (const [dc, dr] of geo.cells) {
+        const c = i.col + dc, r = i.row + dr;
+        if (c < 0 || c >= s.cols || r < 0 || r >= s.rows || seen[r][c]) return false;
+        seen[r][c] = true;
+        occupied.add(`${c},${r}`);
+        cellTotal++;
+      }
+      for (const [dc, dr] of geo.cells) {
+        const c = i.col + dc, r = i.row + dr;
+        if (occupied.has(`${c},${r + 1}`) && hSet.has(`${c},${r}`)) return false;
+        if (occupied.has(`${c + 1},${r}`) && vSet.has(`${c},${r}`)) return false;
+      }
+    }
+    if (cellTotal !== s.cols * s.rows || seenArts.size !== refLevel.items.length) return false;
+    const actualBonuses = refLevel.bonuses.filter((b) => b.check(simPieces, refLevel)).length;
+    if (s.bonusCount !== actualBonuses) return false;
+    return true;
+  }
+  const storageFailed = { albumRead: false, doneRead: false, surfaceRead: false };
   function loadAlbum() {
+    let rawStr = null;
     try {
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_ALBUM) || "[]");
-      return Array.isArray(parsed) ? parsed.filter(isSnap).slice(0, 24) : [];
-    } catch { return []; }
+      rawStr = localStorage.getItem(STORAGE_ALBUM);
+      storageFailed.albumRead = false;
+    } catch {
+      storageFailed.albumRead = true;
+      return [];
+    }
+    try {
+      const parsed = JSON.parse(rawStr || "[]");
+      if (!Array.isArray(parsed)) return [];
+      const seen = new Set();
+      const clean = [];
+      for (const item of parsed) {
+        if (!isSnap(item)) continue;
+        const ref = getSnapRef(item);
+        if (!ref || seen.has(item.levelId)) continue;
+        seen.add(item.levelId);
+        clean.push({ ...item, title: ref.title });
+        if (clean.length >= 24) break;
+      }
+      return clean;
+    } catch {
+      return [];
+    }
   }
   function loadCompletedMap(album) {
     const map = Object.create(null);
     for (const a of album) if (!FORBIDDEN_KEYS.has(a.levelId)) map[a.levelId] = Math.max(map[a.levelId] || 0, a.bonusCount || 0);
+    let rawStr = null;
     try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_DONE) || "{}");
+      rawStr = localStorage.getItem(STORAGE_DONE);
+      storageFailed.doneRead = false;
+    } catch {
+      storageFailed.doneRead = true;
+      return map;
+    }
+    try {
+      const raw = JSON.parse(rawStr || "{}");
       if (raw && typeof raw === "object" && !Array.isArray(raw)) {
         for (const [k, v] of Object.entries(raw)) {
-          if (typeof k === "string" && !FORBIDDEN_KEYS.has(k) && isInt(v, 0, 9)) map[k] = Math.max(map[k] || 0, v);
+          if (typeof k === "string" && !FORBIDDEN_KEYS.has(k)) {
+            const curated = typeof CURATED_LEVELS !== "undefined" ? CURATED_LEVELS.find((l) => l.id === k) : null;
+            if (!curated && !DAILY_ID_RE.test(k)) continue;
+            const maxBonus = curated ? curated.bonuses.length : 2;
+            if (isInt(v, 0, maxBonus)) map[k] = Math.max(map[k] || 0, v);
+          }
         }
       }
     } catch {}
@@ -3442,11 +3610,12 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   const initialAlbum = loadAlbum();
   const state = {
     currentLevel: null, levelEpoch: 0, dailyShuffleCount: 0, pieces: [], grid: [],
-    cellSize: 64, compactStage: false, zCounter: 20, drag: null,
-    selectedPieceId: null, completed: false, achievedBonusIds: new Set(),
+    cellSize: 64, compactStage: false, shelfMaxY: 0, zCounter: 20, drag: null, kbHold: null,
+    selectedPieceId: null, completed: false, victoryShown: false, achievedBonusIds: new Set(),
+    dirtyAlbumIds: new Set(), dirtyDoneIds: new Set(),
     hintTimer: null, victoryTimer: null, pendingVictory: null, layoutFrame: null, resizeTimer: null,
     suppressContextRotateUntil: 0,
-    stealthActive: false, paused: false, album: initialAlbum, completedMap: loadCompletedMap(initialAlbum),
+    stealthActive: false, ambientWasOn: false, paused: false, album: initialAlbum, completedMap: loadCompletedMap(initialAlbum),
   };
 
   const $ = (id) => document.getElementById(id);
@@ -3473,16 +3642,22 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   };
 
   function saveAlbum(newSnap = null) {
-    // Merge with latest localStorage before writing: prioritize newSnap -> diskAlbum -> stale memory
+    if (newSnap && newSnap.levelId) {
+      state.dirtyAlbumIds.add(newSnap.levelId);
+      state.dirtyDoneIds.add(newSnap.levelId);
+    }
     const diskAlbum = loadAlbum();
     const diskDone = loadCompletedMap(diskAlbum);
     const mergedMap = Object.create(null);
     for (const [k, v] of Object.entries(diskDone)) mergedMap[k] = v;
-    for (const [k, v] of Object.entries(state.completedMap)) mergedMap[k] = Math.max(mergedMap[k] || 0, v);
+    for (const [k, v] of Object.entries(state.completedMap)) {
+      mergedMap[k] = Math.max(mergedMap[k] || 0, v);
+    }
     state.completedMap = mergedMap;
     const seen = new Set();
     const mergedAlbum = [];
-    const ordered = [...(newSnap ? [newSnap] : []), ...diskAlbum, ...state.album];
+    const dirtyInMem = state.album.filter((i) => i && state.dirtyAlbumIds.has(i.levelId));
+    const ordered = [...(newSnap ? [newSnap] : []), ...dirtyInMem, ...diskAlbum, ...state.album];
     for (const item of ordered) {
       if (!item || seen.has(item.levelId)) continue;
       seen.add(item.levelId);
@@ -3490,20 +3665,38 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       if (mergedAlbum.length >= 24) break;
     }
     state.album = mergedAlbum;
-    try { localStorage.setItem(STORAGE_ALBUM, JSON.stringify(state.album)); } catch {}
-    try { localStorage.setItem(STORAGE_DONE, JSON.stringify(state.completedMap)); } catch {}
+    if (!storageFailed.albumRead) {
+      try {
+        localStorage.setItem(STORAGE_ALBUM, JSON.stringify(state.album));
+        state.dirtyAlbumIds.clear();
+      } catch {}
+    }
+    if (!storageFailed.doneRead) {
+      try {
+        localStorage.setItem(STORAGE_DONE, JSON.stringify(state.completedMap));
+        state.dirtyDoneIds.clear();
+      } catch {}
+    }
     els.albumCountBadge.textContent = String(state.album.length);
   }
 
-  function applySurface(surface) {
+  function applySurface(surface, persist = true) {
     const safe = VALID_SURFACES.has(surface) ? surface : "linen";
     document.documentElement.setAttribute("data-surface", safe);
-    try { localStorage.setItem(STORAGE_SURFACE, safe); } catch {}
-    document.querySelectorAll("[data-surface-pick]").forEach((b) => b.classList.toggle("is-active", b.dataset.surfacePick === safe));
+    if (persist) {
+      try { localStorage.setItem(STORAGE_SURFACE, safe); storageFailed.surfaceRead = false; } catch {}
+    }
+    document.querySelectorAll("[data-surface-pick]").forEach((b) => {
+      const active = b.dataset.surfacePick === safe;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
   }
 
   function renderLevelCards() {
-    const dailyPreview = generateDailyLevel(getTodaySeedLabel());
+    const todaySeed = getTodaySeedLabel();
+    state.renderedDailySeed = todaySeed;
+    const dailyPreview = generateDailyLevel(todaySeed);
     els.levelCards.innerHTML = "";
     for (const box of [...CURATED_LEVELS, dailyPreview]) {
       const hasDone = Object.prototype.hasOwnProperty.call(state.completedMap, box.id);
@@ -3526,23 +3719,44 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         </div>`;
       card.addEventListener("click", () => {
         tidyAudio.ensureContext(); tidyAudio.playPickup();
-        if (box.isDaily) { state.dailyShuffleCount = 0; startLevel(generateDailyLevel(getTodaySeedLabel())); }
-        else startLevel(box);
+        if (box.isDaily) {
+          state.dailyShuffleCount = 0;
+          const liveSeed = getTodaySeedLabel();
+          if (liveSeed !== todaySeed) renderLevelCards();
+          startLevel(generateDailyLevel(liveSeed));
+        } else startLevel(box);
       });
       els.levelCards.appendChild(card);
     }
     els.albumCountBadge.textContent = String(state.album.length);
+    scheduleDailyMidnightRefresh();
+  }
+
+  let dailyMidnightTimer = null;
+  let dailyMidnightPoll = null;
+  function syncDailyCardsIfNeeded() {
+    if (!els.titleScreen.hidden && state.renderedDailySeed && getTodaySeedLabel() !== state.renderedDailySeed) {
+      renderLevelCards();
+    }
+  }
+  function scheduleDailyMidnightRefresh() {
+    if (dailyMidnightTimer) { clearTimeout(dailyMidnightTimer); dailyMidnightTimer = null; }
+    const now = new Date();
+    const nextMid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 150);
+    dailyMidnightTimer = setTimeout(() => { syncDailyCardsIfNeeded(); scheduleDailyMidnightRefresh(); }, Math.max(500, nextMid.getTime() - now.getTime()));
+    if (!dailyMidnightPoll) dailyMidnightPoll = setInterval(syncDailyCardsIfNeeded, 4000);
   }
 
   function computeLayoutMetrics(cols, rows) {
     const sr = els.deskStage.getBoundingClientRect();
-    const availW = Math.max(sr.width, 320), availH = Math.max(sr.height, 300);
-    const compact = availW <= 980 || availH <= 620;
-    const maxW = compact ? availW * 0.86 : availW * 0.44;
-    // Give narrow 6-row phones extra staging headroom below the tray so unplaced pieces never overlap!
-    const maxH = compact ? availH * (availW <= 430 && rows >= 6 ? 0.35 : 0.40) : availH * 0.72;
-    const minCell = availH < 420 ? 22 : (availW <= 400 && rows >= 6 ? 26 : 30);
-    const cs = Math.max(minCell, Math.min(74, Math.floor((maxW - 44) / cols), Math.floor((maxH - 44) / rows)));
+    const availW = Math.max(sr.width, 320), availH = Math.max(sr.height, 240);
+    const wideLandscape = availW >= 540 && availH < 520;
+    const compact = !wideLandscape && (availW <= 980 || availH <= 620);
+    const maxW = compact ? availW * 0.86 : (wideLandscape ? availW * 0.32 : availW * 0.40);
+    const maxH = compact ? availH * (availH < 480 ? 0.32 : (availW <= 430 && rows >= 6 ? 0.35 : 0.40)) : (wideLandscape ? availH * 0.72 : availH * 0.72);
+    const minCell = (availH < 340 && availW < 540) ? 16 : (wideLandscape ? (availW < 640 ? 17 : 20) : (availH < 420 ? 20 : (availW <= 400 && rows >= 6 ? 25 : 28)));
+    const maxCap = (wideLandscape && availW < 640) ? 18 : (!compact && availW < 1150 ? 58 : 74);
+    const cs = Math.max(minCell, Math.min(maxCap, Math.floor((maxW - 44) / cols), Math.floor((maxH - (wideLandscape ? 28 : 44)) / rows)));
     return { cellSize: cs, compact };
   }
 
@@ -3564,6 +3778,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     state.pendingVictory = null;
     if (state.layoutFrame) { cancelAnimationFrame(state.layoutFrame); state.layoutFrame = null; }
     if (state.resizeTimer) { clearTimeout(state.resizeTimer); state.resizeTimer = null; }
+    if (typeof clearKbHold === "function") clearKbHold({ restore: false });
     cancelDrag({ restore: false });
     clearHint();
     els.traySparkleLayer.innerHTML = "";
@@ -3573,9 +3788,10 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   function startLevel(levelDef) {
     invalidateLevel();
     state.currentLevel = levelDef;
-    state.completed = false; state.paused = false;
+    state.completed = false; state.victoryShown = false; state.paused = false;
     state.selectedPieceId = null; state.achievedBonusIds = new Set();
     state.zCounter = 25;
+    els.deskStage.scrollTop = 0; els.deskStage.scrollLeft = 0;
 
     els.titleScreen.hidden = true; els.gameScreen.hidden = false;
     els.pauseModal.hidden = true; els.victoryModal.hidden = true; els.albumModal.hidden = true; els.pieceToast.hidden = true;
@@ -3591,6 +3807,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.deskStage.classList.toggle("is-compact-stage", Boolean(compact));
     document.documentElement.style.setProperty("--cell-size", `${cellSize}px`);
 
+    els.deskStage.classList.remove("is-scrollable");
+    els.piecesLayer.style.minHeight = "";
+    state.shelfMaxY = 0;
     state.grid = Array.from({ length: levelDef.rows }, () => Array(levelDef.cols).fill(null));
     els.trayWell.style.width = `${levelDef.cols * cellSize}px`;
     els.trayWell.style.height = `${levelDef.rows * cellSize}px`;
@@ -3614,6 +3833,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     state.layoutFrame = requestAnimationFrame(() => {
       state.layoutFrame = null;
       if (epoch !== state.levelEpoch || els.gameScreen.hidden) return;
+      syncWhisperBounds();
       renderDividerWalls();
       arrangeUnplacedPieces(true);
       updateHUD();
@@ -3653,6 +3873,24 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   function createPieceEl(piece) {
     const el = document.createElement("div");
     el.className = "piece"; el.dataset.pieceId = piece.id; el.style.zIndex = String(nextUnplacedZ());
+    el.tabIndex = 0; el.setAttribute("role", "button");
+    el.addEventListener("focus", () => {
+      if (state.paused || state.stealthActive || !els.victoryModal.hidden || !els.albumModal.hidden) return;
+      if (state.drag && state.drag.piece.id !== piece.id) return;
+      if (state.kbHold && state.kbHold.piece.id !== piece.id) clearKbHold({ restore: true });
+      selectPiece(piece);
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (state.paused || state.stealthActive || !els.victoryModal.hidden || !els.albumModal.hidden) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault(); e.stopPropagation();
+        if (e.repeat) return;
+        tidyAudio.ensureContext();
+        if (state.kbHold && state.kbHold.piece.id === piece.id) commitKbHold();
+        else startKbHold(piece);
+      }
+    });
     const wrap = document.createElement("div"); wrap.className = "piece-visual-wrap";
     const rot = document.createElement("div"); rot.className = "piece-rotator"; rot.innerHTML = getItemSvg(piece.artId);
     wrap.appendChild(rot); el.appendChild(wrap);
@@ -3686,6 +3924,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     piece.el.style.left = `${piece.x}px`;
     piece.el.style.top = `${piece.y}px`;
     piece.el.classList.toggle("is-placed", piece.placed);
+    piece.el.setAttribute("aria-label", `${piece.name} (${geo.width}x${geo.height}, ${piece.placed ? "in tray" : "on desk"})`);
     piece.rotatorEl.style.width = `${geo.baseWidth * cs}px`;
     piece.rotatorEl.style.height = `${geo.baseHeight * cs}px`;
     piece.rotatorEl.style.transform = `rotate(${piece.visualAngle}deg)`;
@@ -3705,25 +3944,88 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     }
   }
 
+  function syncWhisperBounds() {
+    if (!els.bonusWhisper) return;
+    if (state.compactStage) { els.bonusWhisper.style.maxWidth = ""; return; }
+    const sr = els.deskStage.getBoundingClientRect();
+    const tr = els.trayShell.getBoundingClientRect();
+    const trayLeft = tr.left - sr.left;
+    if (trayLeft > 120) {
+      els.bonusWhisper.style.maxWidth = `${Math.max(120, Math.floor(trayLeft - 26))}px`;
+    } else {
+      els.bonusWhisper.style.maxWidth = "";
+    }
+  }
+
   function arrangeUnplacedPieces(initial = false) {
-    const unplaced = state.pieces.filter((p) => !p.placed && (!state.drag || state.drag.piece.id !== p.id));
-    if (!unplaced.length) return;
+    syncWhisperBounds();
+    const unplaced = state.pieces.filter((p) => !p.placed && (!state.drag || state.drag.piece.id !== p.id) && (!state.kbHold || state.kbHold.piece.id !== p.id));
+    if (!unplaced.length) {
+      const prevScroll = els.deskStage.classList.contains("is-scrollable");
+      els.deskStage.classList.remove("is-scrollable");
+      els.piecesLayer.style.minHeight = "";
+      state.shelfMaxY = 0;
+      if (prevScroll) {
+        const nt = getTrayOffset(), cs = state.cellSize;
+        renderDividerWalls();
+        for (const p of state.pieces) {
+          if (p.placed) { p.x = nt.x + p.col * cs; p.y = nt.y + p.row * cs; syncPieceDOM(p); }
+        }
+      }
+      return;
+    }
     const sr = els.deskStage.getBoundingClientRect();
     const tr = els.trayShell.getBoundingClientRect();
     const cs = state.cellSize;
-    const trayLeft = tr.left - sr.left, trayRight = tr.right - sr.left, trayBottom = tr.bottom - sr.top;
+    const sl = els.deskStage.scrollLeft, st = els.deskStage.scrollTop;
+    const trayLeft = tr.left - sr.left + sl, trayRight = tr.right - sr.left + sl, trayBottom = tr.bottom - sr.top + st;
 
-    if (!state.compactStage && trayLeft > cs * 2.2 && sr.width - trayRight > cs * 2.2) {
+    if (!state.compactStage && trayLeft > cs * 2.2 && sr.width - (tr.right - sr.left) > cs * 2.2) {
       const whisperRect = els.bonusWhisper.getBoundingClientRect();
-      const leftMinY = Math.max(120, Math.ceil(whisperRect.bottom - sr.top + 14));
+      const leftMinY = Math.max(sr.height < 420 ? 84 : 120, Math.ceil(whisperRect.bottom - sr.top + st + 10));
+      const gap = (sr.height < 520) ? 6 : 10;
+      const leftW = Math.max(cs * 2, trayLeft - 28), rightW = Math.max(cs * 2, sr.width - trayRight - 28);
       const left = [], right = [];
-      unplaced.forEach((p, idx) => (idx % 2 === 0 ? right : left).push(p));
-      layoutBox(left, 18, trayLeft - 18, leftMinY, sr.height - 54);
-      layoutBox(right, trayRight + 18, sr.width - 18, 18, sr.height - 54);
+      // Greedy height-balanced distribution between left (below whisper) and right columns!
+      let lx = 0, ly = leftMinY, lRowH = 0, rx = 0, ry = 14, rRowH = 0;
+      for (const p of unplaced) {
+        const geo = getRotatedGeometry(p.shape, p.rot);
+        const pw = geo.width * cs, ph = geo.height * cs;
+        const lNextY = (lx + pw > leftW && lx > 0 ? ly + lRowH + gap : ly) + Math.max(ph, lx + pw > leftW && lx > 0 ? ph : lRowH);
+        const rNextY = (rx + pw > rightW && rx > 0 ? ry + rRowH + gap : ry) + Math.max(ph, rx + pw > rightW && rx > 0 ? ph : rRowH);
+        if (lNextY <= rNextY) {
+          left.push(p);
+          if (lx + pw > leftW && lx > 0) { ly += lRowH + gap; lx = 0; lRowH = 0; }
+          lx += pw + gap; lRowH = Math.max(lRowH, ph);
+        } else {
+          right.push(p);
+          if (rx + pw > rightW && rx > 0) { ry += rRowH + gap; rx = 0; rRowH = 0; }
+          rx += pw + gap; rRowH = Math.max(rRowH, ph);
+        }
+      }
+      layoutBox(left, 14, trayLeft - 14, leftMinY, sr.height - 14);
+      layoutBox(right, trayRight + 14, sr.width - 14, 14, sr.height - 14);
     } else {
-      // Dedicated staging shelf below tray, leaving clearance above floating piece toast
-      const topY = Math.min(trayBottom + 12, sr.height - cs * 2.2);
-      layoutBox(unplaced, 14, sr.width - 14, topY, sr.height - 56);
+      // Dedicated staging shelf below tray, allowing vertical scroll cleanly without overlapping rows!
+      const topY = Math.max(trayBottom + 8, Math.min(trayBottom + 12, sr.height - cs * 2.2));
+      layoutBox(unplaced, 14, sr.width - 14, topY, sr.height - 12);
+    }
+    const maxBottom = unplaced.reduce((m, p) => Math.max(m, p.y + getRotatedGeometry(p.shape, p.rot).height * cs), 0);
+    const prevScroll = els.deskStage.classList.contains("is-scrollable");
+    const needScroll = maxBottom > sr.height - 8;
+    if (!needScroll) {
+      els.deskStage.scrollTop = 0;
+      els.deskStage.scrollLeft = 0;
+    }
+    els.deskStage.classList.toggle("is-scrollable", needScroll);
+    els.piecesLayer.style.minHeight = needScroll ? `${maxBottom + 18}px` : "";
+    state.shelfMaxY = needScroll ? maxBottom + 18 : 0;
+    if (prevScroll !== needScroll) {
+      const nt = getTrayOffset();
+      renderDividerWalls();
+      for (const p of state.pieces) {
+        if (p.placed) { p.x = nt.x + p.col * cs; p.y = nt.y + p.row * cs; syncPieceDOM(p); }
+      }
     }
     if (!initial) tidyAudio.playPlace("fabric");
   }
@@ -3731,8 +4033,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   function layoutBox(items, minX, maxX, minY, maxY) {
     if (!items.length) return;
     const cs = state.cellSize;
+    const gap = (els.deskStage.clientHeight < 520) ? 6 : 10;
     const availW = Math.max(maxX - minX, cs * 2);
-    const availH = Math.max(maxY - minY, cs * 1.5);
     let curX = minX, rowH = 0;
     const placedRows = [];
     let currentRow = [];
@@ -3740,26 +4042,23 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       const geo = getRotatedGeometry(p.shape, p.rot);
       const pw = geo.width * cs, ph = geo.height * cs;
       if (curX + pw > maxX && currentRow.length > 0) {
-        placedRows.push({ items: currentRow, width: curX - minX - 10, height: rowH });
+        placedRows.push({ items: currentRow, width: curX - minX - gap, height: rowH });
         currentRow = []; curX = minX; rowH = 0;
       }
       currentRow.push({ p, ox: curX - minX, pw, ph });
-      curX += pw + 10; rowH = Math.max(rowH, ph);
+      curX += pw + gap; rowH = Math.max(rowH, ph);
     }
-    if (currentRow.length) placedRows.push({ items: currentRow, width: curX - minX - 10, height: rowH });
-
-    const totalH = placedRows.reduce((acc, r) => acc + r.height + 10, -10);
-    const stepScale = totalH > availH && placedRows.length > 1 ? Math.max(0.58, (availH - placedRows[placedRows.length - 1].height) / Math.max(1, totalH - placedRows[placedRows.length - 1].height)) : 1;
+    if (currentRow.length) placedRows.push({ items: currentRow, width: curX - minX - gap, height: rowH });
 
     let curY = minY;
     for (const row of placedRows) {
       const startX = minX + Math.max(0, (availW - row.width) / 2);
       for (const entry of row.items) {
         entry.p.x = Math.max(8, Math.min(startX + entry.ox, maxX - entry.pw));
-        entry.p.y = Math.max(minY, Math.min(curY, Math.max(minY, maxY - entry.ph)));
+        entry.p.y = curY;
         syncPieceDOM(entry.p);
       }
-      curY += (row.height + 10) * stepScale;
+      curY += row.height + gap;
     }
   }
 
@@ -3773,6 +4072,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     // Allow re-completing & updating Snapshot Album if player rearranges during Admire mode
     if (state.completed) {
       state.completed = false;
+      state.victoryShown = false;
       state.pendingVictory = null;
       els.trayShell.classList.remove("is-complete");
       if (state.victoryTimer) { clearTimeout(state.victoryTimer); state.victoryTimer = null; }
@@ -3790,10 +4090,23 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     return true;
   }
 
+  function getStageCoords(e) {
+    const sr = els.deskStage.getBoundingClientRect();
+    return {
+      x: e.clientX - sr.left + els.deskStage.scrollLeft,
+      y: e.clientY - sr.top + els.deskStage.scrollTop,
+    };
+  }
+
   function getTrayOffset() {
     const sr = els.deskStage.getBoundingClientRect();
     const wr = els.trayWell.getBoundingClientRect();
-    return { x: wr.left - sr.left, y: wr.top - sr.top, width: wr.width, height: wr.height };
+    return {
+      x: wr.left - sr.left + els.deskStage.scrollLeft,
+      y: wr.top - sr.top + els.deskStage.scrollTop,
+      width: wr.width,
+      height: wr.height,
+    };
   }
 
   function commitToGrid(piece, col, row, animate = true) {
@@ -3837,19 +4150,31 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
   function clampDesk(piece, x, y) {
     const sr = els.deskStage.getBoundingClientRect(), geo = getRotatedGeometry(piece.shape, piece.rot);
-    // Reserve bottom clearance so dropped pieces never get trapped underneath the floating Rotate toast
-    const maxY = Math.max(8, sr.height - geo.height * state.cellSize - 56);
+    const scrollable = els.deskStage.classList.contains("is-scrollable") || (sr.height <= 420 && sr.width < 540);
+    const stageH = scrollable ? Math.max(sr.height, state.shelfMaxY || sr.height) : sr.height;
+    const maxY = Math.max(8, stageH - geo.height * state.cellSize - 10);
     return {
       x: Math.max(8, Math.min(x, sr.width - geo.width * state.cellSize - 8)),
       y: Math.max(8, Math.min(y, maxY)),
     };
   }
 
-  function cancelDrag({ restore = true } = {}) {
+  function syncFocusSelectionAfterDrag() {
+    const fpEl = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("piece") ? document.activeElement : null;
+    const fp = fpEl ? state.pieces.find((p) => p.id === fpEl.dataset.pieceId) : null;
+    if (fp) {
+      if (state.kbHold && state.kbHold.piece.id !== fp.id) clearKbHold({ restore: true });
+      selectPiece(fp);
+    }
+  }
+
+  function cancelDrag({ restore = true, flush = true } = {}) {
     const drag = state.drag;
     window.removeEventListener("pointermove", onGlobalMove);
     window.removeEventListener("pointerup", onGlobalUp);
     window.removeEventListener("pointercancel", onGlobalCancel);
+    els.deskStage.removeEventListener("scroll", onDragContainerScroll);
+    window.removeEventListener("scroll", onDragContainerScroll);
     if (drag && typeof els.deskStage.releasePointerCapture === "function") {
       try { if (els.deskStage.hasPointerCapture(drag.pointerId)) els.deskStage.releasePointerCapture(drag.pointerId); } catch {}
     }
@@ -3858,23 +4183,36 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.trayPreviewLayer.innerHTML = "";
     if (!drag) return;
 
-    const { piece, origin, lifted } = drag;
+    const { piece, origin, lifted, wasSliding } = drag;
     piece.el.classList.remove("is-dragging");
-    if (!restore || !state.pieces.includes(piece)) return;
+    if (!restore || !state.pieces.includes(piece)) { syncFocusSelectionAfterDrag(); return; }
 
     if (lifted) {
       piece.rot = origin.rot; piece.visualAngle = origin.visualAngle;
       if (origin.placed && canPlaceAt(piece, origin.col, origin.row, origin.rot)) {
         commitToGrid(piece, origin.col, origin.row, false);
+        restoreCompletedBoard(origin);
       } else {
-        piece.x = origin.x; piece.y = origin.y;
+        const clear = findClearDeskSpot(piece, origin.placed ? 18 : origin.x, origin.placed ? Math.max(120, els.deskStage.clientHeight - 130) : origin.y);
+        piece.x = clear.x; piece.y = clear.y;
         piece.el.style.zIndex = String(nextUnplacedZ());
         syncPieceDOM(piece);
       }
       updateHUD();
-      if (origin.placed) checkCompletion();
+      if (origin.placed && !origin.wasCompleted) checkCompletion();
+    } else if (wasSliding && !drag.fromKbHold) {
+      if (piece.placed) {
+        const t = getTrayOffset();
+        piece.x = t.x + piece.col * state.cellSize;
+        piece.y = t.y + piece.row * state.cellSize;
+        syncPieceDOM(piece);
+      } else if (piece.rot === origin.rot) {
+        piece.x = origin.x; piece.y = origin.y;
+        syncPieceDOM(piece);
+      }
     }
-    maybeFlushPendingVictory();
+    syncFocusSelectionAfterDrag();
+    if (flush) maybeFlushPendingVictory();
   }
 
   function onPiecePointerDown(e, piece) {
@@ -3892,30 +4230,56 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     if (e.button !== 0 || e.ctrlKey || state.drag || !e.isPrimary) return;
 
     e.preventDefault();
-    try { window.focus(); } catch {}
+    try { piece.el.focus({ preventScroll: true }); } catch {}
+    let kbOrigin = null;
+    if (state.kbHold && state.kbHold.piece.id === piece.id) {
+      kbOrigin = state.kbHold.origin;
+    } else if (state.kbHold) {
+      clearKbHold({ restore: true });
+    }
     tidyAudio.ensureContext();
     clearHint();
     selectPiece(piece);
 
+    const { x: px, y: py } = getStageCoords(e);
+    const origin = kbOrigin || { placed: piece.placed, wasCompleted: state.completed, wasVictoryShown: state.victoryShown, col: piece.col, row: piece.row, rot: piece.rot, visualAngle: piece.visualAngle, x: piece.x, y: piece.y };
     const sr = els.deskStage.getBoundingClientRect();
-    const px = e.clientX - sr.left, py = e.clientY - sr.top;
-    const origin = { placed: piece.placed, col: piece.col, row: piece.row, rot: piece.rot, visualAngle: piece.visualAngle, x: piece.x, y: piece.y };
+    const pr = piece.el.getBoundingClientRect();
+    const visualX = pr.left - sr.left + els.deskStage.scrollLeft;
+    const visualY = pr.top - sr.top + els.deskStage.scrollTop;
+    const wasSliding = Math.hypot(visualX - piece.x, visualY - piece.y) > 0.5;
+    if (wasSliding) {
+      piece.x = visualX; piece.y = visualY;
+      piece.el.classList.add("is-dragging");
+      piece.el.style.left = `${piece.x}px`; piece.el.style.top = `${piece.y}px`;
+      void piece.el.offsetWidth;
+      piece.el.classList.remove("is-dragging");
+    }
 
     state.drag = {
       pointerId: e.pointerId, pointerType: e.pointerType || "mouse", epoch: state.levelEpoch, piece, lifted: false,
-      startX: px, startY: py, offsetX: px - piece.x, offsetY: py - piece.y, lastX: px, lastY: py, origin,
+      fromKbHold: Boolean(kbOrigin), wasSliding,
+      startX: px, startY: py, offsetX: px - piece.x, offsetY: py - piece.y, lastX: px, lastY: py, clientX: e.clientX, clientY: e.clientY, origin,
     };
 
     // Defer setPointerCapture until 4px drag lift so native dblclick rotation on hit-cells works cleanly!
     window.addEventListener("pointermove", onGlobalMove);
     window.addEventListener("pointerup", onGlobalUp);
     window.addEventListener("pointercancel", onGlobalCancel);
+    els.deskStage.addEventListener("scroll", onDragContainerScroll, { passive: true });
+    window.addEventListener("scroll", onDragContainerScroll, { passive: true });
   }
 
   function liftDraggedPiece() {
     if (!state.drag || state.drag.lifted) return;
-    const { piece, pointerId } = state.drag;
+    const { piece, pointerId, fromKbHold } = state.drag;
     state.drag.lifted = true;
+    if (fromKbHold && state.kbHold && state.kbHold.piece.id === piece.id) {
+      state.drag.origin = state.kbHold.origin;
+      state.kbHold = null;
+      piece.el.classList.remove("is-kb-held");
+      els.trayPreviewLayer.innerHTML = "";
+    }
     if (typeof els.deskStage.setPointerCapture === "function") {
       try { els.deskStage.setPointerCapture(pointerId); } catch {}
     }
@@ -3926,12 +4290,13 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     tidyAudio.playPickup();
   }
 
-  function onGlobalMove(e) {
-    if (!state.drag || e.pointerId !== state.drag.pointerId) return;
+  function syncActiveDragFromClient(clientX, clientY) {
+    if (!state.drag) return;
     if (state.paused || state.stealthActive || state.drag.epoch !== state.levelEpoch) { cancelDrag({ restore: true }); return; }
     const { piece } = state.drag;
-    const sr = els.deskStage.getBoundingClientRect();
-    const px = e.clientX - sr.left, py = e.clientY - sr.top;
+    state.drag.clientX = clientX;
+    state.drag.clientY = clientY;
+    const { x: px, y: py } = getStageCoords({ clientX, clientY });
 
     if (!state.drag.lifted) {
       if (Math.hypot(px - state.drag.startX, py - state.drag.startY) < 4) return;
@@ -3944,6 +4309,16 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     renderSnapPreview(piece, piece.x, piece.y);
   }
 
+  function onDragContainerScroll() {
+    if (!state.drag) return;
+    syncActiveDragFromClient(state.drag.clientX, state.drag.clientY);
+  }
+
+  function onGlobalMove(e) {
+    if (!state.drag || e.pointerId !== state.drag.pointerId) return;
+    syncActiveDragFromClient(e.clientX, e.clientY);
+  }
+
   function onGlobalCancel(e) {
     if (!state.drag || (e && e.pointerId !== undefined && e.pointerId !== state.drag.pointerId)) return;
     cancelDrag({ restore: true });
@@ -3953,11 +4328,11 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     if (!state.drag || e.pointerId !== state.drag.pointerId) return;
     if (state.paused || state.stealthActive || state.drag.epoch !== state.levelEpoch) { cancelDrag({ restore: true }); return; }
 
-    const { piece, origin, lifted } = state.drag;
-    const sr = els.deskStage.getBoundingClientRect();
+    const { piece, origin, lifted, wasSliding } = state.drag;
     if (lifted && typeof e.clientX === "number" && typeof e.clientY === "number") {
-      piece.x = (e.clientX - sr.left) - state.drag.offsetX;
-      piece.y = (e.clientY - sr.top) - state.drag.offsetY;
+      const { x: px, y: py } = getStageCoords(e);
+      piece.x = px - state.drag.offsetX;
+      piece.y = py - state.drag.offsetY;
     }
 
     if (typeof els.deskStage.releasePointerCapture === "function") {
@@ -3966,13 +4341,29 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     window.removeEventListener("pointermove", onGlobalMove);
     window.removeEventListener("pointerup", onGlobalUp);
     window.removeEventListener("pointercancel", onGlobalCancel);
+    els.deskStage.removeEventListener("scroll", onDragContainerScroll);
+    window.removeEventListener("scroll", onDragContainerScroll);
     piece.el.classList.remove("is-dragging");
-    els.deskStage.classList.remove("is-dragging");
-    els.trayPreviewLayer.innerHTML = "";
     state.drag = null;
 
-    // Simple tap/click without dragging: just select item cleanly (allows double-click to fire!)
-    if (!lifted) { maybeFlushPendingVictory(); return; }
+    // Simple tap/click without dragging: sync focus selection cleanly & keep kbHold/dblclick intact
+    if (!lifted) {
+      if (wasSliding && !state.kbHold) {
+        if (piece.placed) {
+          const t = getTrayOffset();
+          piece.x = t.x + piece.col * state.cellSize;
+          piece.y = t.y + piece.row * state.cellSize;
+          syncPieceDOM(piece);
+        } else if (piece.rot === origin.rot) {
+          piece.x = origin.x; piece.y = origin.y;
+          syncPieceDOM(piece);
+        }
+      }
+      syncFocusSelectionAfterDrag(); maybeFlushPendingVictory(); return;
+    }
+
+    els.deskStage.classList.remove("is-dragging");
+    els.trayPreviewLayer.innerHTML = "";
 
     const snap = resolveSnap(piece, piece.x, piece.y);
     if (snap.overTray && snap.valid) {
@@ -3984,28 +4375,49 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       if (origin.placed && canPlaceAt(piece, origin.col, origin.row, origin.rot)) {
         piece.rot = origin.rot; piece.visualAngle = origin.visualAngle;
         commitToGrid(piece, origin.col, origin.row, false);
+        restoreCompletedBoard(origin);
       } else {
-        const cl = clampDesk(piece, origin.placed ? 18 : origin.x, origin.placed ? els.deskStage.clientHeight - 130 : origin.y);
-        piece.x = cl.x; piece.y = cl.y; piece.el.style.zIndex = String(nextUnplacedZ()); syncPieceDOM(piece);
+        piece.rot = origin.rot; piece.visualAngle = origin.visualAngle;
+        const clear = findClearDeskSpot(piece, origin.placed ? 18 : origin.x, origin.placed ? els.deskStage.clientHeight - 130 : origin.y);
+        piece.x = clear.x; piece.y = clear.y; piece.el.style.zIndex = String(nextUnplacedZ()); syncPieceDOM(piece);
       }
     } else {
-      const cl = clampDesk(piece, piece.x, piece.y);
-      piece.x = cl.x; piece.y = cl.y;
+      const clear = findClearDeskSpot(piece, piece.x, piece.y);
+      piece.x = clear.x; piece.y = clear.y;
       piece.el.style.zIndex = String(nextUnplacedZ());
       syncPieceDOM(piece);
       tidyAudio.playPlace("fabric");
     }
+    syncFocusSelectionAfterDrag();
     updateHUD();
     checkCompletion();
   }
 
   function rotatePiece(piece) {
     if (!piece || state.paused || state.stealthActive || !els.victoryModal.hidden || !els.albumModal.hidden) return;
+    if (state.drag && state.drag.piece.id !== piece.id) return;
+    if (state.kbHold && state.kbHold.piece.id !== piece.id) clearKbHold({ restore: true });
     clearHint(); selectPiece(piece);
+    if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("piece") && document.activeElement !== piece.el) {
+      try { piece.el.focus({ preventScroll: true }); } catch {}
+    }
     const prev = getRotatedGeometry(piece.shape, piece.rot);
     const nextRot = (piece.rot + 1) % 4;
     const next = getRotatedGeometry(piece.shape, nextRot);
     const cs = state.cellSize;
+
+    if (state.kbHold && state.kbHold.piece.id === piece.id) {
+      piece.rot = nextRot; piece.visualAngle += 90;
+      const { cols, rows } = state.currentLevel;
+      state.kbHold.col = Math.max(0, Math.min(cols - next.width, state.kbHold.col));
+      state.kbHold.row = Math.max(0, Math.min(rows - next.height, state.kbHold.row));
+      syncPieceDOM(piece); renderKbPreview(); tidyAudio.playRotate();
+      if (state.drag && state.drag.piece.id === piece.id) {
+        state.drag.offsetX = (next.width * cs) / 2;
+        state.drag.offsetY = (next.height * cs) / 2;
+      }
+      return;
+    }
 
     if (state.drag && state.drag.piece.id === piece.id) {
       if (!state.drag.lifted) liftDraggedPiece();
@@ -4040,8 +4452,71 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     }
     const cx = piece.x + (prev.width * cs) / 2, cy = piece.y + (prev.height * cs) / 2;
     piece.rot = nextRot; piece.visualAngle += 90;
-    const cl = clampDesk(piece, cx - (next.width * cs) / 2, cy - (next.height * cs) / 2);
-    piece.x = cl.x; piece.y = cl.y; syncPieceDOM(piece); tidyAudio.playRotate();
+    const clear = findClearDeskSpot(piece, cx - (next.width * cs) / 2, cy - (next.height * cs) / 2);
+    piece.x = clear.x; piece.y = clear.y; syncPieceDOM(piece); tidyAudio.playRotate();
+    try { if (els.deskStage.classList.contains("is-scrollable")) piece.el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch {}
+  }
+
+  function findClearDeskSpot(piece, prefX, prefY) {
+    const cs = state.cellSize, next = getRotatedGeometry(piece.shape, piece.rot);
+    const nw = next.width * cs, nh = next.height * cs;
+    const cl = clampDesk(piece, prefX, prefY);
+    const others = state.pieces.filter((o) => !o.placed && o.id !== piece.id).map((o) => {
+      const g = getRotatedGeometry(o.shape, o.rot);
+      return { x: o.x, y: o.y, w: g.width * cs, h: g.height * cs };
+    });
+    const hitsOther = (x, y) => others.some((r) => !(x + nw <= r.x + 2 || x >= r.x + r.w - 2 || y + nh <= r.y + 2 || y >= r.y + r.h - 2));
+    const tr = els.trayShell.getBoundingClientRect(), sr = els.deskStage.getBoundingClientRect();
+    const trayTop = tr.top - sr.top + els.deskStage.scrollTop - 4;
+    const trayLeft = tr.left - sr.left + els.deskStage.scrollLeft - 4;
+    const trayRight = tr.right - sr.left + els.deskStage.scrollLeft + 4;
+    const trayBot = tr.bottom - sr.top + els.deskStage.scrollTop + 4;
+    const hitsTray = (x, y) => !(x + nw <= trayLeft || x >= trayRight || y + nh <= trayTop || y >= trayBot);
+    let whisperBot = 0;
+    let hitsWhisper = () => false;
+    if (els.bonusWhisper && !els.bonusWhisper.hidden) {
+      const wr = els.bonusWhisper.getBoundingClientRect();
+      if (wr.width > 0 && wr.height > 0) {
+        const wLeft = wr.left - sr.left + els.deskStage.scrollLeft - 4;
+        const wRight = wr.right - sr.left + els.deskStage.scrollLeft + 4;
+        const wTop = wr.top - sr.top + els.deskStage.scrollTop - 4;
+        whisperBot = wr.bottom - sr.top + els.deskStage.scrollTop + 4;
+        hitsWhisper = (x, y) => !(x + nw <= wLeft || x >= wRight || y + nh <= wTop || y >= whisperBot);
+      }
+    }
+    let fx = cl.x, fy = cl.y;
+    if (hitsOther(fx, fy) || hitsTray(fx, fy) || hitsWhisper(fx, fy)) {
+      const step = Math.max(8, Math.round(cs * 0.45));
+      let found = false;
+      for (let rad = step; rad <= cs * 8 && !found; rad += step) {
+        for (let dy = -rad; dy <= rad && !found; dy += step) {
+          for (let dx = -rad; dx <= rad && !found; dx += step) {
+            if (Math.abs(dx) < rad && Math.abs(dy) < rad) continue;
+            const c = clampDesk(piece, cl.x + dx, cl.y + dy);
+            if (!hitsOther(c.x, c.y) && !hitsTray(c.x, c.y) && !hitsWhisper(c.x, c.y)) { fx = c.x; fy = c.y; found = true; }
+          }
+        }
+      }
+      if (!found) {
+        const prevScroll = els.deskStage.classList.contains("is-scrollable");
+        const maxSibBot = others.reduce((m, r) => Math.max(m, r.y + r.h), 0);
+        fx = Math.max(8, Math.min(cl.x, sr.width - nw - 8));
+        fy = Math.max(trayBot + 8, whisperBot + 8, maxSibBot + 8);
+        if (fy + nh > sr.height - 8) {
+          els.deskStage.classList.add("is-scrollable");
+          els.piecesLayer.style.minHeight = `${fy + nh + 18}px`;
+          state.shelfMaxY = fy + nh + 18;
+          if (!prevScroll) {
+            const nt = getTrayOffset();
+            renderDividerWalls();
+            for (const p of state.pieces) {
+              if (p.placed) { p.x = nt.x + p.col * cs; p.y = nt.y + p.row * cs; syncPieceDOM(p); }
+            }
+          }
+        }
+      }
+    }
+    return { x: fx, y: fy };
   }
 
   function renderSnapPreview(piece, sx, sy) {
@@ -4060,7 +4535,148 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     }
   }
 
+  function renderKbPreview() {
+    els.trayPreviewLayer.innerHTML = "";
+    if (!state.kbHold || !state.currentLevel) return;
+    const { piece, col, row } = state.kbHold;
+    const valid = canPlaceAt(piece, col, row);
+    const { cols, rows } = state.currentLevel, cs = state.cellSize, t = getTrayOffset();
+    piece.x = t.x + col * cs; piece.y = t.y + row * cs;
+    syncPieceDOM(piece);
+    for (const [dc, dr] of getRotatedGeometry(piece.shape, piece.rot).cells) {
+      const c = col + dc, r = row + dr;
+      if (c < 0 || c >= cols || r < 0 || r >= rows) continue;
+      const d = document.createElement("div");
+      d.className = `preview-cell ${valid ? "preview-cell--valid" : "preview-cell--invalid"}`;
+      d.style.left = `${t.x + c * cs + 2}px`; d.style.top = `${t.y + r * cs + 2}px`;
+      d.style.width = `${cs - 4}px`; d.style.height = `${cs - 4}px`;
+      els.trayPreviewLayer.appendChild(d);
+    }
+  }
+
+  function clearKbHold({ restore = true } = {}) {
+    if (state.drag && !state.drag.lifted && state.drag.fromKbHold) cancelDrag({ restore: false, flush: false });
+    const kh = state.kbHold;
+    state.kbHold = null;
+    els.deskStage.classList.remove("is-dragging");
+    els.trayPreviewLayer.innerHTML = "";
+    if (!kh) return;
+    const { piece, origin } = kh;
+    piece.el.classList.remove("is-kb-held");
+    if (!restore || !state.pieces.includes(piece)) {
+      updateHUD();
+      maybeFlushPendingVictory();
+      return;
+    }
+    piece.rot = origin.rot; piece.visualAngle = origin.visualAngle;
+    if (origin.placed && canPlaceAt(piece, origin.col, origin.row, origin.rot)) {
+      commitToGrid(piece, origin.col, origin.row, false);
+      restoreCompletedBoard(origin);
+    } else {
+      const clear = findClearDeskSpot(piece, origin.placed ? 18 : origin.x, origin.placed ? Math.max(120, els.deskStage.clientHeight - 130) : origin.y);
+      piece.x = clear.x; piece.y = clear.y;
+      piece.el.style.zIndex = String(nextUnplacedZ());
+      syncPieceDOM(piece);
+    }
+    updateHUD();
+    if (origin.placed && !origin.wasCompleted) checkCompletion();
+    maybeFlushPendingVictory();
+  }
+
+  function returnPieceToDesk(piece) {
+    if (!piece || !state.pieces.includes(piece)) return false;
+    clearHint();
+    if (state.drag && !state.drag.lifted) cancelDrag({ restore: false, flush: false });
+    let wasKb = false;
+    if (state.kbHold && state.kbHold.piece.id === piece.id) {
+      wasKb = true;
+      state.kbHold = null;
+      piece.el.classList.remove("is-kb-held");
+      els.deskStage.classList.remove("is-dragging");
+      els.trayPreviewLayer.innerHTML = "";
+    } else if (!piece.placed) {
+      return false;
+    }
+    if (piece.placed) clearFromGrid(piece);
+    piece.el.style.zIndex = String(nextUnplacedZ());
+    syncPieceDOM(piece);
+    arrangeUnplacedPieces(true);
+    tidyAudio.playPlace("fabric");
+    updateHUD();
+    maybeFlushPendingVictory();
+    if (wasKb || document.activeElement === piece.el) {
+      try { piece.el.focus(); } catch {}
+    }
+    try { if (els.deskStage.classList.contains("is-scrollable")) piece.el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch {}
+    return true;
+  }
+
+  function findFirstFreeSlot(piece) {
+    const { cols, rows } = state.currentLevel;
+    const geo = getRotatedGeometry(piece.shape, piece.rot);
+    for (let r = 0; r <= rows - geo.height; r++) {
+      for (let c = 0; c <= cols - geo.width; c++) {
+        if (canPlaceAt(piece, c, r)) return { col: c, row: r };
+      }
+    }
+    return { col: 0, row: 0 };
+  }
+
+  function startKbHold(piece) {
+    if (state.drag) cancelDrag({ restore: true, flush: false });
+    if (state.kbHold) clearKbHold({ restore: true });
+    clearHint(); selectPiece(piece);
+    const origin = { placed: piece.placed, wasCompleted: state.completed, wasVictoryShown: state.victoryShown, col: piece.col, row: piece.row, rot: piece.rot, visualAngle: piece.visualAngle, x: piece.x, y: piece.y };
+    if (piece.placed) clearFromGrid(piece);
+    const startSlot = origin.placed ? { col: origin.col, row: origin.row } : findFirstFreeSlot(piece);
+    state.kbHold = { piece, col: startSlot.col, row: startSlot.row, origin };
+    piece.el.style.zIndex = String(nextUnplacedZ());
+    piece.el.classList.add("is-kb-held");
+    els.deskStage.classList.add("is-dragging");
+    renderKbPreview();
+    updateHUD();
+    tidyAudio.playPickup();
+    try { piece.el.focus(); } catch {}
+    try { if (els.deskStage.classList.contains("is-scrollable")) piece.el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch {}
+  }
+
+  function moveKbHold(dc, dr) {
+    if (!state.kbHold || !state.currentLevel) return;
+    const { piece } = state.kbHold;
+    const geo = getRotatedGeometry(piece.shape, piece.rot);
+    const { cols, rows } = state.currentLevel;
+    state.kbHold.col = Math.max(0, Math.min(cols - geo.width, state.kbHold.col + dc));
+    state.kbHold.row = Math.max(0, Math.min(rows - geo.height, state.kbHold.row + dr));
+    renderKbPreview();
+    try { if (els.deskStage.classList.contains("is-scrollable")) piece.el.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch {}
+  }
+
+  function commitKbHold() {
+    if (!state.kbHold) return;
+    if (state.drag && !state.drag.lifted) cancelDrag({ restore: false, flush: false });
+    const { piece, col, row } = state.kbHold;
+    if (!canPlaceAt(piece, col, row)) {
+      tidyAudio.playInvalid();
+      els.deskStage.classList.add("is-dragging");
+      renderKbPreview();
+      return;
+    }
+    state.kbHold = null;
+    piece.el.classList.remove("is-kb-held");
+    els.deskStage.classList.remove("is-dragging");
+    els.trayPreviewLayer.innerHTML = "";
+    commitToGrid(piece, col, row, true);
+    tidyAudio.playPlace(piece.material);
+    spawnSparkles(piece);
+    updateHUD();
+    checkCompletion();
+    maybeFlushPendingVictory();
+    const nextUnplaced = state.pieces.find((p) => !p.placed);
+    if (nextUnplaced && nextUnplaced.el) { try { nextUnplaced.el.focus(); } catch {} }
+  }
+
   function spawnSparkles(piece) {
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cs = state.cellSize, t = getTrayOffset(), geo = getRotatedGeometry(piece.shape, piece.rot);
     const cx = t.x + (piece.col + geo.width / 2) * cs, cy = t.y + (piece.row + geo.height / 2) * cs;
     for (let i = 0; i < 6; i++) {
@@ -4075,6 +4691,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   }
 
   function selectPiece(piece) {
+    if (state.drag && state.drag.piece.id !== piece.id) return;
     state.selectedPieceId = piece.id;
     els.pieceToastName.textContent = piece.name;
     els.pieceToast.hidden = false;
@@ -4110,7 +4727,10 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   }
 
   function showHint() {
-    if (state.paused || state.stealthActive) return;
+    if (state.paused || state.stealthActive || state.completed) return;
+    if (state.drag) cancelDrag({ restore: true, flush: false });
+    if (state.kbHold) clearKbHold({ restore: true });
+    if (state.completed) return;
     clearHint(); tidyAudio.ensureContext(); tidyAudio.playRotate();
     // Prefer an unplaced item whose solution slot is currently free & legal
     let tPiece = state.pieces.find((p) => !p.placed && canPlaceAt(p, p.solution.col, p.solution.row, p.solution.rot));
@@ -4137,23 +4757,75 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     state.pieces.forEach((p) => p.el && p.el.classList.remove("is-hinted"));
   }
 
+  function resolveModalPrimaryFocus() {
+    let focusTarget = !els.pauseModal.hidden ? els.btnResume : (!els.victoryModal.hidden ? els.btnNextBox : (!els.albumModal.hidden ? els.btnCloseAlbum : null));
+    if (focusTarget === els.btnNextBox && els.victoryTitle) {
+      const vl = els.victoryModal.querySelector?.(".victory-layout");
+      const sr = vl ? vl.getBoundingClientRect() : null;
+      const fr = focusTarget.getBoundingClientRect();
+      if (sr && (fr.bottom > sr.bottom + 1 || fr.top < sr.top - 1)) focusTarget = els.victoryTitle;
+    }
+    return focusTarget;
+  }
+
+  let preModalFocus = null;
+  let wasModalOpen = false;
+  let preStealthFocus = null;
+  let wasStealthOpen = false;
   function syncModalInert() {
     const stealthOpen = !els.stealthScreen.hidden;
     const anyModal = stealthOpen || !els.pauseModal.hidden || !els.victoryModal.hidden || !els.albumModal.hidden;
+    const ae = document.activeElement;
+    const activeEl = (ae && typeof ae.focus === "function" && ae !== document.body) ? ae : null;
+    if (!wasModalOpen && anyModal) {
+      preModalFocus = activeEl;
+    }
+    if (!wasStealthOpen && stealthOpen && wasModalOpen) {
+      preStealthFocus = activeEl;
+    }
     els.titleScreen.inert = anyModal;
     els.gameScreen.inert = anyModal;
     els.pauseModal.inert = stealthOpen;
     els.victoryModal.inert = stealthOpen;
     els.albumModal.inert = stealthOpen;
+    if (!wasStealthOpen && stealthOpen) {
+      if (els.btnExitStealth) { try { els.btnExitStealth.focus({ preventScroll: true }); } catch {} }
+    } else if (wasStealthOpen && !stealthOpen && anyModal) {
+      const fallback = resolveModalPrimaryFocus();
+      const back = (preStealthFocus && document.contains(preStealthFocus) && !preStealthFocus.closest("[hidden],[inert]")) ? preStealthFocus : fallback;
+      preStealthFocus = null;
+      if (back) { try { back.focus({ preventScroll: true }); } catch {} }
+    } else if (!wasModalOpen && anyModal) {
+      const focusTarget = resolveModalPrimaryFocus();
+      if (focusTarget) { try { focusTarget.focus({ preventScroll: true }); } catch {} }
+    } else if (wasModalOpen && !anyModal) {
+      preStealthFocus = null;
+      const back = preModalFocus;
+      preModalFocus = null;
+      if (back && document.contains(back) && !back.closest("[hidden],[inert]")) {
+        try { back.focus({ preventScroll: true }); } catch {}
+      }
+    }
+    wasStealthOpen = stealthOpen;
+    wasModalOpen = anyModal;
+  }
+
+  function fitVictoryPolaroid(snap) {
+    if (!snap || !els.polaroidSnapshot) return;
+    const cw = els.polaroidSnapshot.clientWidth || 196;
+    const cs = getComputedStyle(els.polaroidSnapshot);
+    const padX = (parseFloat(cs.paddingLeft) || 12) + (parseFloat(cs.paddingRight) || 12);
+    const boxW = Math.max(64, Math.min(200, Math.floor(cw - padX - 14)));
+    renderMiniature(els.polaroidSnapshot, snap, boxW);
   }
 
   function showVictoryModal(snap, level) {
+    state.victoryShown = true;
+    state.lastVictorySnap = snap;
     els.victoryModal.hidden = false;
     const vl = els.victoryModal.querySelector?.(".victory-layout");
     if (vl) vl.scrollTop = 0;
-    syncModalInert();
-    const boxW = Math.max(140, Math.min(200, (els.polaroidSnapshot.clientWidth || 220) - 28));
-    renderMiniature(els.polaroidSnapshot, snap, boxW);
+    fitVictoryPolaroid(snap);
     els.polaroidCaptionTitle.textContent = snap.title;
     els.polaroidCaptionDate.textContent = snap.dateLabel;
     const allB = snap.bonusCount === snap.bonuses.length && snap.bonuses.length > 0;
@@ -4173,6 +4845,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     }
     els.btnNextBox.textContent = level.isDaily ? "New Daily Tray →" : "Next Tray →";
     if (els.btnCrossBoxBox) els.btnCrossBoxBox.hidden = !level.isPaddock;
+    syncModalInert();
   }
 
   function maybeFlushPendingVictory() {
@@ -4182,20 +4855,14 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       state.pendingVictory = null;
       return;
     }
-    if (state.drag || state.stealthActive || state.paused) return;
+    if (state.drag || state.kbHold || state.stealthActive || state.paused || !els.pauseModal.hidden) return;
     state.pendingVictory = null;
     showVictoryModal(pv.snap, pv.level);
   }
 
-  function checkCompletion() {
-    if (!state.pieces.length || state.completed || !state.pieces.every((p) => p.placed)) return;
-    state.completed = true; clearHint();
-    els.trayShell.classList.add("is-complete");
-    if (!state.paused && !state.stealthActive && !document.hidden) tidyAudio.playComplete();
-
+  function buildLevelSnapshot(level) {
     const now = new Date();
     const dateLabel = `${now.toLocaleDateString("en-US", { weekday: "short" })} · ${now.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
-    const level = state.currentLevel;
     const snap = {
       levelId: level.id, title: level.title, theme: level.theme,
       cols: level.cols, rows: level.rows,
@@ -4204,21 +4871,49 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       bonuses: level.bonuses.map((b) => ({ label: b.label, hint: b.hint, earned: b.check(state.pieces, level) })),
     };
     snap.bonusCount = snap.bonuses.filter((b) => b.earned).length;
+    return snap;
+  }
 
-    state.completedMap[snap.levelId] = Math.max(state.completedMap[snap.levelId] || 0, snap.bonusCount);
-    state.album = [snap, ...state.album.filter((a) => a.levelId !== snap.levelId)].slice(0, 24);
-    saveAlbum(snap);
-
+  function scheduleVictoryModal(snap, level) {
+    if (state.victoryTimer) { clearTimeout(state.victoryTimer); state.victoryTimer = null; }
+    state.pendingVictory = null;
     const epoch = state.levelEpoch;
     state.victoryTimer = setTimeout(() => {
       state.victoryTimer = null;
-      if (epoch !== state.levelEpoch || state.currentLevel !== level || els.gameScreen.hidden || !state.completed) return;
-      if (state.drag || state.stealthActive || state.paused) {
+      if (epoch !== state.levelEpoch || state.currentLevel !== level || els.gameScreen.hidden || !state.completed || state.victoryShown) return;
+      if (state.drag || state.kbHold || state.stealthActive || state.paused) {
         state.pendingVictory = { snap, level, epoch };
         return;
       }
       showVictoryModal(snap, level);
     }, 520);
+  }
+
+  function restoreCompletedBoard(origin) {
+    if (!origin || !origin.wasCompleted) return;
+    state.completed = true;
+    state.victoryShown = Boolean(origin.wasVictoryShown);
+    els.trayShell.classList.add("is-complete");
+    if (!state.victoryShown && !state.victoryTimer && !state.pendingVictory && state.currentLevel) {
+      const snap = state.album.find((a) => a.levelId === state.currentLevel.id) || buildLevelSnapshot(state.currentLevel);
+      scheduleVictoryModal(snap, state.currentLevel);
+    }
+  }
+
+  function checkCompletion() {
+    if (!state.pieces.length || state.completed || !state.pieces.every((p) => p.placed)) return;
+    state.completed = true; clearHint();
+    els.trayShell.classList.add("is-complete");
+    if (!state.paused && !state.stealthActive && !document.hidden) tidyAudio.playComplete();
+
+    const level = state.currentLevel;
+    const snap = buildLevelSnapshot(level);
+
+    state.completedMap[snap.levelId] = Math.max(state.completedMap[snap.levelId] || 0, snap.bonusCount);
+    state.album = [snap, ...state.album.filter((a) => a.levelId !== snap.levelId)].slice(0, 24);
+    saveAlbum(snap);
+
+    scheduleVictoryModal(snap, level);
   }
 
   function renderMiniature(container, snap, maxPx = 196) {
@@ -4263,8 +4958,8 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     } else {
       for (const snap of state.album) {
         const card = document.createElement("div"); card.className = "album-polaroid";
-        const ph = document.createElement("div"); ph.className = "album-photo"; renderMiniature(ph, snap, 134);
         const tt = document.createElement("p"); tt.className = "album-title"; tt.textContent = snap.title;
+        const ph = document.createElement("div"); ph.className = "album-photo"; renderMiniature(ph, snap, 124);
         const mt = document.createElement("p"); mt.className = "album-meta";
         const dateSpan = document.createElement("span"); dateSpan.textContent = snap.dateLabel;
         const starSpan = document.createElement("span");
@@ -4289,22 +4984,39 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
 
   function setPaused(paused) {
     if (els.gameScreen.hidden || !els.victoryModal.hidden) return;
-    if (paused) cancelDrag({ restore: true });
     state.paused = paused;
+    if (paused) { clearKbHold({ restore: true }); cancelDrag({ restore: true }); }
     els.pauseModal.hidden = !paused;
     syncModalInert();
     if (!paused) maybeFlushPendingVictory();
   }
 
+  const STEALTH_DOC_TITLE = "Weekly Notes — Q4 Alignment & Action Items";
+  const DEFAULT_DOC_TITLE = "Sunday Tidy — Aesthetic Pocket Organizer";
+  const tidyFaviconEl = document.querySelector('link[rel="icon"]');
+  const DEFAULT_TIDY_FAVICON = tidyFaviconEl ? tidyFaviconEl.getAttribute("href") : "";
+  const STEALTH_TIDY_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='6' width='48' height='52' rx='8' fill='%23ffffff' stroke='%23999994' stroke-width='4'/%3E%3Cpath d='M18 22h28M18 33h28M18 44h18' stroke='%23666660' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E";
+
   function toggleStealth(force) {
     const next = typeof force === "boolean" ? force : !state.stealthActive;
+    if (next === state.stealthActive) return;
     state.stealthActive = next;
+    if (tidyFaviconEl && DEFAULT_TIDY_FAVICON) tidyFaviconEl.setAttribute("href", next ? STEALTH_TIDY_FAVICON : DEFAULT_TIDY_FAVICON);
     if (next) {
+      state.ambientWasOn = Boolean(tidyAudio.ambientOn);
       tidyAudio.muteImmediately();
       els.btnAmbient.setAttribute("aria-pressed", "false");
+      document.title = STEALTH_DOC_TITLE;
+      clearKbHold({ restore: true });
       cancelDrag({ restore: true });
     } else {
+      document.title = DEFAULT_DOC_TITLE;
       tidyAudio.restoreMaster();
+      if (state.ambientWasOn && tidyAudio.enabled) {
+        const on = tidyAudio.toggleAmbient();
+        els.btnAmbient.setAttribute("aria-pressed", String(on));
+      }
+      state.ambientWasOn = false;
     }
     els.stealthScreen.hidden = !next;
     syncModalInert();
@@ -4325,7 +5037,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.btnBackHome.addEventListener("click", goHome);
     els.btnPause.addEventListener("click", () => setPaused(true));
     els.btnResume.addEventListener("click", () => setPaused(false));
-    els.btnPauseStealth.addEventListener("click", () => { setPaused(false); toggleStealth(true); });
+    els.btnPauseStealth.addEventListener("click", () => toggleStealth(true));
     els.btnPauseReset.addEventListener("click", () => { state.pendingVictory = null; setPaused(false); startLevel(state.currentLevel); });
     els.btnPauseHome.addEventListener("click", goHome);
     els.btnSound.addEventListener("click", () => {
@@ -4343,7 +5055,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
     els.btnStealth.addEventListener("click", () => toggleStealth(true));
     els.btnExitStealth.addEventListener("click", () => toggleStealth(false));
     els.btnHint.addEventListener("click", showHint);
-    els.btnTidyTable.addEventListener("click", () => { cancelDrag({ restore: true }); arrangeUnplacedPieces(false); });
+    els.btnTidyTable.addEventListener("click", () => { clearKbHold({ restore: true }); cancelDrag({ restore: true }); clearHint(); arrangeUnplacedPieces(false); });
     els.btnReset.addEventListener("click", () => { tidyAudio.playPlace("fabric"); startLevel(state.currentLevel); });
     els.btnNewDaily.addEventListener("click", () => { state.dailyShuffleCount++; tidyAudio.playPickup(); startLevel(generateDailyLevel(`${getTodaySeedLabel()}-${state.dailyShuffleCount}`)); });
     els.btnQuickRotate.addEventListener("click", () => { const p = state.pieces.find((i) => i.id === state.selectedPieceId); if (p) rotatePiece(p); });
@@ -4369,34 +5081,54 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         cancelDrag({ restore: true });
       }
     });
-    window.addEventListener("blur", () => { if (state.drag) cancelDrag({ restore: true }); });
+    window.addEventListener("blur", () => {
+      if (state.drag) cancelDrag({ restore: true });
+      if (state.kbHold) clearKbHold({ restore: true });
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         if (state.drag) cancelDrag({ restore: true });
+        if (state.kbHold) clearKbHold({ restore: true });
         if (tidyAudio.ambientOn) { tidyAudio.stopAmbient(0.12); els.btnAmbient.setAttribute("aria-pressed", "false"); }
+      } else if (!els.titleScreen.hidden && state.renderedDailySeed && getTodaySeedLabel() !== state.renderedDailySeed) {
+        renderLevelCards();
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (!els.titleScreen.hidden && state.renderedDailySeed && getTodaySeedLabel() !== state.renderedDailySeed) {
+        renderLevelCards();
       }
     });
 
     window.addEventListener("keydown", (e) => {
-      if (!e.key || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) return;
-      if (e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) return;
+      if (!e.key || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      const isEditable = e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+      const onNativeAction = !isEditable && e.target && e.target !== document.body && e.target.closest && e.target.closest("button, a[href], summary");
+      if ((e.key === "Enter" || e.key === " ") && onNativeAction && e.repeat) {
+        e.preventDefault();
+        return;
+      }
       const k = e.key.toLowerCase();
+      if (state.stealthActive) {
+        if (k === "escape" && !e.repeat) { e.preventDefault(); toggleStealth(false); return; }
+        if (isEditable) return;
+        if (k === "b" && !e.repeat) { e.preventDefault(); toggleStealth(false); }
+        return;
+      }
+      if (isEditable) return;
 
-      if (k === "b") {
+      if (k === "b" && !e.repeat) {
         e.preventDefault(); toggleStealth();
         return;
       }
-      if (state.stealthActive) {
-        if (k === "escape") { e.preventDefault(); toggleStealth(false); }
-        return;
-      }
-      if (k === "escape") {
-        if (!els.albumModal.hidden) { e.preventDefault(); els.albumModal.hidden = true; syncModalInert(); }
+      if (k === "escape" && !e.repeat) {
+        if (state.kbHold) { e.preventDefault(); clearKbHold({ restore: true }); }
+        else if (!els.albumModal.hidden) { e.preventDefault(); els.albumModal.hidden = true; syncModalInert(); }
         else if (!els.victoryModal.hidden) { e.preventDefault(); els.victoryModal.hidden = true; syncModalInert(); }
         else if (!els.gameScreen.hidden) { e.preventDefault(); setPaused(!state.paused); }
         return;
       }
-      if (k === "m" && !state.paused && els.victoryModal.hidden && els.albumModal.hidden) {
+      if (k === "m" && !e.repeat && !state.paused && els.victoryModal.hidden && els.albumModal.hidden) {
         e.preventDefault();
         const n = !tidyAudio.enabled; tidyAudio.setEnabled(n);
         els.btnSound.setAttribute("aria-pressed", String(n));
@@ -4404,14 +5136,48 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         return;
       }
       if (els.gameScreen.hidden || state.paused || !els.victoryModal.hidden || !els.albumModal.hidden) return;
-      if (k === "r") {
-        const t = state.drag ? state.drag.piece : state.pieces.find((p) => p.id === state.selectedPieceId);
-        if (t) { e.preventDefault(); rotatePiece(t); }
+      if (state.kbHold) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); moveKbHold(-1, 0); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); moveKbHold(1, 0); return; }
+        if (e.key === "ArrowUp") { e.preventDefault(); moveKbHold(0, -1); return; }
+        if (e.key === "ArrowDown") { e.preventDefault(); moveKbHold(0, 1); return; }
+        if (k === "r") {
+          e.preventDefault();
+          if (!e.repeat) rotatePiece(state.kbHold.piece);
+          return;
+        }
+        if ((e.key === "Backspace" || e.key === "Delete") && !e.repeat) {
+          e.preventDefault();
+          returnPieceToDesk(state.kbHold.piece);
+          return;
+        }
+        if ((e.key === "Enter" || e.key === " ") && !onNativeAction) {
+          e.preventDefault();
+          if (!e.repeat) commitKbHold();
+          return;
+        }
+      } else {
+        const focusedPieceEl = e.target && e.target.closest ? e.target.closest(".piece") : null;
+        const focusedPiece = focusedPieceEl ? state.pieces.find((p) => p.id === focusedPieceEl.dataset.pieceId) : null;
+        const keyTargetPiece = state.drag ? state.drag.piece : (focusedPiece || state.pieces.find((p) => p.id === state.selectedPieceId));
+        if ((e.key === "Backspace" || e.key === "Delete") && !e.repeat && !state.drag) {
+          if (keyTargetPiece && keyTargetPiece.placed) {
+            e.preventDefault();
+            returnPieceToDesk(keyTargetPiece);
+            return;
+          }
+        }
+        if (k === "r" && !e.repeat && keyTargetPiece) {
+          e.preventDefault();
+          rotatePiece(keyTargetPiece);
+        }
       }
     });
 
     window.addEventListener("resize", () => {
+      if (!els.victoryModal.hidden && state.lastVictorySnap) fitVictoryPolaroid(state.lastVictorySnap);
       if (els.gameScreen.hidden || !state.currentLevel) return;
+      if (state.kbHold) clearKbHold({ restore: true });
       if (state.drag) cancelDrag({ restore: true });
       clearHint();
       if (state.resizeTimer) clearTimeout(state.resizeTimer);
@@ -4419,6 +5185,9 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
       state.resizeTimer = setTimeout(() => {
         state.resizeTimer = null;
         if (epoch !== state.levelEpoch || els.gameScreen.hidden || !state.currentLevel) return;
+        if (state.kbHold) clearKbHold({ restore: true });
+        if (state.drag) cancelDrag({ restore: true });
+        clearHint();
         const { cellSize, compact } = computeLayoutMetrics(state.currentLevel.cols, state.currentLevel.rows);
         state.cellSize = cellSize; state.compactStage = compact;
         els.deskStage.classList.toggle("is-compact-stage", Boolean(compact));
@@ -4427,6 +5196,7 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
         els.trayWell.style.height = `${state.currentLevel.rows * cellSize}px`;
         els.trayGrid.style.gridTemplateColumns = `repeat(${state.currentLevel.cols}, ${cellSize}px)`;
         els.trayGrid.style.gridTemplateRows = `repeat(${state.currentLevel.rows}, ${cellSize}px)`;
+        syncWhisperBounds();
         const t = getTrayOffset();
         renderDividerWalls();
         for (const p of state.pieces) {
@@ -4438,8 +5208,13 @@ html[data-surface="pine"] .bonus-item.is-achieved .bonus-dot { color: #221d18; f
   }
 
   let savedSurf = "linen";
-  try { savedSurf = localStorage.getItem(STORAGE_SURFACE) || "linen"; } catch {}
-  applySurface(savedSurf);
+  try {
+    const storedSurf = localStorage.getItem(STORAGE_SURFACE);
+    if (storedSurf) savedSurf = storedSurf;
+  } catch {
+    storageFailed.surfaceRead = true;
+  }
+  applySurface(savedSurf, !storageFailed.surfaceRead && savedSurf !== "linen");
   bind();
   renderLevelCards();
 })();
