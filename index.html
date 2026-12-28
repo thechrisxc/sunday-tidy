@@ -2,7 +2,7 @@
 <html lang="en" data-surface="linen">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Sunday Tidy — Aesthetic Pocket Organizer</title>
   <meta name="description" content="A calm aesthetic organizing game for quiet coffee breaks — with a built-in Boss Hide button." />
   <link rel="canonical" href="https://tidy.thechrisxc.com/" />
@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%232e473b' stroke='%23d4af6a' stroke-width='4'/%3E%3Crect x='14' y='14' width='16' height='36' rx='5' fill='%23f5efe2'/%3E%3Crect x='34' y='14' width='16' height='16' rx='5' fill='%23dfbe7b'/%3E%3Crect x='34' y='34' width='16' height='16' rx='5' fill='%23c47d62'/%3E%3C/svg%3E" />
   <style>
 /* ==========================================================================
-   Sunday Tidy — Self-Contained Editorial Cozy Design System
+   Sunday Tidy v3.15 — Bilingual Self-Contained Editorial Cozy Design System
    Warm oatmeal linen, Carrara marble, walnut wood, brushed brass.
    ========================================================================== */
 
@@ -48,9 +48,9 @@
   --radius-md: 16px;
   --radius-lg: 22px;
 
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-hand: "Bradley Hand", "Segoe Script", "Apple Chancery", Georgia, cursive;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif TC", "Source Han Serif TC", Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+  --font-hand: "Bradley Hand", "Segoe Script", "Apple Chancery", "Noto Serif TC", Georgia, cursive;
 
   --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
@@ -191,6 +191,10 @@ html[data-surface="pine"] body {
 
 .sunlight-overlay {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   pointer-events: none;
   z-index: 2;
@@ -224,7 +228,9 @@ html[data-surface="pine"] .sunlight-overlay {
   gap: 18px;
 }
 
-.brand-header { text-align: center; }
+.brand-header { position: relative; text-align: center; }
+.title-util-bar { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.lang-btn { min-width: 54px; justify-content: center; font-weight: 600; cursor: pointer; }
 
 .brand-eyebrow {
   margin: 0 0 6px;
@@ -883,7 +889,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
 
 /* ---------------- MODALS & POLAROID VICTORY ---------------- */
 .modal-backdrop {
-  position: fixed; inset: 0; z-index: 300;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 300;
   display: flex; align-items: center; justify-content: center;
   padding: 18px; background: rgba(34, 26, 20, 0.48);
   -webkit-backdrop-filter: blur(6px);
@@ -961,7 +967,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
 
 /* ---------------- STEALTH / BOSS MODE ---------------- */
 .stealth-screen {
-  position: fixed; inset: 0; z-index: 500;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 500;
   background: #f8f8f7; color: #222220;
   display: flex; align-items: flex-start; justify-content: center;
   padding: 36px 20px; overflow-y: auto;
@@ -1035,7 +1041,20 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
   .level-cards { grid-template-columns: 1fr; }
   .surface-picker { flex-wrap: wrap; max-width: 100%; justify-content: center; padding: 6px 8px; }
   .surface-swatch { padding: 4px 8px; font-size: 11.5px; }
-  .topbar-right .surface-dots, #btn-stealth { display: none; }
+  .topbar { padding: 8px 10px 4px; gap: 6px; }
+  .topbar-left { gap: 6px; }
+  .tray-title { font-size: 16px; }
+  .tray-subtitle { display: none; }
+  .topbar-right { gap: 4px; }
+  .topbar-right .surface-dots { display: none; }
+  .icon-btn { width: 29px; height: 29px; }
+  #btn-back-home { padding: 5px 8px; font-size: 11px; }
+  #btn-back-home .back-lbl { display: none; }
+  #btn-stealth, #btn-lang-tray { padding: 5px 8px; font-size: 11px; gap: 0; min-width: auto; }
+  #btn-stealth kbd { display: none; }
+}
+@media (max-width: 1024px) {
+  .title-util-bar .lang-btn { min-height: 44px; min-width: 58px; padding: 0 14px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tray-shell.is-complete,
@@ -1053,48 +1072,51 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
   <!-- TITLE SCREEN -->
   <main id="title-screen" class="screen" aria-label="Sunday Tidy Welcome">
     <div class="title-layout">
-      <header class="brand-header">
-        <p class="brand-eyebrow">A quiet desk-break ritual</p>
-        <h1 class="brand-title">Sunday <em>Tidy</em></h1>
-        <p class="brand-subtitle">
+      <div class="brand-header">
+        <div class="title-util-bar">
+          <button type="button" id="btn-lang-home" class="icon-pill-btn lang-btn" title="切換語言 / Switch Language">繁中</button>
+        </div>
+        <p id="title-eyebrow" class="brand-eyebrow">A quiet desk-break ritual</p>
+        <h1 id="title-main" class="brand-title">Sunday <em>Tidy</em></h1>
+        <p id="title-subtitle" class="brand-subtitle">
           Tuck perfumes, stationery, and weekend keepsakes neatly into place.<br />
           No timers. No game overs. Just the quiet click of everything where it belongs.
         </p>
-      </header>
+      </div>
 
       <section class="box-shelf" aria-label="Choose a tray to organize">
         <div id="level-cards" class="level-cards"></div>
       </section>
 
       <footer class="title-footer">
-        <div class="surface-picker" role="group" aria-label="Desk surface">
-          <span class="picker-label">Desk</span>
+        <div id="home-surface-picker" class="surface-picker" role="group" aria-label="Desk surface">
+          <span id="home-picker-label" class="picker-label">Desk</span>
           <button type="button" class="surface-swatch is-active" data-surface-pick="linen">
-            <span class="swatch-dot swatch-dot--linen"></span><span>Linen</span>
+            <span class="swatch-dot swatch-dot--linen"></span><span data-surf-lbl="linen">Linen</span>
           </button>
           <button type="button" class="surface-swatch" data-surface-pick="marble">
-            <span class="swatch-dot swatch-dot--marble"></span><span>Marble</span>
+            <span class="swatch-dot swatch-dot--marble"></span><span data-surf-lbl="marble">Marble</span>
           </button>
           <button type="button" class="surface-swatch" data-surface-pick="walnut">
-            <span class="swatch-dot swatch-dot--walnut"></span><span>Walnut</span>
+            <span class="swatch-dot swatch-dot--walnut"></span><span data-surf-lbl="walnut">Walnut</span>
           </button>
           <button type="button" class="surface-swatch" data-surface-pick="pine">
-            <span class="swatch-dot swatch-dot--pine"></span><span>Pine</span>
+            <span class="swatch-dot swatch-dot--pine"></span><span data-surf-lbl="pine">Pine</span>
           </button>
         </div>
         <div class="title-footer-right">
           <span class="brand-cross-links">
-            <a href="https://thechrisxc.com/" target="_blank" rel="noopener">by THECHRISXC</a>
+            <a id="link-home-brand" href="https://thechrisxc.com/" target="_blank" rel="noopener">by THECHRISXC</a>
             <span class="brand-sep" aria-hidden="true">·</span>
-            <a href="https://boxbox.thechrisxc.com/" target="_blank" rel="noopener">Play BOX BOX GP ↗</a>
+            <a id="link-home-boxbox" href="https://boxbox.thechrisxc.com/" target="_blank" rel="noopener">Play BOX BOX GP ↗</a>
             <span class="brand-sep" aria-hidden="true">·</span>
-            <a href="https://tkg.thechrisxc.com/" target="_blank" rel="noopener">Play TKG ↗</a>
+            <a id="link-home-tkg" href="https://tkg.thechrisxc.com/" target="_blank" rel="noopener">Play TKG ↗</a>
             <span class="brand-sep" aria-hidden="true">·</span>
-            <a href="https://thechrisxc.com/guides.html" target="_blank" rel="noopener">Travel Guides ↗</a>
+            <a id="link-home-guides" href="https://thechrisxc.com/guides.html" target="_blank" rel="noopener">Travel Guides ↗</a>
           </span>
           <button type="button" id="btn-open-album-home" class="ghost-btn">
             <span aria-hidden="true">◫</span>
-            <span>Snapshot Album</span>
+            <span id="lbl-album-home">Snapshot Album</span>
             <span id="album-count-badge" class="count-pill">0</span>
           </button>
         </div>
@@ -1106,8 +1128,8 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
   <section id="game-screen" class="screen" aria-label="Organizing workspace" hidden>
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" id="btn-back-home" class="icon-pill-btn" title="All Trays">
-          <span aria-hidden="true">←</span><span>Trays</span>
+        <button type="button" id="btn-back-home" class="icon-pill-btn" title="All Trays" aria-label="All Trays">
+          <span aria-hidden="true">←</span><span id="lbl-back-trays" class="back-lbl">Trays</span>
         </button>
         <div class="tray-meta">
           <h2 id="hud-level-title" class="tray-title">Morning Vanity</h2>
@@ -1142,8 +1164,9 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
             <path d="M7 14.5l-.8 2M10.5 14.5l-.8 2M14 14.5l-.8 2" stroke-linecap="round"/>
           </svg>
         </button>
+        <button type="button" id="btn-lang-tray" class="icon-pill-btn lang-btn" title="切換語言 / Switch Language">繁中</button>
         <button type="button" id="btn-stealth" class="icon-pill-btn" title="Quick Hide / Boss Mode (B)">
-          <span>Hide</span><kbd>B</kbd>
+          <span id="lbl-hide-btn">Hide</span><kbd>B</kbd>
         </button>
         <button type="button" id="btn-pause" class="icon-btn" title="Pause Menu (Esc)" aria-label="Pause Menu">
           <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -1156,7 +1179,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     <div id="desk-stage" class="desk-stage">
       <aside id="bonus-whisper" class="bonus-whisper" aria-label="Aesthetic Bonus Clues">
         <div class="whisper-header">
-          <span aria-hidden="true">✦</span><span>Aesthetic Notes</span>
+          <span aria-hidden="true">✦</span><span id="lbl-whisper-head">Aesthetic Notes</span>
         </div>
         <ul id="bonus-list" class="bonus-list"></ul>
       </aside>
@@ -1185,16 +1208,16 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     </div>
 
     <footer class="bottom-dock">
-      <div class="dock-hints">
+      <div id="dock-hints" class="dock-hints">
         <span><strong>Drag</strong> or <kbd>Enter</kbd>, <kbd>Arrows</kbd> to place (<kbd>Del</kbd> returns)</span>
         <span aria-hidden="true">·</span>
         <span><strong>Right-click</strong> or <kbd>R</kbd> to rotate</span>
       </div>
       <div class="dock-actions">
-        <button type="button" id="btn-hint" class="dock-btn"><span aria-hidden="true">✦</span><span>Gentle Hint</span></button>
-        <button type="button" id="btn-tidy-table" class="dock-btn"><span>Spread Unplaced</span></button>
-        <button type="button" id="btn-reset" class="dock-btn"><span>Reset Tray</span></button>
-        <button type="button" id="btn-new-daily" class="dock-btn dock-btn--accent" hidden><span>New Daily Seed</span></button>
+        <button type="button" id="btn-hint" class="dock-btn"><span aria-hidden="true">✦</span><span id="lbl-hint">Gentle Hint</span></button>
+        <button type="button" id="btn-tidy-table" class="dock-btn"><span id="lbl-tidy-table">Spread Unplaced</span></button>
+        <button type="button" id="btn-reset" class="dock-btn"><span id="lbl-reset">Reset Tray</span></button>
+        <button type="button" id="btn-new-daily" class="dock-btn dock-btn--accent" hidden><span id="lbl-new-daily">New Daily Seed</span></button>
       </div>
     </footer>
   </section>
@@ -1202,11 +1225,11 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
   <!-- PAUSE MODAL -->
   <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title" hidden>
     <div class="modal-card modal-card--compact">
-      <p class="modal-eyebrow">Take your time</p>
+      <p id="pause-eyebrow" class="modal-eyebrow">Take your time</p>
       <h3 id="pause-modal-title" class="modal-title">Tray Paused</h3>
-      <p class="modal-copy">Everything stays right where you left it. Come back whenever your meeting wraps up.</p>
-      <div class="pause-surface-row" role="group" aria-label="Desk surface">
-        <span>Desk</span>
+      <p id="pause-copy" class="modal-copy">Everything stays right where you left it. Come back whenever your meeting wraps up.</p>
+      <div id="pause-surface-row" class="pause-surface-row" role="group" aria-label="Desk surface">
+        <span id="pause-desk-lbl">Desk</span>
         <div class="surface-dots">
           <button type="button" class="dot-btn is-active" data-surface-pick="linen" title="Linen Desk"></button>
           <button type="button" class="dot-btn" data-surface-pick="marble" title="Marble Desk"></button>
@@ -1237,7 +1260,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
         </div>
       </div>
       <div class="victory-details">
-        <p class="modal-eyebrow">Everything in its place</p>
+        <p id="vic-eyebrow" class="modal-eyebrow">Everything in its place</p>
         <h3 id="victory-title" class="modal-title" tabindex="-1">Immaculate.</h3>
         <p id="victory-note" class="modal-copy"></p>
         <div id="victory-bonuses" class="victory-bonuses"></div>
@@ -1249,7 +1272,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
           </div>
           <a id="btn-cross-boxbox" class="cross-promo-btn" href="https://boxbox.thechrisxc.com/" target="_blank" rel="noopener" hidden>
             <span aria-hidden="true">🏁</span>
-            <span>Ready for Lights Out? Play BOX BOX GP →</span>
+            <span id="lbl-cross-boxbox">Ready for Lights Out? Play BOX BOX GP →</span>
           </a>
         </div>
       </div>
@@ -1261,7 +1284,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     <div class="modal-card modal-card--wide">
       <div class="modal-header-row">
         <div>
-          <p class="modal-eyebrow">Saved Snapshots</p>
+          <p id="album-eyebrow" class="modal-eyebrow">Saved Snapshots</p>
           <h3 id="album-modal-title" class="modal-title">Snapshot Album</h3>
         </div>
         <button type="button" id="btn-close-album" class="icon-btn" aria-label="Close Album">✕</button>
@@ -1275,24 +1298,24 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     <div class="stealth-sheet">
       <header class="stealth-header">
         <div>
-          <p class="stealth-meta">WORKSPACE / WEEKLY NOTES</p>
-          <h2 class="stealth-heading">Q4 Alignment &amp; Action Items</h2>
+          <p id="stealth-meta" class="stealth-meta">WORKSPACE / WEEKLY NOTES</p>
+          <h2 id="stealth-heading" class="stealth-heading">Q4 Alignment &amp; Action Items</h2>
         </div>
         <button type="button" id="btn-exit-stealth" class="stealth-return-btn">Return (B)</button>
       </header>
       <div class="stealth-columns">
         <div class="stealth-block">
-          <h3>Priorities</h3>
+          <h3 id="stealth-prio-h">Priorities</h3>
           <ul>
-            <li><span class="chk chk--done">✓</span> Finalize quarterly roadmap review deck</li>
-            <li><span class="chk chk--done">✓</span> Follow up on stakeholder timeline notes</li>
-            <li><span class="chk"></span> Prepare weekly sync talking points</li>
-            <li><span class="chk"></span> Consolidate cross-functional feedback summary</li>
+            <li><span class="chk chk--done">✓</span> <span id="stealth-t1">Finalize quarterly roadmap review deck</span></li>
+            <li><span class="chk chk--done">✓</span> <span id="stealth-t2">Follow up on stakeholder timeline notes</span></li>
+            <li><span class="chk"></span> <span id="stealth-t3">Prepare weekly sync talking points</span></li>
+            <li><span class="chk"></span> <span id="stealth-t4">Consolidate cross-functional feedback summary</span></li>
           </ul>
         </div>
         <div class="stealth-block">
-          <h3>Quick Scratchpad</h3>
-          <p contenteditable="true" spellcheck="false" class="stealth-editable">
+          <h3 id="stealth-notes-h">Quick Scratchpad</h3>
+          <p id="stealth-notes-p" contenteditable="true" spellcheck="false" class="stealth-editable">
             • Double-check launch checklist before Friday standup.<br />
             • Confirm design handoff milestones with team.<br />
             • Block 30 min focus time after 2:00 PM.
@@ -3477,12 +3500,196 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
       previewItems: ["candle_jar", "matchbox", "tea_tin"],
       victoryNote: "A tiny moment of calm tucked neatly into your afternoon.",
       items, bonuses,
+      _dailyMeta: { pair, anchor: edgeCands.length > 0 ? edgeCands[0] : null },
     };
   }
 
   /* ========================================================================
      4. INTERACTIVE GAME ENGINE (QA-Hardened State Machine & Persistence)
      ======================================================================== */
+
+  /* ========================================================================
+     3.5 BILINGUAL EN / 繁體中文 SYSTEM (Natural Taiwan/HK Lifestyle Copy)
+     ======================================================================== */
+  const STORAGE_LANG = "sunday_tidy_lang_v1";
+  const ZH_LEVELS = {
+    "holiday-gift-wrap": {
+      tag: "✦ 節慶 · 限定 01", title: "聖誕禮盒包裝盤", subtitle: "松林絨面平安夜包裝收納盒",
+      desc: "蔓越莓緞面禮盒、冷杉耶誕蠟燭、絲絨緞帶捲軸、香料薑餅盒與松針封蠟章。",
+      victoryNote: "每一條緞帶都繫好，每一枚封蠟都壓得恰到好處。平安夜快樂。"
+    },
+    "alpine-cocoa": {
+      tag: "✦ 節慶 · 限定 02", title: "阿爾卑斯可可降臨曆", subtitle: "山屋雪松小物與熱可可吧",
+      desc: "羊絨格紋圍巾、松樹雪花球、24 號降臨信封與棉花糖熱可可。",
+      victoryNote: "窗外大雪紛飛，屋內可可正熱。願你擁有最溫暖的冬日假期。"
+    },
+    "paddock-weekend": {
+      tag: "✦ 新品 · 大獎賽", title: "車手圍場週末盒", subtitle: "F1 維修車庫、指揮台與頒獎台收納",
+      desc: "1:43 方程式賽車模型、碳纖維方向盤、全罩安全帽、紅黃綠三色胎、五紅燈與冠軍獎盃。",
+      victoryNote: "五燈熄滅、輪胎進入工作溫度、香檳冰鎮完畢——比賽正式展開。"
+    },
+    "grandstand-day-bag": {
+      tag: "✦ 賽道直擊 · 看台包", title: "看台觀賽隨身包", subtitle: "F1 現場看賽真正會帶進場的裝備",
+      desc: "車隊刺繡帽、防雨輕便斗篷、32dB 降噪耳塞、望遠鏡、20K 行充、手持風扇與坐墊。",
+      victoryNote: "耳塞戴好、雨衣備妥、看台坐墊鋪上——準備迎接燈滅起跑！"
+    },
+    "grand-prix-flyaway": {
+      tag: "✦ 賽道直擊 · 海外戰", title: "海外分站登機箱", subtitle: "飛往海外分站看大獎賽的週末隨行包",
+      desc: "摺疊車隊外套、降噪耳機、70-200mm 長焦鏡頭、登機證、接駁證件與銀色簽名筆。",
+      victoryNote: "登機證確認、長焦鏡頭歸位、銀色簽名筆已準備好衝車迷區。"
+    },
+    "morning-vanity": {
+      tag: "第 01 盒 · 溫柔入門", title: "晨間梳妝盤", subtitle: "陽光灑落的化妝檯角落",
+      desc: "玻璃香水瓶、絲絨霧面唇膏、玳瑁寬齒梳與真絲髮圈盒。",
+      victoryNote: "清晨的光線剛好落在每個玻璃瓶上，清爽迎接全新一週。"
+    },
+    "desk-essentials": {
+      tag: "第 02 盒 · 專注片刻", title: "案頭文具抽屜", subtitle: "沉靜胡桃木辦公收納盒",
+      desc: "冰抹茶杯墊、亞麻精裝筆記本、黃銅鋼筆與鼠尾草綠便利貼。",
+      victoryNote: "抽屜整齊了、冰抹茶剛泡好，而且零封未讀通知。"
+    },
+    "paris-weekender": {
+      tag: "第 03 盒 · 巧思拼盤", title: "巴黎週末小包", subtitle: "條紋帆布登機箱分格",
+      desc: "35mm 底片相機、法式斜紋絲巾、酒紅護照夾與日落拍立得相紙。",
+      victoryNote: "護照收好、底片裝妥——五點老地方 Café du Matin 見。"
+    },
+    "skincare-fridge": {
+      tag: "第 04 盒 · 雙層冰櫃", title: "保養品小冰箱", subtitle: "附玻璃隔層的恆溫迷你冰箱",
+      desc: "雲朵修護霜、冰鎮玫瑰噴霧、玉石滾輪、保濕面膜與冰敷玻璃球。",
+      victoryNote: "每瓶精華都穩穩冰在 10°C。週日水光肌保養儀式正式開始。"
+    },
+    "amalfi-tote": {
+      tag: "第 05 盒 · 內袋分格", title: "阿瑪菲海灘托特包", subtitle: "附拉鍊防沙內袋的草編大包",
+      desc: "條紋海灘巾、海岸散文集、玳瑁墨鏡與檸檬印花真絲領巾。",
+      victoryNote: "休假自動回覆已開啟，午後到蔚藍海灣見。"
+    },
+    "matcha-journal": {
+      tag: "第 06 盒 · 三格進階", title: "週日儀式木盒", subtitle: "三格雪松抹茶與手寫手帳盒",
+      desc: "竹製抹茶刷組、黃銅封蠟印章、押花貼紙與柚子奶油餅乾鐵盒。",
+      victoryNote: "茶香氤氳、無花果蠟燭微暖、新的一頁展開。週日療癒滿點。"
+    }
+  };
+  const ZH_BONUSES = {
+    "candlelit-gift": ["燭光包裝", "將冷杉蠟燭緊鄰蔓越莓禮盒擺放"],
+    "upright-seal": ["預備封蠟", "讓絲絨緞帶與松針封蠟章維持直立"],
+    "cocoa-bar": ["山屋可可角", "將棉花糖熱可可與可可罐一起收進右側隔間"],
+    "winter-window": ["雪夜紀念品", "讓格紋圍巾緊貼松樹雪花球"],
+    "cockpit-ready": ["座艙就緒", "將安全帽放在碳纖維方向盤正旁邊"],
+    "podium-ready": ["衝向頒獎台", "讓賽車模型與冠軍香檳保持直立"],
+    "weather-proof": ["晴雨全防護", "將車隊帽與防雨斗篷緊鄰擺放"],
+    "all-day-power": ["全場續航力", "讓保溫瓶與 20K 行動電源保持直立"],
+    "fan-zone-ready": ["登機直衝看台", "將車隊外套放在降噪耳機旁"],
+    "track-walker": ["晴雨漫步者", "讓摺疊晴雨傘與賽道接駁證維持直立"],
+    "standing-tall": ["瓶瓶直立", "讓香水、口紅與滾珠精華油保持直立"],
+    "rose-gold-corner": ["玫瑰金角落", "把金框鏡放在絲絨口紅正旁邊"],
+    "writers-pair": ["書寫好搭檔", "讓黃銅鋼筆緊鄰筆記本擺放"],
+    "easy-reach": ["開會好順手", "將冰抹茶與耳機盒貼齊盒頂上緣"],
+    "golden-hour": ["金色黃昏漫步", "讓 35mm 底片相機緊鄰墨鏡收納套"],
+    "carry-on-upright": ["防漏安心收納", "讓護照與古龍水瓶保持直立"],
+    "fridge-upright": ["高瓶直立", "讓玫瑰噴霧與 B5 精華維持直立"],
+    "mask-zone": ["下層 SPA 區", "把面膜與粉泥罐並排收進下層冰箱"],
+    "zipped-safe": ["防沙小內袋", "把拉菲草零錢包與護唇油收進左側內袋"],
+    "beach-read": ["海灘躺椅閱讀", "讓海岸小說緊靠條紋海灘巾"],
+    "tea-bay": ["抹茶茶席角", "將冰抹茶與伯爵茶罐一起收進左上格"],
+    "letterpress-bay": ["書信手札角", "讓筆記本與鋼筆相鄰收進右上格"]
+  };
+  const ZH_ITEMS = {
+    gift_box: "蔓越莓緞面禮盒", pine_candle: "冷杉耶誕蠟燭", velvet_ribbon: "酒紅絲絨緞帶", gift_tags: "燙金禮物吊牌",
+    cinnamon_candy: "肉桂棒與拐杖糖", gold_scissors_l: "金剪刀與麻繩組", holly_pinecone_l: "霧霜松果冬青枝", holiday_wax_stamp: "松針封蠟印章",
+    gingerbread_tin: "香料薑餅鐵盒", winter_cream: "冬日雪松護手霜", holiday_matches: "壁爐節慶火柴盒",
+    tartan_scarf: "羊絨格紋圍巾", snow_globe: "雪夜松樹雪花球", advent_envelope: "24 號降臨節信封", wool_mittens_l: "麻花針織羊毛手套",
+    star_ornaments_l: "霧金星芒掛飾組", mulled_spice: "熱紅酒香料管", peppermint_bark: "黑巧薄荷脆片", cocoa_mug: "棉花糖熱可可",
+    cocoa_tin: "阿爾卑斯可可粉罐", marshmallow_bag: "香草棉花糖小袋",
+    f1_helmet: "全罩式大獎賽安全帽", f1_steering: "碳纖維方程式方向盤", f1_car_model: "1:43 方程式賽車模型", f1_radio: "維修牆車隊無線耳機",
+    f1_lights: "五盞紅燈起跑燈組", f1_tires: "紅·黃·綠 三色胎套組", f1_champagne: "冠軍頒獎台香檳", f1_gloves: "防火賽車手套",
+    f1_pass: "VIP 維修道通行證", f1_board_l: "維修板與 1.89 秒碼錶", f1_trophy_l: "方格旗與冠軍獎盃",
+    spec_cap: "刺繡車隊老帽", spec_poncho: "賽道防雨斗篷", spec_bottle: "保溫賽道隨行杯", spec_binoculars: "8×25 雙筒望遠鏡",
+    spec_earplugs: "32dB 降噪耳塞盒", spec_powerbank: "20K 磁吸行動電源", spec_fan: "掌上迷你小風扇", spec_cushion: "摺疊看台坐墊",
+    spec_ticket: "大獎賽三日券", spec_camera_l: "隨身相機與防曬乳", spec_flag_l: "方格小旗與面紙包",
+    fly_jacket: "摺疊 GP 車隊外套", fly_headset: "主動降噪飛行耳機", fly_umbrella: "雨戰摺疊晴雨傘", fly_boarding: "大獎賽週末登機證",
+    fly_shades: "偏光賽道墨鏡", fly_shuttle: "賽道接駁車掛繩證", fly_lens: "70-200mm 長焦鏡頭", fly_wipes: "清涼潔膚濕巾",
+    fly_sharpie_l: "銀色簽名筆與小卡", fly_pin_l: "賽道徽章與輪胎鑰匙圈", fly_mist: "賽道日清涼噴霧",
+    perfume: "Dimanche 淡香水", handcream: "Verdure 植萃護手霜", mirror: "霧金圓框隨身鏡", lipstick: "玫瑰木絲絨唇膏",
+    makeup_brush: "玫瑰木腮紅刷", scrunchie_box: "真絲髮圈瓷碟", tortoise_comb_set: "玳瑁寬梳與髮夾", lip_balm_tin: "玫瑰潤唇膏鐵盒",
+    lash_serum: "光澤滾珠精華油",
+    notebook: "亞麻硬殼筆記本", fountain_pen: "黃銅鋼筆", earbuds: "奶油色耳機盒", matcha_coaster: "冰抹茶與軟木墊",
+    washi_set: "格紋紙膠帶組", binder_clips: "黃銅長尾夾鐵盒", wood_ruler: "胡桃木 15cm 直尺", sticky_notes: "鼠尾草綠便利貼",
+    hand_mist: "薰衣草舒緩噴霧", paperclips_tin: "霧金迴紋針膠囊盒",
+    film_camera: "復古 35mm 底片機", sunglasses_case: "焦糖色墨鏡收納袋", film_rolls: "400 度底片膠捲盒", silk_scarf: "巴黎斜紋真絲方巾",
+    passport: "酒紅護照與登機證", jewelry_box: "菱格紋珠寶盒", travel_cologne: "無花果茗茶古龍水", pearl_clips: "淡水珍珠一字夾",
+    travel_brush_kit: "旅行牙刷與薄荷牙膏", macaron_tin: "開心果馬卡龍小盒", metro_card: "巴黎地鐵票卡與咖啡卡", polaroid_pack: "落日拍立得相紙包",
+    cloud_cream: "雲朵神經醯胺乳霜", eye_patches_l: "冰感凝膠眼膜組", vitc_dropper: "15% 維他命 C 精華滴管", rose_mist: "冰鎮玫瑰晨露噴霧",
+    peptide_gloss: "莓果胜肽護唇蜜", jade_roller_l: "翡翠滾輪與刮痧板", sheet_masks: "水光保濕面膜 5 片盒", clay_mask: "高嶺土粉泥面膜罐",
+    hyaluronic_serum: "B5 澎潤保濕精華", spf_stick: "晴日防曬小粉條", ice_globes: "冷凍玻璃冰敷球",
+    raffia_pouch: "阿瑪菲拉菲草零錢包", citrus_lip_oil: "西西里檸檬防曬唇油", phone_pouch: "防水手機掛袋", beach_towel: "度假條紋海灘巾",
+    summer_book: "《日光來信》平裝小說", oval_sunglasses: "90 年代玳瑁墨鏡", shell_clips_tin: "貝殼髮夾小鐵盒", aloe_balm: "曬後蘆薈修護凝露",
+    bandana_l: "阿瑪菲檸檬絲巾", gelato_voucher: "波西塔諾義式冰淇淋券",
+    tea_tin: "伯爵茶鐵罐", matcha_whisk_l: "竹製抹茶筅與茶杓", biscuit_tin: "柚子沙布列餅乾盒", honey_jar: "野花蜂蜜罐",
+    wax_seal_kit: "黃銅封蠟章與蠟珠", candle_jar: "琥珀無花果香氛蠟燭", ribbon_scissors_l: "絲絨緞帶與黃銅剪刀", pressed_flowers_l: "押花洋甘菊貼紙",
+    nail_polish: "裸玫瑰指甲油", matchbox: "Le Soleil 火柴盒"
+  };
+
+  function detectInitialLang() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      const q = (sp.get("lang") || "").toLowerCase();
+      if (q === "zh" || q === "zh-tw" || q === "zh-hant") return "zh";
+      if (q === "en") return "en";
+    } catch {}
+    try {
+      const saved = localStorage.getItem(STORAGE_LANG);
+      if (saved === "zh" || saved === "en") return saved;
+    } catch {}
+    const navs = (typeof navigator !== "undefined" && navigator.languages && navigator.languages.length) ? navigator.languages : [((typeof navigator !== "undefined" && navigator.language) || "en")];
+    for (const raw of navs) {
+      const s = String(raw || "");
+      if (/^zh\b/i.test(s)) return /hans|cn|sg/i.test(s) ? "en" : "zh";
+      if (/^en\b/i.test(s)) return "en";
+    }
+    return "en";
+  }
+  let currentLang = detectInitialLang();
+  function isZh() { return currentLang === "zh"; }
+  function getLocItemName(item) { return (isZh() && item && ZH_ITEMS[item.artId]) ? ZH_ITEMS[item.artId] : (item ? item.name : ""); }
+  function getLocLevel(lvl) {
+    if (!lvl) return { tag: "", title: "", subtitle: "", desc: "", victoryNote: "" };
+    if (!isZh()) return { tag: lvl.tag, title: lvl.title, subtitle: lvl.subtitle, desc: lvl.description, victoryNote: lvl.victoryNote };
+    if (lvl.isDaily) {
+      return {
+        tag: "每日精選 · 無限", title: "每日精選收納盤",
+        subtitle: `今日靈感 · ${lvl.seed}`, desc: "每天都有一組可百分百完美排入的全新咖啡休息桌面挑戰。",
+        victoryNote: "把午後的一小片刻寧靜，整整齊齊收進方格裡。"
+      };
+    }
+    const z = ZH_LEVELS[lvl.id];
+    return z || { tag: lvl.tag, title: lvl.title, subtitle: lvl.subtitle, desc: lvl.description, victoryNote: lvl.victoryNote };
+  }
+  function getLocTitleById(levelId, fallback) {
+    if (!isZh()) return fallback;
+    if (DAILY_ID_RE.test(levelId || "")) return "每日精選收納盤";
+    return (ZH_LEVELS[levelId] && ZH_LEVELS[levelId].title) || fallback;
+  }
+  function getLocBonus(bonus, level) {
+    if (!isZh()) return { label: bonus.label, hint: bonus.hint };
+    if (ZH_BONUSES[bonus.id]) return { label: ZH_BONUSES[bonus.id][0], hint: ZH_BONUSES[bonus.id][1] };
+    if (bonus.id === "daily-pair" && level && level._dailyMeta && level._dailyMeta.pair) {
+      const [a, b] = level._dailyMeta.pair;
+      return { label: "貼心成雙", hint: `將「${getLocItemName(a)}」緊鄰「${getLocItemName(b)}」擺放` };
+    }
+    if (bonus.id === "daily-anchor" && level && level._dailyMeta && level._dailyMeta.anchor) {
+      const { item: anc, edgeWord } = level._dailyMeta.anchor;
+      return { label: "對稱邊框", hint: `讓「${getLocItemName(anc)}」貼齊盤面${edgeWord === "top" ? "上" : "下"}緣` };
+    }
+    return { label: bonus.label, hint: bonus.hint };
+  }
+  function formatTidyDate(d = new Date()) {
+    if (isZh()) {
+      const wd = ["日", "一", "二", "三", "四", "五", "六"][d.getDay()];
+      return `週${wd} · ${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+    return `${d.toLocaleDateString("en-US", { weekday: "short" })} · ${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+  }
+
   const STORAGE_ALBUM = "sunday_tidy_album_v1";
   const STORAGE_DONE = "sunday_tidy_done_v1";
   const STORAGE_SURFACE = "sunday_tidy_surface_v1";
@@ -3639,6 +3846,18 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     btnReplayBox: $("btn-replay-box"), albumModal: $("album-modal"), albumGrid: $("album-grid"),
     btnOpenAlbumHome: $("btn-open-album-home"), btnCloseAlbum: $("btn-close-album"),
     stealthScreen: $("stealth-screen"), btnExitStealth: $("btn-exit-stealth"),
+    btnLangHome: $("btn-lang-home"), btnLangTray: $("btn-lang-tray"),
+    titleEyebrow: $("title-eyebrow"), titleMain: $("title-main"), titleSubtitle: $("title-subtitle"),
+    homeSurfacePicker: $("home-surface-picker"), homePickerLabel: $("home-picker-label"),
+    linkHomeBrand: $("link-home-brand"), linkHomeBoxbox: $("link-home-boxbox"), linkHomeTkg: $("link-home-tkg"), linkHomeGuides: $("link-home-guides"),
+    lblAlbumHome: $("lbl-album-home"), lblBackTrays: $("lbl-back-trays"), lblHideBtn: $("lbl-hide-btn"),
+    bonusWhisper: $("bonus-whisper"), lblWhisperHead: $("lbl-whisper-head"),
+    dockHints: $("dock-hints"), lblHint: $("lbl-hint"), lblTidyTable: $("lbl-tidy-table"), lblReset: $("lbl-reset"), lblNewDaily: $("lbl-new-daily"),
+    pauseEyebrow: $("pause-eyebrow"), pauseModalTitle: $("pause-modal-title"), pauseCopy: $("pause-copy"), pauseDeskLbl: $("pause-desk-lbl"), pauseSurfaceRow: $("pause-surface-row"),
+    vicEyebrow: $("vic-eyebrow"), lblCrossBoxBox: $("lbl-cross-boxbox"),
+    albumEyebrow: $("album-eyebrow"), albumModalTitle: $("album-modal-title"),
+    stealthMeta: $("stealth-meta"), stealthHeading: $("stealth-heading"), stealthPrioH: $("stealth-prio-h"), stealthNotesH: $("stealth-notes-h"),
+    stealthT1: $("stealth-t1"), stealthT2: $("stealth-t2"), stealthT3: $("stealth-t3"), stealthT4: $("stealth-t4"), stealthNotesP: $("stealth-notes-p"),
   };
 
   function saveAlbum(newSnap = null) {
@@ -3701,21 +3920,22 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     for (const box of [...CURATED_LEVELS, dailyPreview]) {
       const hasDone = Object.prototype.hasOwnProperty.call(state.completedMap, box.id);
       const bestBonus = hasDone ? state.completedMap[box.id] : 0;
+      const loc = getLocLevel(box);
       const card = document.createElement("button");
       card.type = "button"; card.className = "level-card";
       card.innerHTML = `
         <div class="level-card-preview level-card-preview--${box.theme}">
-          <span class="level-card-tag ${box.isHoliday ? "level-card-tag--holiday" : box.isPaddock ? "level-card-tag--paddock" : ""}">${box.tag}</span>
+          <span class="level-card-tag ${box.isHoliday ? "level-card-tag--holiday" : box.isPaddock ? "level-card-tag--paddock" : ""}">${loc.tag}</span>
           ${hasDone ? `<span class="level-card-seal">${bestBonus > 0 ? "✦" : "✓"}</span>` : ""}
           <div class="card-vignette" style="display:flex;align-items:center;justify-content:center;gap:8px;width:82%;height:74%;transform:translateY(6px);">
             ${box.previewItems.map((aid, idx) => `<div style="width:${idx === 0 ? "36%" : "29%"};transform:rotate(${idx === 0 ? -6 : idx === 1 ? 4 : -3}deg);filter:drop-shadow(0 4px 7px rgba(48,34,22,0.18));">${getItemSvg(aid)}</div>`).join("")}
           </div>
         </div>
-        <h3 class="level-card-title">${box.title}</h3>
-        <p class="level-card-desc">${box.description}</p>
+        <h3 class="level-card-title">${loc.title}</h3>
+        <p class="level-card-desc">${loc.desc}</p>
         <div class="level-card-foot">
-          <span>${box.items.length} items · ${box.cols}×${box.rows}</span>
-          <span class="level-card-cta">${hasDone ? "Tidy Again →" : "Open Tray →"}</span>
+          <span>${isZh() ? `${box.items.length} 件 · ${box.cols}×${box.rows}` : `${box.items.length} items · ${box.cols}×${box.rows}`}</span>
+          <span class="level-card-cta">${hasDone ? (isZh() ? "再整理一次 →" : "Tidy Again →") : (isZh() ? "打開收納盤 →" : "Open Tray →")}</span>
         </div>`;
       card.addEventListener("click", () => {
         tidyAudio.ensureContext(); tidyAudio.playPickup();
@@ -3796,8 +4016,9 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     els.titleScreen.hidden = true; els.gameScreen.hidden = false;
     els.pauseModal.hidden = true; els.victoryModal.hidden = true; els.albumModal.hidden = true; els.pieceToast.hidden = true;
     syncModalInert();
-    els.hudTitle.textContent = levelDef.title;
-    els.hudSubtitle.textContent = levelDef.subtitle;
+    const locL = getLocLevel(levelDef);
+    els.hudTitle.textContent = locL.title;
+    els.hudSubtitle.textContent = locL.subtitle;
     els.btnNewDaily.hidden = !levelDef.isDaily;
     els.trayShell.dataset.trayTheme = levelDef.theme;
     els.trayShell.classList.remove("is-complete");
@@ -3924,7 +4145,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     piece.el.style.left = `${piece.x}px`;
     piece.el.style.top = `${piece.y}px`;
     piece.el.classList.toggle("is-placed", piece.placed);
-    piece.el.setAttribute("aria-label", `${piece.name} (${geo.width}x${geo.height}, ${piece.placed ? "in tray" : "on desk"})`);
+    piece.el.setAttribute("aria-label", isZh() ? `${getLocItemName(piece)} (${geo.width}×${geo.height}，${piece.placed ? "已入盤" : "在桌上"})` : `${piece.name} (${geo.width}x${geo.height}, ${piece.placed ? "in tray" : "on desk"})`);
     piece.rotatorEl.style.width = `${geo.baseWidth * cs}px`;
     piece.rotatorEl.style.height = `${geo.baseHeight * cs}px`;
     piece.rotatorEl.style.transform = `rotate(${piece.visualAngle}deg)`;
@@ -4693,22 +4914,23 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
   function selectPiece(piece) {
     if (state.drag && state.drag.piece.id !== piece.id) return;
     state.selectedPieceId = piece.id;
-    els.pieceToastName.textContent = piece.name;
+    els.pieceToastName.textContent = getLocItemName(piece);
     els.pieceToast.hidden = false;
   }
 
   function renderBonusWhisper() {
     els.bonusList.innerHTML = "";
     for (const b of state.currentLevel.bonuses) {
+      const lb = getLocBonus(b, state.currentLevel);
       const li = document.createElement("li"); li.className = "bonus-item"; li.dataset.bonusId = b.id;
-      li.innerHTML = `<span class="bonus-dot" aria-hidden="true">✓</span><span><strong>${b.label}</strong> — ${b.hint}</span>`;
+      li.innerHTML = `<span class="bonus-dot" aria-hidden="true">✓</span><span><strong>${lb.label}</strong> — ${lb.hint}</span>`;
       els.bonusList.appendChild(li);
     }
   }
 
   function updateHUD() {
     const total = state.pieces.length, placed = state.pieces.filter((p) => p.placed).length;
-    els.hudProgressText.textContent = `${placed} / ${total} tucked in`;
+    els.hudProgressText.textContent = isZh() ? `已歸位 ${placed} / ${total}` : `${placed} / ${total} tucked in`;
     els.hudProgressFill.style.width = `${(placed / Math.max(total, 1)) * 100}%`;
     for (const b of state.currentLevel.bonuses) {
       const ok = b.check(state.pieces, state.currentLevel);
@@ -4826,24 +5048,27 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     const vl = els.victoryModal.querySelector?.(".victory-layout");
     if (vl) vl.scrollTop = 0;
     fitVictoryPolaroid(snap);
-    els.polaroidCaptionTitle.textContent = snap.title;
-    els.polaroidCaptionDate.textContent = snap.dateLabel;
+    const locL = getLocLevel(level);
+    els.polaroidCaptionTitle.textContent = locL.title;
+    els.polaroidCaptionDate.textContent = snap.tsMs ? formatTidyDate(new Date(snap.tsMs)) : (isZh() ? formatTidyDate() : snap.dateLabel);
     const allB = snap.bonusCount === snap.bonuses.length && snap.bonuses.length > 0;
-    els.victoryTitle.textContent = allB ? "Aesthetic Perfection." : "Beautifully Tidy.";
-    els.polaroidSeal.innerHTML = allB ? "<span>✦ PERFECT</span>" : "<span>TIDY</span>";
-    els.victoryNote.textContent = level.victoryNote;
+    els.victoryTitle.textContent = isZh() ? (allB ? "完美美學。" : "整理完成，真舒心。") : (allB ? "Aesthetic Perfection." : "Beautifully Tidy.");
+    els.polaroidSeal.innerHTML = isZh() ? (allB ? "<span>✦ 完美</span>" : "<span>已歸位</span>") : (allB ? "<span>✦ PERFECT</span>" : "<span>TIDY</span>");
+    els.victoryNote.textContent = locL.victoryNote;
     els.victoryBonuses.innerHTML = "";
-    for (const b of snap.bonuses) {
+    snap.bonuses.forEach((b, idx) => {
+      const srcB = level.bonuses[idx];
+      const lb = srcB ? getLocBonus(srcB, level) : { label: b.label, hint: b.hint };
       const pill = document.createElement("div");
       pill.className = `victory-bonus-pill ${b.earned ? "is-earned" : ""}`;
       const badge = document.createElement("span"); badge.textContent = b.earned ? "✦" : "○";
       const body = document.createElement("span");
-      const strong = document.createElement("strong"); strong.textContent = b.label;
-      body.append(strong, document.createTextNode(` — ${b.hint}`));
+      const strong = document.createElement("strong"); strong.textContent = lb.label;
+      body.append(strong, document.createTextNode(` — ${lb.hint}`));
       pill.append(badge, body);
       els.victoryBonuses.appendChild(pill);
-    }
-    els.btnNextBox.textContent = level.isDaily ? "New Daily Tray →" : "Next Tray →";
+    });
+    els.btnNextBox.textContent = isZh() ? (level.isDaily ? "挑戰新每日盤 →" : "下一盒 →") : (level.isDaily ? "New Daily Tray →" : "Next Tray →");
     if (els.btnCrossBoxBox) els.btnCrossBoxBox.hidden = !level.isPaddock;
     syncModalInert();
   }
@@ -4866,7 +5091,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     const snap = {
       levelId: level.id, title: level.title, theme: level.theme,
       cols: level.cols, rows: level.rows,
-      hWalls: level.hWalls || [], vWalls: level.vWalls || [], dateLabel,
+      hWalls: level.hWalls || [], vWalls: level.vWalls || [], dateLabel, tsMs: now.getTime(),
       items: state.pieces.map((p) => ({ artId: p.artId, shape: p.shape, col: p.col, row: p.row, rot: ((p.rot % 4) + 4) % 4 })),
       bonuses: level.bonuses.map((b) => ({ label: b.label, hint: b.hint, earned: b.check(state.pieces, level) })),
     };
@@ -4953,17 +5178,17 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     if (!state.album.length) {
       const emp = document.createElement("p");
       emp.className = "album-empty";
-      emp.textContent = "Complete any tray to tuck your first snapshot in here.";
+      emp.textContent = isZh() ? "先完成任一盒收納，第一張拍立得就會收在這裡。" : "Complete any tray to tuck your first snapshot in here.";
       els.albumGrid.appendChild(emp);
     } else {
       for (const snap of state.album) {
         const card = document.createElement("div"); card.className = "album-polaroid";
-        const tt = document.createElement("p"); tt.className = "album-title"; tt.textContent = snap.title;
+        const tt = document.createElement("p"); tt.className = "album-title"; tt.textContent = getLocTitleById(snap.levelId, snap.title);
         const ph = document.createElement("div"); ph.className = "album-photo"; renderMiniature(ph, snap, 124);
         const mt = document.createElement("p"); mt.className = "album-meta";
-        const dateSpan = document.createElement("span"); dateSpan.textContent = snap.dateLabel;
+        const dateSpan = document.createElement("span"); dateSpan.textContent = snap.tsMs ? formatTidyDate(new Date(snap.tsMs)) : snap.dateLabel;
         const starSpan = document.createElement("span");
-        starSpan.textContent = snap.bonusCount > 0 ? "✦".repeat(Math.min(snap.bonusCount, 9)) : "Tidy";
+        starSpan.textContent = snap.bonusCount > 0 ? "✦".repeat(Math.min(snap.bonusCount, 9)) : (isZh() ? "已歸位" : "Tidy");
         mt.append(dateSpan, starSpan);
         card.append(ph, tt, mt); els.albumGrid.appendChild(card);
       }
@@ -4991,8 +5216,10 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     if (!paused) maybeFlushPendingVictory();
   }
 
-  const STEALTH_DOC_TITLE = "Weekly Notes — Q4 Alignment & Action Items";
-  const DEFAULT_DOC_TITLE = "Sunday Tidy — Aesthetic Pocket Organizer";
+  const STEALTH_DOC_TITLE_EN = "Weekly Notes — Q4 Alignment & Action Items";
+  const STEALTH_DOC_TITLE_ZH = "週例會筆記 — 季度同步與待辦清單";
+  const DEFAULT_DOC_TITLE_EN = "Sunday Tidy — Aesthetic Pocket Organizer";
+  const DEFAULT_DOC_TITLE_ZH = "Sunday Tidy · 療癒系桌面收納小遊戲";
   const tidyFaviconEl = document.querySelector('link[rel="icon"]');
   const DEFAULT_TIDY_FAVICON = tidyFaviconEl ? tidyFaviconEl.getAttribute("href") : "";
   const STEALTH_TIDY_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='6' width='48' height='52' rx='8' fill='%23ffffff' stroke='%23999994' stroke-width='4'/%3E%3Cpath d='M18 22h28M18 33h28M18 44h18' stroke='%23666660' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E";
@@ -5006,11 +5233,11 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
       state.ambientWasOn = Boolean(tidyAudio.ambientOn);
       tidyAudio.muteImmediately();
       els.btnAmbient.setAttribute("aria-pressed", "false");
-      document.title = STEALTH_DOC_TITLE;
+      document.title = isZh() ? STEALTH_DOC_TITLE_ZH : STEALTH_DOC_TITLE_EN;
       clearKbHold({ restore: true });
       cancelDrag({ restore: true });
     } else {
-      document.title = DEFAULT_DOC_TITLE;
+      document.title = isZh() ? DEFAULT_DOC_TITLE_ZH : DEFAULT_DOC_TITLE_EN;
       tidyAudio.restoreMaster();
       if (state.ambientWasOn && tidyAudio.enabled) {
         const on = tidyAudio.toggleAmbient();
@@ -5032,7 +5259,135 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
     else { state.dailyShuffleCount = 0; startLevel(generateDailyLevel(getTodaySeedLabel())); }
   }
 
+
+  function applyLanguage() {
+    const zh = isZh();
+    document.documentElement.lang = zh ? "zh-Hant" : "en";
+    if (state.stealthActive) document.title = zh ? STEALTH_DOC_TITLE_ZH : STEALTH_DOC_TITLE_EN;
+    else document.title = zh ? DEFAULT_DOC_TITLE_ZH : DEFAULT_DOC_TITLE_EN;
+
+    const btnTxt = zh ? "EN" : "繁中";
+    const btnTitle = zh ? "Switch to English" : "切換為繁體中文";
+    [els.btnLangHome, els.btnLangTray].forEach((b) => {
+      if (b) { b.textContent = btnTxt; b.title = btnTitle; b.setAttribute("aria-label", btnTitle); }
+    });
+
+    const titleScr = $("title-screen"), gameScr = $("game-screen");
+    if (titleScr) titleScr.setAttribute("aria-label", zh ? "Sunday Tidy 歡迎頁面" : "Sunday Tidy Welcome");
+    if (gameScr) gameScr.setAttribute("aria-label", zh ? "桌面收納工作區" : "Organizing workspace");
+    if (els.stealthScreen) els.stealthScreen.setAttribute("aria-label", zh ? "週例會筆記" : "Quick Notes");
+    if (els.titleEyebrow) els.titleEyebrow.textContent = zh ? "寧靜的案頭收納時光" : "A quiet desk-break ritual";
+    if (els.titleSubtitle) {
+      els.titleSubtitle.innerHTML = zh
+        ? "把香水、文具與週末小物一一放回最順眼的位置。<br />不限時、不怕出錯，只聽見萬物歸位的輕響。"
+        : "Tuck perfumes, stationery, and weekend keepsakes neatly into place.<br />No timers. No game overs. Just the quiet click of everything where it belongs.";
+    }
+    if (els.homePickerLabel) els.homePickerLabel.textContent = zh ? "桌面" : "Desk";
+    if (els.homeSurfacePicker) els.homeSurfacePicker.setAttribute("aria-label", zh ? "桌面材質" : "Desk surface");
+    const surfNames = zh
+      ? { linen: "亞麻", marble: "大理石", walnut: "胡桃木", pine: "冬松" }
+      : { linen: "Linen", marble: "Marble", walnut: "Walnut", pine: "Pine" };
+    document.querySelectorAll("[data-surf-lbl]").forEach((s) => {
+      const k = s.dataset.surfLbl;
+      if (surfNames[k]) s.textContent = surfNames[k];
+    });
+    const dotTitles = zh
+      ? { linen: "亞麻桌墊", marble: "卡拉拉大理石", walnut: "胡桃木桌", pine: "冬日松枝" }
+      : { linen: "Linen Desk", marble: "Marble Desk", walnut: "Walnut Desk", pine: "Winter Pine Desk" };
+    document.querySelectorAll("[data-surface-pick].dot-btn").forEach((d) => {
+      if (dotTitles[d.dataset.surfacePick]) d.title = dotTitles[d.dataset.surfacePick];
+    });
+
+    if (els.linkHomeBoxbox) els.linkHomeBoxbox.textContent = zh ? "玩 BOX BOX 大獎賽 ↗" : "Play BOX BOX GP ↗";
+    if (els.linkHomeTkg) els.linkHomeTkg.textContent = zh ? "玩 TKG 拌飯食堂 ↗" : "Play TKG ↗";
+    if (els.linkHomeGuides) els.linkHomeGuides.textContent = zh ? "旅遊指南 ↗" : "Travel Guides ↗";
+    if (els.lblAlbumHome) els.lblAlbumHome.textContent = zh ? "拍立得相簿" : "Snapshot Album";
+
+    if (els.btnBackHome) { els.btnBackHome.title = zh ? "所有收納盤" : "All Trays"; els.btnBackHome.setAttribute("aria-label", els.btnBackHome.title); }
+    if (els.lblBackTrays) els.lblBackTrays.textContent = zh ? "選盒" : "Trays";
+    if (els.lblHideBtn) els.lblHideBtn.textContent = zh ? "老闆" : "Hide";
+    if (els.btnStealth) els.btnStealth.title = zh ? "一鍵切換工作筆記 / 老闆模式 (B)" : "Quick Hide / Boss Mode (B)";
+    if (els.btnSound) { els.btnSound.title = zh ? "切換 ASMR 音效 (M)" : "Toggle ASMR Sounds (M)"; els.btnSound.setAttribute("aria-label", els.btnSound.title); }
+    if (els.btnAmbient) { els.btnAmbient.title = zh ? "輕柔咖啡館雨聲背景" : "Soft Cafe Rain Ambience"; els.btnAmbient.setAttribute("aria-label", els.btnAmbient.title); }
+    if (els.btnPause) { els.btnPause.title = zh ? "暫停選單 (Esc)" : "Pause Menu (Esc)"; els.btnPause.setAttribute("aria-label", els.btnPause.title); }
+
+    if (els.lblWhisperHead) els.lblWhisperHead.textContent = zh ? "擺設巧思提示" : "Aesthetic Notes";
+    if (els.bonusWhisper) els.bonusWhisper.setAttribute("aria-label", zh ? "擺設巧思加分條件" : "Aesthetic Bonus Clues");
+    if (els.btnQuickRotate) els.btnQuickRotate.innerHTML = zh ? '↻ 旋轉 <kbd>R</kbd>' : '↻ Rotate <kbd>R</kbd>';
+    if (els.dockHints) {
+      els.dockHints.innerHTML = zh
+        ? '<span><strong>拖曳</strong> 或按 <kbd>Enter</kbd>、方向鍵擺放（<kbd>Del</kbd> 取出）</span><span aria-hidden="true">·</span><span><strong>右鍵</strong> 或 <kbd>R</kbd> 旋轉</span>'
+        : '<span><strong>Drag</strong> or <kbd>Enter</kbd>, <kbd>Arrows</kbd> to place (<kbd>Del</kbd> returns)</span><span aria-hidden="true">·</span><span><strong>Right-click</strong> or <kbd>R</kbd> to rotate</span>';
+    }
+    if (els.lblHint) els.lblHint.textContent = zh ? "提示一格" : "Gentle Hint";
+    if (els.lblTidyTable) els.lblTidyTable.textContent = zh ? "整理未放物件" : "Spread Unplaced";
+    if (els.lblReset) els.lblReset.textContent = zh ? "重置本盒" : "Reset Tray";
+    if (els.lblNewDaily) els.lblNewDaily.textContent = zh ? "換一組每日盤" : "New Daily Seed";
+
+    if (els.pauseEyebrow) els.pauseEyebrow.textContent = zh ? "休息一下" : "Take your time";
+    if (els.pauseModalTitle) els.pauseModalTitle.textContent = zh ? "整理暫停中" : "Tray Paused";
+    if (els.pauseCopy) els.pauseCopy.textContent = zh ? "桌面物件都幫你原位留著，開完會隨時回來繼續。" : "Everything stays right where you left it. Come back whenever your meeting wraps up.";
+    if (els.pauseDeskLbl) els.pauseDeskLbl.textContent = zh ? "桌面" : "Desk";
+    if (els.pauseSurfaceRow) els.pauseSurfaceRow.setAttribute("aria-label", zh ? "桌面材質" : "Desk surface");
+    if (els.btnResume) els.btnResume.textContent = zh ? "繼續整理" : "Resume Organizing";
+    if (els.btnPauseStealth) els.btnPauseStealth.textContent = zh ? "切換老闆模式工作筆記 (B)" : "Switch to Quick Hide Notes (B)";
+    if (els.btnPauseReset) els.btnPauseReset.textContent = zh ? "重置這一盒" : "Reset This Tray";
+    if (els.btnPauseHome) els.btnPauseHome.textContent = zh ? "回到盒子選單" : "Return to Tray Shelf";
+
+    if (els.vicEyebrow) els.vicEyebrow.textContent = zh ? "萬物歸位" : "Everything in its place";
+    if (els.btnAdmire) els.btnAdmire.textContent = zh ? "欣賞成果" : "Admire Tray";
+    if (els.btnReplayBox) els.btnReplayBox.textContent = zh ? "再收一次" : "Organize Again";
+    if (els.lblCrossBoxBox) els.lblCrossBoxBox.textContent = zh ? "想換點速度感？來玩 BOX BOX 大獎賽 →" : "Ready for Lights Out? Play BOX BOX GP →";
+
+    if (els.albumEyebrow) els.albumEyebrow.textContent = zh ? "珍藏拍立得" : "Saved Snapshots";
+    if (els.albumModalTitle) els.albumModalTitle.textContent = zh ? "完成相簿" : "Snapshot Album";
+    if (els.btnCloseAlbum) els.btnCloseAlbum.setAttribute("aria-label", zh ? "關閉相簿" : "Close Album");
+
+    if (els.stealthMeta) els.stealthMeta.textContent = zh ? "工作區 / 週例會筆記" : "WORKSPACE / WEEKLY NOTES";
+    if (els.stealthHeading) els.stealthHeading.textContent = zh ? "季度同步與待辦清單" : "Q4 Alignment & Action Items";
+    if (els.btnExitStealth) els.btnExitStealth.textContent = zh ? "返回 (B)" : "Return (B)";
+    if (els.stealthPrioH) els.stealthPrioH.textContent = zh ? "本週優先事項" : "Priorities";
+    if (els.stealthNotesH) els.stealthNotesH.textContent = zh ? "臨時備忘錄" : "Quick Scratchpad";
+    if (els.stealthT1) els.stealthT1.textContent = zh ? "完成季度產品規劃簡報終稿" : "Finalize quarterly roadmap review deck";
+    if (els.stealthT2) els.stealthT2.textContent = zh ? "追蹤跨組時程與交付里程碑確認" : "Follow up on stakeholder timeline notes";
+    if (els.stealthT3) els.stealthT3.textContent = zh ? "整理下週週會同步討論重點" : "Prepare weekly sync talking points";
+    if (els.stealthT4) els.stealthT4.textContent = zh ? "彙整跨團隊審閱意見摘要" : "Consolidate cross-functional feedback summary";
+    if (els.stealthNotesP && !els.stealthNotesP.dataset.userEdited) {
+      els.stealthNotesP.innerHTML = zh
+        ? "• 週五站會前再次複核上線前檢查表。<br />• 與設計端確認本週交付里程碑。<br />• 下午 2:00 後保留 30 分鐘專注整理時段。"
+        : "• Double-check launch checklist before Friday standup.<br />• Confirm design handoff milestones with team.<br />• Block 30 min focus time after 2:00 PM.";
+    }
+
+    renderLevelCards();
+    if (state.currentLevel && !els.gameScreen.hidden) {
+      const locL = getLocLevel(state.currentLevel);
+      els.hudTitle.textContent = locL.title;
+      els.hudSubtitle.textContent = locL.subtitle;
+      renderBonusWhisper();
+      syncWhisperBounds();
+      updateHUD();
+      for (const p of state.pieces) {
+        if (p.el) syncPieceDOM(p);
+      }
+      if (state.selectedPieceId) {
+        const sp = state.pieces.find((i) => i.id === state.selectedPieceId);
+        if (sp) els.pieceToastName.textContent = getLocItemName(sp);
+      }
+      if (!els.victoryModal.hidden && state.lastVictorySnap) showVictoryModal(state.lastVictorySnap, state.currentLevel);
+    }
+    if (!els.albumModal.hidden) openAlbum();
+  }
+  function toggleLanguage() {
+    currentLang = isZh() ? "en" : "zh";
+    try { localStorage.setItem(STORAGE_LANG, currentLang); } catch {}
+    applyLanguage();
+    tidyAudio.ensureContext();
+    tidyAudio.playRotate();
+  }
+
   function bind() {
+    if (els.stealthNotesP) els.stealthNotesP.addEventListener("input", () => { els.stealthNotesP.dataset.userEdited = "1"; });
+    [els.btnLangHome, els.btnLangTray].forEach((b) => b && b.addEventListener("click", toggleLanguage));
     document.querySelectorAll("[data-surface-pick]").forEach((b) => b.addEventListener("click", () => { applySurface(b.dataset.surfacePick); tidyAudio.playPlace("paper"); }));
     els.btnBackHome.addEventListener("click", goHome);
     els.btnPause.addEventListener("click", () => setPaused(true));
@@ -5216,7 +5571,7 @@ html[data-surface="pine"] .dock-btn--accent { background: var(--surface-card); }
   }
   applySurface(savedSurf, !storageFailed.surfaceRead && savedSurf !== "linen");
   bind();
-  renderLevelCards();
+  applyLanguage();
 })();
   </script>
 </body>
